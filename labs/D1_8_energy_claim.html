@@ -1,0 +1,74 @@
+<article class="lab" data-lab="1.8">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>ثلاثة أرقام للتوفير: بطريقة المورّد، وبالكهرباء لكل طن، وبأيام التشغيل أمام أيام الإيقاف في شهر التجربة.</li>
+    <li>القيمة السنوية العادلة في سطر، والواقعتان اللتان تفسران الفرق.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/energy/vendor_summary.txt" target="_blank"><b>energy/vendor_summary.txt</b><span>ملخص «وفرة» وملاحظات مهندس المرافق</span></a>
+  <a href="files/energy/compressed_air_daily.csv" target="_blank"><b>energy/compressed_air_daily.csv</b><span>120 يومًا: الحرارة الخارجية، والإنتاج بالطن، وفترة التجربة، وتشغيل النظام، والكهرباء</span></a>
+  <a href="files/energy/maintenance_log.csv" target="_blank"><b>energy/maintenance_log.csv</b><span>أعمال الصيانة على شبكة الهواء</span></a>
+</div>
+<p class="small">كل البيانات اصطناعية. التجربة في الأيام 91 إلى 120، والنظام يعمل في الأيام الزوجية منها. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اقرأ ملخص المورّد وسجل الصيانة <span class="min">3 د</span></h3>
+  <p>اكتب الادعاء بأرقامه، وخط الأساس الذي قارن به. علّم في سجل الصيانة ما حدث قرب بداية التجربة.</p>
+</div>
+
+<div class="step">
+  <h3>2 · أعد حساب نسبة المورّد <span class="min">4 د</span></h3>
+  <pre class="code" data-file="compressed_air_daily.csv"><code>baseline   =AVERAGEIF(D:D, "no", F:F)
+pilot      =AVERAGEIF(D:D, "yes", F:F)
+saving     = 1 - pilot / baseline</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · احسب الكهرباء لكل طن قبل التجربة وفيها <span class="min">4 د</span></h3>
+  <pre class="code" data-file="compressed_air_daily.csv"><code>G2  =F2/C2                                kWh per tonne
+per_tonne_saving = 1 - AVERAGEIF(D:D,"yes",G:G) / AVERAGEIF(D:D,"no",G:G)</code></pre>
+</div>
+
+<div class="step">
+  <h3>4 · قارن أيام التشغيل بأيام الإيقاف لكل طن <span class="min">5 د</span></h3>
+  <pre class="code" data-file="compressed_air_daily.csv"><code>on    =AVERAGEIFS(G:G, D:D, "yes", E:E, "on")
+off   =AVERAGEIFS(G:G, D:D, "yes", E:E, "off")
+fair_saving = 1 - on / off</code></pre>
+  <p>أيام الإيقاف في شهر التجربة نفسه هي خط الأساس العادل: الحرارة نفسها، والشبكة بعد إصلاح التسريبات.</p>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب القيمة السنوية العادلة في سطر <span class="min">4 د</span></h3>
+  <pre class="code" data-file="330 working days, 0.18 SAR per kWh"><code>annual_value = fair_saving * (average kWh of the off days) * 330 * 0.18</code></pre>
+  <p>سطر لمدير المصنع: النسبة العادلة، والقيمة بالريال، ولماذا تختلف عن رقم المورّد.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>اكتب واقعتين من الملف تفسران الفرق بين 19% وما وجدته.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>ما نسبة التوفير بطريقة المورّد؟ وبالطن؟ وبأيام التشغيل أمام الإيقاف؟</li>
+  <li>ما الذي حدث في اليوم 88، ولماذا يهم؟</li>
+  <li>لو لم يشترط مهندس المرافق التناوب بين الأيام، كيف كنت ستقيس التوفير؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>طريقة المورّد:</b> 19.2%. <b>لكل طن، التجربة أمام ما قبلها:</b> 12.9%. <b>لكل طن، التشغيل أمام الإيقاف في التجربة:</b> 5.5% (15 يومًا لكل منهما؛ 674.9 أمام 714.1 كيلوواط ساعة للطن).</li>
+    <li><b>القيمة:</b> نحو 115,000 ريال في السنة، لا 486,000 (المورّد كتب نحو 490,000).</li>
+    <li><b>ما يختلط بالتوفير:</b> إصلاح 14 تسريبًا في اليوم 88، والحرارة الخارجية تنخفض نحو 9 درجات على الفترة، والإنتاج أقل بنحو 7% في شهر التجربة.</li>
+    <li><b>الفخ:</b> قسمة متوسط الكهرباء على متوسط الأطنان بدل متوسط النسبة اليومية: يعطي رقمًا قريبًا، فاقبله واشرح الفرق.</li>
+    <li>القيمة تدخل حالة الاستخدام U03 في خريطة اليوم 2. التحقق: <code>uv run labs/solutions/check.py 1.8</code>.</li>
+  </ul>
+</details>
+</article>

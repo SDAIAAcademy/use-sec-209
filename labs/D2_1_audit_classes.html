@@ -1,0 +1,79 @@
+<article class="lab" data-lab="2.1">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول المرفوضات بحسب الخط والفئة في سجل من 20,000 قطعة.</li>
+    <li>قائمة الفئات المفقودة والنادرة مقارنة بدليل الجودة، والفئة التي يغيّر اسمها خط واحد.</li>
+    <li>ثلاثة بنود لمذكرة الجاهزية، لكل بند رقم.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/quality/quality_log.csv" target="_blank"><b>quality/quality_log.csv</b><span>20,000 قطعة من الخطين N1 وN2 في 30 يومًا</span></a>
+  <a href="files/quality/quality_manual.txt" target="_blank"><b>quality/quality_manual.txt</b><span>فئات العيوب المعتمدة، وبرنامج إعادة الفحص، وأحداث الخطوط</span></a>
+</div>
+<p class="small">السجل اصطناعي ببذرة ثابتة، وفيه مشكلات مزروعة. الأعمدة: رقم القطعة، واليوم، والوردية، والخط، والمقاس، ورمز المفتش، ونتيجة الفحص الأول وفئته، وثلاثة حساسات، ونتيجة إعادة الفحص. سياسة الذكاء الاصطناعي: مساعد مرشد؛ لا ترفع السجل إلى مساعد عام، ففيه رموز العاملين.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · افتح السجل ودليل الجودة واقرأ الأعمدة <span class="min">4 د</span></h3>
+  <p>اكتب الفئات الست في الدليل. لاحظ أي الفئات يعدّها الدليل حرجة.</p>
+</div>
+
+<div class="step">
+  <h3>2 · ابنِ جدولًا محوريًّا: الخط والفئة <span class="min">7 د</span></h3>
+  <p>صفِّ <code>first_result</code> على <code>defect</code>. الصفوف <code>first_class</code>، والأعمدة <code>line</code>، والقيمة العدد.</p>
+  <pre class="code" data-file="quality_log.csv"><code>=COUNTIFS(D:D, "N1", G:G, "defect", H:H, "scratch")</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · قارن الفئات بالدليل وسجّل المفقود والنادر <span class="min">6 د</span></h3>
+  <table>
+    <tr><th>الفئة في الدليل</th><th>N1</th><th>N2</th><th>ملاحظة</th></tr>
+    <tr><td>bent</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>color</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>flip</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>scratch</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>crack</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>thread</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>فئة ليست في الدليل</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>4 · احسب نسبة العيوب ونسبة أكبر فئة إلى أصغرها <span class="min">4 د</span></h3>
+  <pre class="code" data-file="quality_log.csv"><code>defect_rate = COUNTIF(G:G, "defect") / 20000
+imbalance   = largest class / smallest class that appears</code></pre>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب ثلاثة بنود لمذكرة الجاهزية <span class="min">4 د</span></h3>
+  <p>لكل بند: ما وجدت، ورقمه، وما لا يستطيع نموذج أن يتعلمه بسببه. احفظها: تعود في المختبر 2.4.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>كرر العدّ بحسب المقاس (<code>variant</code>)، وانظر ما يتغير مع المقاس M12.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>كم قطعة رُفضت من 20,000؟ وما نسبتها؟</li>
+  <li>أي فئة في الدليل لا تظهر في السجل إطلاقًا؟ ولماذا هذا أخطر من فئة نادرة؟</li>
+  <li>ماذا تعني فئة <code>other</code> على N2، وأين ذهبت <code>color</code>؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>502 مرفوضة من 20,000 (2.51%).</b> N1: انثناء 70، خدش 92، لون 43، مقلوبة 34، تلف السن 3. N2: انثناء 67، خدش 106، مقلوبة 43، other 43، تلف السن 1.</li>
+    <li><b>المفقود:</b> الشق (crack) صفر، والدليل يعده حرجًا: نموذج لا يرى شقًّا واحدًا لا يتعلمه، ولا نعرف هل غاب لأنه لا يقع أم لأن نموذج الإدخال لا يتيحه. <b>النادر:</b> تلف السن 4 فقط.</li>
+    <li><b>other على N2:</b> 43 قطعة، ولا color على N2. نموذج إدخال N2 لا يتيح «بقعة لون»، فتُسجّل other. الفئة نفسها باسمين على خطين.</li>
+    <li><b>عدم التوازن:</b> الخدش 198 أمام تلف السن 4، نحو 50 ضعفًا؛ والسليمة نحو 39 لكل معيبة.</li>
+    <li><b>التمرين الإضافي:</b> M12 من اليوم 19 على N2، 2,432 قطعة، ونسبة رفضه (2.51%) قريبة من غيره؛ لكن لم يره أي نموذج قبل ذلك.</li>
+    <li><b>الفخ:</b> عدّ other فئة جديدة صحيحة. التحقق: <code>uv run labs/solutions/check.py 2.1</code>.</li>
+  </ul>
+</details>
+</article>

@@ -1,0 +1,77 @@
+<article class="lab" data-lab="2.7">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>ست حالات استخدام مقيَّمة على القيمة وجاهزية البيانات والأثر في السلامة والجهد اللازم للتوسع، مع الواقعة لكل درجة.</li>
+    <li>الأولوية لكل حالة، والحالات التي تمر ببوابة السلامة.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/map/scoring_guide.txt" target="_blank"><b>map/scoring_guide.txt</b><span>دليل التقييم: المحاور الأربعة، والبوابة، وما يبقى خارج الخريطة</span></a>
+  <a href="files/map/use_cases.csv" target="_blank"><b>map/use_cases.csv</b><span>اثنتا عشرة حالة استخدام بوقائعها</span></a>
+  <a href="files/company_profile.txt" target="_blank"><b>company_profile.txt</b><span>تعريف المصنع</span></a>
+</div>
+<p class="small">الحالات اصطناعية. وقائع U01 وU02 وU03 من نتائج المختبرات 1.5 و1.7 و1.8، ووقائع U06 من مختبرات السجل. سياسة الذكاء الاصطناعي: مساعد كامل؛ تستطيع أن تطلب من مساعد اقتراح درجات، على أن تتحقق من كل درجة بواقعتها وتدافع عنها بنفسك.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اقرأ دليل التقييم ووقائع الحالات <span class="min">5 د</span></h3>
+  <p>تقيّم الحالات الست U01 إلى U06. الحالات U07 إلى U12 مقيَّمة في ملف البداية للمختبر 2.8.</p>
+</div>
+
+<div class="step">
+  <h3>2 · قيّم القيمة والجاهزية للحالات الست <span class="min">8 د</span></h3>
+  <p>القيمة من نطاقات الدليل، ويُخفض تقدير المورّد درجة. الجاهزية من الواقعة في <code>data_fact</code>.</p>
+</div>
+
+<div class="step">
+  <h3>3 · قيّم الأثر في السلامة والجهد <span class="min">6 د</span></h3>
+  <p>الأثر في السلامة من <code>safety_fact</code>: ماذا يحرّك مخرج النموذج، وقرب من؟ والجهد من <code>scale_fact</code>.</p>
+</div>
+
+<div class="step">
+  <h3>4 · احسب الأولوية وطبّق البوابة <span class="min">3 د</span></h3>
+  <pre class="code" data-file="use_cases.csv"><code>priority = value + readiness - effort
+gate     = safety_impact &gt;= 4</code></pre>
+  <table>
+    <tr><th>الحالة</th><th>القيمة</th><th>الجاهزية</th><th>السلامة</th><th>الجهد</th><th>الأولوية</th><th>بوابة</th></tr>
+    <tr><td>U01</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>U02</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>U03</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>U04</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>U05</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>U06</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>5 · قارن ترتيبك بترتيب زميل <span class="min">3 د</span></h3>
+  <p>الدرجة التي اختلفتما فيها، والواقعة التي تحسمها.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>قيّم حالتك الأولى من العمل التحضيري بالدليل نفسه.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>أي حالة من الست أعلى أولوية؟ وأيها تمر ببوابة السلامة؟</li>
+  <li>لماذا تنخفض جاهزية U02 مع أن قيمتها مقيسة؟</li>
+  <li>ماذا تفعل بالحالة U09 حين تصل إليها في المختبر 2.8؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>الدرجات (القيمة، الجاهزية، السلامة، الجهد، الأولوية):</b> U01: 5، 3، 2، 2، 6 · U02: 3، 2، 3، 3، 2 · U03: 2، 4، 4، 2، 4 وبوابة · U04: 3، 3، 5، 3، 3 وبوابة · U05: 5، 2، 2، 2، 5 · U06: 2، 5، 2، 1، 6.</li>
+    <li><b>الترتيب الكامل بالمفتاح:</b> U01، U06، U05، U12، U11، U08، U03، U04، U02، U07، U10؛ وU09 خارج الخريطة.</li>
+    <li><b>U02:</b> القيمة من المختبر 1.7، لكن النموذج مدرَّب على محاكاة عامة ولا تاريخ أعطال في المصنع: جاهزية 2.</li>
+    <li><b>الدرجة المقبولة:</b> فرق درجة واحدة في محور مع واقعة صحيحة يُقبل؛ درجة بلا واقعة لا تُقبل.</li>
+    <li><b>الفخ:</b> طرح السلامة من الأولوية بدل جعلها بوابة، فتصعد حالات خطرة سهلة. التحقق: <code>uv run labs/solutions/check.py 2.7</code>.</li>
+  </ul>
+</details>
+</article>

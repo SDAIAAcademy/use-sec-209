@@ -1,0 +1,7 @@
+/* USE-SEC-209: a day of eight sessions shows its agenda in two columns on the projected slide.
+   The phone's reading view keeps the engine's single column. */
+html:not(.ax-view-read) .deck .slide .agenda:has(> .item:nth-child(6)) {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+}

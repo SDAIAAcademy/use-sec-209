@@ -1,0 +1,80 @@
+<article class="lab" data-lab="1.7">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول السياسات الست: لكل سياسة الأعطال في الخدمة، والاستبدالات المخططة، والدورات المتروكة، والتكلفة.</li>
+    <li>توصية من سطرين لمدير الصيانة: السياسة، وما يغيّرها.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/engines/policy_sheet.csv" target="_blank"><b>engines/policy_sheet.csv</b><span>لكل آلة: دورة العطل، وأول دورة نزل فيها التقدير إلى 30 و50 و70</span></a>
+  <a href="files/engines/costs.csv" target="_blank"><b>engines/costs.csv</b><span>مهلة التجهيز، وتكلفة العطل، والاستبدال المخطط، والدورة المتروكة</span></a>
+</div>
+<p class="small">الآلات الأربعون نفسها في المختبر 1.6، من بيانات C-MAPSS العامة. التكاليف اصطناعية. لا يحتاج المختبر نتيجة المختبر 1.6. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اقرأ جدول التكلفة وورقة السياسات <span class="min">3 د</span></h3>
+  <p><b>الجدول الثابت T:</b> كل آلة تُستبدل عند الدورة T. إن تعطلت قبلها أو عندها فهو عطل في الخدمة. <b>المحفّز k:</b> يُطلب الاستبدال أول ما ينزل التقدير إلى k، ويحتاج الفريق 10 دورات للتجهيز. إن تعطلت الآلة قبل انتهاء المهلة، أو لم ينزل التقدير أبدًا، فهو عطل.</p>
+</div>
+
+<div class="step">
+  <h3>2 · احسب نتائج الجداول الثابتة الثلاثة <span class="min">7 د</span></h3>
+  <pre class="code" data-file="policy_sheet.csv, T in H1"><code>fail_T    =IF(B2&lt;=$H$1, 1, 0)
+unused_T  =IF(B2&gt;$H$1, B2-$H$1, 0)</code></pre>
+  <p>لـ T = 130 و160 و190: مجموع الأعطال، والمخطط (40 ناقص الأعطال)، ومجموع الدورات المتروكة.</p>
+</div>
+
+<div class="step">
+  <h3>3 · احسب نتائج المحفّزات الثلاثة بمهلة 10 دورات <span class="min">8 د</span></h3>
+  <pre class="code" data-file="policy_sheet.csv, trigger column C"><code>fail_k    =IF(OR(C2="", B2&lt;C2+10), 1, 0)
+unused_k  =IF(fail_k=1, 0, B2-(C2+10))</code></pre>
+  <p>كرر للأعمدة الثلاثة: <code>first_cycle_forecast_le_30</code> و<code>_50</code> و<code>_70</code>.</p>
+</div>
+
+<div class="step">
+  <h3>4 · سعّر السياسات الست واملأ الجدول <span class="min">4 د</span></h3>
+  <pre class="code" data-file="costs.csv"><code>cost = failures*240000 + planned*45000 + unused_cycles*300</code></pre>
+  <table>
+    <tr><th>السياسة</th><th>أعطال</th><th>مخطط</th><th>دورات متروكة</th><th>التكلفة (ريال)</th></tr>
+    <tr><td>جدول 130</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>جدول 160</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>جدول 190</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>محفّز 30</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>محفّز 50</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>محفّز 70</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب توصيتك لمدير الصيانة وما يغيّرها <span class="min">3 د</span></h3>
+  <p>السياسة الأرخص، والفرق عن أرخص جدول ثابت، والشرط الذي يقلب التوصية. تذكّر من أين جاءت بيانات التدريب.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>أعد التسعير بنصف تكلفة العطل (120,000 ريال). هل تتغير السياسة الأرخص؟</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>لماذا يسبب المحفّز 30 أعطالًا أكثر من الجدول 130؟</li>
+  <li>ما السياسة الأرخص؟ وكم توفر مقابل أرخص جدول ثابت؟</li>
+  <li>أي رقم في جدولك يعتمد على أن النموذج دُرّب على آلات تشبه آلات متين؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>الجدول (أعطال، مخطط، متروكة، التكلفة):</b> جدول 130: 1، 39، 3,038، 2,906,400 · جدول 160: 6، 34، 1,918، 3,545,400 · جدول 190: 13، 27، 1,028، 4,643,400 · محفّز 30: 16، 24، 283، 5,004,900 · محفّز 50: 2، 38، 788، 2,426,400 · محفّز 70: 0، 40، 1,616، 2,284,800.</li>
+    <li><b>الأرخص محفّز 70</b>، ويوفر 621,600 ريال مقابل جدول 130 على 40 آلة. المحفّز 30 الأغلى: النموذج متفائل قرب العطل (المختبر 1.6).</li>
+    <li><b>بنصف تكلفة العطل:</b> الأرخص محفّز 50 (2,186,400).</li>
+    <li><b>الشرط:</b> النموذج دُرّب على محاكاة عامة. قبل الاعتماد عليه: تجربة صامتة على آلات متين، ومقارنة تقديراته بفحص القطع المستبدلة.</li>
+    <li><b>الفخ:</b> نسيان مهلة العشر دورات، فيبدو المحفّز 30 جيدًا. أو حساب الدورات المتروكة للآلات المتعطلة.</li>
+    <li>التحقق: <code>uv run labs/solutions/check.py 1.7</code>.</li>
+  </ul>
+</details>
+</article>

@@ -1,0 +1,801 @@
+{
+ "1.3": {
+  "a_b_same": 182,
+  "either_defect": 92,
+  "both_defect": 74,
+  "positive_agreement": 0.804,
+  "disagreements_by_class": {
+   "scratch": 16,
+   "bent": 2
+  },
+  "a_vs_reference": {
+   "agree": 196,
+   "missed": 3,
+   "false_calls": 1
+  },
+  "b_vs_reference": {
+   "agree": 184,
+   "missed": 9,
+   "false_calls": 7
+  },
+  "defects_121_200": 34
+ },
+ "1.2": {
+  "defects_1_120": 51,
+  "by_class_1_120": {
+   "bent": 16,
+   "color": 5,
+   "flip": 16,
+   "scratch": 14
+  }
+ },
+ "1.4": {
+  "defects": 85,
+  "goods": 115,
+  "by_class": {
+   "bent": 23,
+   "color": 20,
+   "flip": 21,
+   "scratch": 21
+  },
+  "table": {
+   "0.1": {
+    "missed": 0,
+    "false_rejects": 111,
+    "miss_rate": 0.0,
+    "frr": 0.9652,
+    "missed_by_class": {
+     "bent": 0,
+     "color": 0,
+     "flip": 0,
+     "scratch": 0
+    }
+   },
+   "0.2": {
+    "missed": 3,
+    "false_rejects": 79,
+    "miss_rate": 0.0353,
+    "frr": 0.687,
+    "missed_by_class": {
+     "bent": 0,
+     "color": 0,
+     "flip": 0,
+     "scratch": 3
+    }
+   },
+   "0.3": {
+    "missed": 12,
+    "false_rejects": 48,
+    "miss_rate": 0.1412,
+    "frr": 0.4174,
+    "missed_by_class": {
+     "bent": 3,
+     "color": 2,
+     "flip": 0,
+     "scratch": 7
+    }
+   },
+   "0.4": {
+    "missed": 16,
+    "false_rejects": 29,
+    "miss_rate": 0.1882,
+    "frr": 0.2522,
+    "missed_by_class": {
+     "bent": 4,
+     "color": 4,
+     "flip": 0,
+     "scratch": 8
+    }
+   },
+   "0.5": {
+    "missed": 23,
+    "false_rejects": 20,
+    "miss_rate": 0.2706,
+    "frr": 0.1739,
+    "missed_by_class": {
+     "bent": 7,
+     "color": 5,
+     "flip": 0,
+     "scratch": 11
+    }
+   },
+   "0.6": {
+    "missed": 26,
+    "false_rejects": 13,
+    "miss_rate": 0.3059,
+    "frr": 0.113,
+    "missed_by_class": {
+     "bent": 8,
+     "color": 5,
+     "flip": 0,
+     "scratch": 13
+    }
+   },
+   "0.7": {
+    "missed": 30,
+    "false_rejects": 10,
+    "miss_rate": 0.3529,
+    "frr": 0.087,
+    "missed_by_class": {
+     "bent": 8,
+     "color": 5,
+     "flip": 0,
+     "scratch": 17
+    }
+   }
+  }
+ },
+ "slides_line_s": {
+  "parts": 1000,
+  "defects": 60,
+  "table": {
+   "0.3": {
+    "miss_rate": 0.067,
+    "frr": 0.335,
+    "cost_per_1000": 186.0,
+    "cost_at_sample_prevalence": 446.0
+   },
+   "0.5": {
+    "miss_rate": 0.383,
+    "frr": 0.063,
+    "cost_per_1000": 331.5,
+    "cost_at_sample_prevalence": 1863.6
+   },
+   "0.7": {
+    "miss_rate": 0.867,
+    "frr": 0.003,
+    "cost_per_1000": 694.6,
+    "cost_at_sample_prevalence": 4161.2
+   }
+  }
+ },
+ "1.5": {
+  "costs": {
+   "0.1": {
+    "cost_per_1000": 382.2,
+    "cost_at_pack_prevalence": 222.0,
+    "flagged_per_min": 86.9,
+    "within_capacity": false
+   },
+   "0.2": {
+    "cost_per_1000": 300.3,
+    "cost_at_pack_prevalence": 1358.2,
+    "flagged_per_min": 62.1,
+    "within_capacity": false
+   },
+   "0.3": {
+    "cost_per_1000": 278.3,
+    "cost_at_pack_prevalence": 4896.8,
+    "flagged_per_min": 38.0,
+    "within_capacity": false
+   },
+   "0.4": {
+    "cost_per_1000": 250.4,
+    "cost_at_pack_prevalence": 6456.8,
+    "flagged_per_min": 23.2,
+    "within_capacity": false
+   },
+   "0.5": {
+    "cost_per_1000": 285.3,
+    "cost_at_pack_prevalence": 9240.4,
+    "flagged_per_min": 16.2,
+    "within_capacity": false
+   },
+   "0.6": {
+    "cost_per_1000": 289.5,
+    "cost_at_pack_prevalence": 10426.6,
+    "flagged_per_min": 10.7,
+    "within_capacity": true
+   },
+   "0.7": {
+    "cost_per_1000": 316.8,
+    "cost_at_pack_prevalence": 12018.6,
+    "flagged_per_min": 8.3,
+    "within_capacity": true
+   }
+  },
+  "no_model_cost_per_1000": 800.0,
+  "cheapest": "0.4",
+  "cheapest_within_capacity": "0.6",
+  "vendor_threshold": "0.5",
+  "latency": {
+   "edge_median": 48.0,
+   "edge_p99": 67.0,
+   "cloud_median": 171.0,
+   "cloud_p99": 1283.0,
+   "edge_over_budget": 0,
+   "cloud_over_budget": 73,
+   "cloud_over_budget_share": 0.0365,
+   "cloud_unjudged_per_hour": 197.0
+  }
+ },
+ "1.6": {
+  "machines": 40,
+  "rows": 8236,
+  "bands": {
+   "0-15": {
+    "n": 640,
+    "mean_error": 11.2,
+    "mae": 15.1,
+    "share_over_by_15": 0.441
+   },
+   "16-30": {
+    "n": 600,
+    "mean_error": 19.8,
+    "mae": 22.2,
+    "share_over_by_15": 0.575
+   },
+   "31-60": {
+    "n": 1200,
+    "mean_error": 22.9,
+    "mae": 24.3,
+    "share_over_by_15": 0.658
+   },
+   "61-125": {
+    "n": 2600,
+    "mean_error": 4.6,
+    "mae": 16.2,
+    "share_over_by_15": 0.299
+   }
+  },
+  "failure_cycle_min": 128,
+  "failure_cycle_max": 362,
+  "failure_cycle_median": 201.5
+ },
+ "1.7": {
+  "policies": {
+   "fixed_130": {
+    "failures": 1,
+    "planned": 39,
+    "wasted_cycles": 3038,
+    "cost": 2906400
+   },
+   "fixed_160": {
+    "failures": 6,
+    "planned": 34,
+    "wasted_cycles": 1918,
+    "cost": 3545400
+   },
+   "fixed_190": {
+    "failures": 13,
+    "planned": 27,
+    "wasted_cycles": 1028,
+    "cost": 4643400
+   },
+   "trigger_30": {
+    "failures": 16,
+    "planned": 24,
+    "wasted_cycles": 283,
+    "cost": 5004900
+   },
+   "trigger_50": {
+    "failures": 2,
+    "planned": 38,
+    "wasted_cycles": 788,
+    "cost": 2426400
+   },
+   "trigger_70": {
+    "failures": 0,
+    "planned": 40,
+    "wasted_cycles": 1616,
+    "cost": 2284800
+   }
+  },
+  "cheapest": "trigger_70",
+  "cheapest_if_failure_cost_halved": "trigger_50",
+  "costs_if_failure_cost_halved": {
+   "fixed_130": 2786400,
+   "fixed_160": 2825400,
+   "fixed_190": 3083400,
+   "trigger_30": 3084900,
+   "trigger_50": 2186400,
+   "trigger_70": 2284800
+  }
+ },
+ "slides_fd003": {
+  "bands": {
+   "0-15": {
+    "n": 640,
+    "mean_error": 9.5,
+    "mae": 12.4,
+    "share_over_by_15": 0.317
+   },
+   "16-30": {
+    "n": 600,
+    "mean_error": 19.5,
+    "mae": 20.6,
+    "share_over_by_15": 0.602
+   },
+   "31-60": {
+    "n": 1200,
+    "mean_error": 23.5,
+    "mae": 24.0,
+    "share_over_by_15": 0.667
+   },
+   "61-125": {
+    "n": 2600,
+    "mean_error": 3.6,
+    "mae": 16.6,
+    "share_over_by_15": 0.287
+   }
+  },
+  "policies": {
+   "fixed_130": {
+    "failures": 0,
+    "planned": 40,
+    "wasted_cycles": 4257,
+    "cost": 3077100
+   },
+   "fixed_160": {
+    "failures": 2,
+    "planned": 38,
+    "wasted_cycles": 3063,
+    "cost": 3108900
+   },
+   "fixed_190": {
+    "failures": 10,
+    "planned": 30,
+    "wasted_cycles": 2009,
+    "cost": 4352700
+   },
+   "trigger_30": {
+    "failures": 10,
+    "planned": 30,
+    "wasted_cycles": 299,
+    "cost": 3839700
+   },
+   "trigger_50": {
+    "failures": 2,
+    "planned": 38,
+    "wasted_cycles": 938,
+    "cost": 2471400
+   },
+   "trigger_70": {
+    "failures": 0,
+    "planned": 40,
+    "wasted_cycles": 1802,
+    "cost": 2340600
+   }
+  },
+  "cheapest": "trigger_70"
+ },
+ "1.8": {
+  "vendor_style_saving": 0.1917,
+  "per_tonne_pilot_vs_baseline": 0.1286,
+  "fair_on_vs_off_per_tonne": 0.0549,
+  "days_on": 15,
+  "days_off": 15,
+  "kwh_per_tonne_on": 674.93,
+  "kwh_per_tonne_off": 714.13,
+  "kwh_per_tonne_baseline": 796.98,
+  "annual_value_claimed_sar": 486000.0,
+  "annual_value_fair_sar": 115000.0
+ },
+ "2.1": {
+  "parts": 20000,
+  "called_defect": 502,
+  "called_rate": 0.0251,
+  "by_line_class": {
+   "N1": {
+    "bent": 70,
+    "scratch": 92,
+    "color": 43,
+    "flip": 34,
+    "thread": 3
+   },
+   "N2": {
+    "flip": 43,
+    "bent": 67,
+    "scratch": 106,
+    "other": 43,
+    "thread": 1
+   }
+  },
+  "manual_classes": [
+   "bent",
+   "color",
+   "flip",
+   "scratch",
+   "crack",
+   "thread"
+  ],
+  "missing_everywhere": [
+   "crack"
+  ],
+  "rare": {
+   "thread": 4
+  },
+  "color_on_N2": 0,
+  "other_on_N2": 43,
+  "M12_first_day": 19,
+  "M12_parts": 2432
+ },
+ "2.2": {
+  "reinspected": 6295,
+  "rejects_reinspected": 502,
+  "rejects_confirmed": 420,
+  "accepts_sampled": 5793,
+  "escapes": 24,
+  "escapes_by_class_shift": {
+   "scratch|C": 16,
+   "scratch|A": 2,
+   "thread|A": 2,
+   "bent|A": 1,
+   "flip|B": 1,
+   "bent|B": 1,
+   "flip|C": 1
+  },
+  "accepts_sampled_by_shift": {
+   "A": 1937,
+   "B": 1890,
+   "C": 1966
+  }
+ },
+ "2.3": {
+  "cam_N1_daily": {
+   "1": 127.8,
+   "2": 127.9,
+   "3": 128.0,
+   "4": 128.1,
+   "5": 128.2,
+   "6": 128.1,
+   "7": 127.7,
+   "8": 128.2,
+   "9": 128.3,
+   "10": 126.5,
+   "11": 125.5,
+   "12": 124.1,
+   "13": 123.1,
+   "14": 121.9,
+   "15": 120.8,
+   "16": 119.2,
+   "17": 118.2,
+   "18": 116.9,
+   "19": 115.6,
+   "20": 114.4,
+   "21": 112.9,
+   "22": 111.8,
+   "23": 128.0,
+   "24": 128.1,
+   "25": 128.2,
+   "26": 127.9,
+   "27": 128.0,
+   "28": 128.1,
+   "29": 127.9,
+   "30": 128.0
+  },
+  "temp_N2_daily": {
+   "1": 45.9,
+   "2": 46.1,
+   "3": 45.9,
+   "4": 46.1,
+   "5": 46.0,
+   "6": 46.0,
+   "7": 46.0,
+   "8": 46.1,
+   "9": 46.1,
+   "10": 46.0,
+   "11": 45.9,
+   "12": 45.9,
+   "13": 46.0,
+   "14": 46.0,
+   "15": 50.2,
+   "16": 50.2,
+   "17": 50.2,
+   "18": 50.2,
+   "19": 50.1,
+   "20": 50.2,
+   "21": 50.3,
+   "22": 50.2,
+   "23": 50.2,
+   "24": 50.1,
+   "25": 50.2,
+   "26": 50.1,
+   "27": 50.2,
+   "28": 50.3,
+   "29": 50.4,
+   "30": 50.1
+  },
+  "cam_N1_first_day_below_120": 16,
+  "cam_N1_min": 111.8,
+  "temp_N2_step_day": 15
+ },
+ "1.1": {
+  "head": [
+   "deployment",
+   "input_data",
+   "label_or_truth",
+   "who_labels",
+   "when_truth_arrives",
+   "data_owner",
+   "decision_owner",
+   "who_can_stop"
+  ],
+  "rows": [
+   [
+    "D1",
+    "صورة لكل صامولة من الكاميرا",
+    "سليمة أو معيبة ونوع العيب",
+    "فرقة الفحص (رئيسة المفتشين)",
+    "فورًا للمرفوضات، وبعد أسابيع للمقبولة (شكوى عميل)",
+    "الجودة؛ ونسخة لدى المورّد بعقد",
+    "مديرة الجودة (العتبة)",
+    "مشرف الخط (البوابة)"
+   ],
+   [
+    "D2",
+    "اهتزاز وحرارة وضغط لكل دورة",
+    "دورة العطل الفعلية أو حالة القطعة بعد الاستبدال",
+    "لا أحد اليوم: لا تاريخ أعطال",
+    "عند العطل أو بعد الاستبدال، أي متأخرة جدًّا أو لا تأتي",
+    "الصيانة (السجل التاريخي)",
+    "مدير الصيانة (السياسة)",
+    "فني الصيانة ومشغل الآلة"
+   ],
+   [
+    "D3",
+    "ضغط وتدفق وكهرباء كل دقيقة",
+    "كهرباء لكل طن في اليوم",
+    "لا وسم: عداد وإنتاج",
+    "نهاية كل يوم",
+    "المرافق؛ وتمر إلى سحابة المورّد",
+    "مهندس المرافق (الحدود)",
+    "مهندس المرافق بمفتاح التحكم المحلي"
+   ],
+   [
+    "D4",
+    "صورة الصندوق على السير",
+    "نجاح الالتقاط أو فشله",
+    "آلي في كل دورة؛ و300 صورة وسمها فني الخلية",
+    "فورًا",
+    "الإنتاج والمكامل",
+    "مهندسة السلامة الوظيفية (تقييم المخاطر)",
+    "أي شخص في المنطقة (زر الطوارئ والستارة)"
+   ]
+  ]
+ },
+ "2.4": {
+  "findings": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8"
+  ]
+ },
+ "2.5": {
+  "head": [
+   "change",
+   "affects_motion_or_safeguard",
+   "needs_risk_reassessment",
+   "needs_ot_security_review",
+   "evidence_before_restart",
+   "approver"
+  ],
+  "rows": [
+   [
+    "C1",
+    "yes",
+    "yes",
+    "yes",
+    "اختبار على صناديق المنتج الجديد في الموقع، وتحقق أن الرؤية لا تمس دوائر الأمان",
+    "مهندسة السلامة الوظيفية ومدير الإنتاج"
+   ],
+   [
+    "C2",
+    "yes",
+    "yes",
+    "no",
+    "إعادة حساب مسافات الأمان وزمن التوقف عند السرعة الجديدة",
+    "مهندسة السلامة الوظيفية"
+   ],
+   [
+    "C3",
+    "yes",
+    "yes",
+    "no",
+    "حساب مسافة الأمان الجديدة للستارة واختبار التوقف",
+    "مهندسة السلامة الوظيفية"
+   ],
+   [
+    "C4",
+    "yes",
+    "yes",
+    "no",
+    "تقييم مخاطر جديد لتطبيق تعاوني: تغيير جوهري في الافتراض الأساسي",
+    "مهندسة السلامة الوظيفية ومدير المصنع"
+   ],
+   [
+    "C5",
+    "no",
+    "no",
+    "no",
+    "مراجعة أن الأزرار الأمنية لم تتغير",
+    "مشرف الخلية"
+   ],
+   [
+    "C6",
+    "no",
+    "no",
+    "yes",
+    "تقييم مخاطر سيبرانية قبل منح الدخول، ودخول محدود بمدة ومصادقة متعددة وتسجيل",
+    "مسؤول أمن التقنيات التشغيلية"
+   ],
+   [
+    "C7",
+    "yes",
+    "yes",
+    "no",
+    "التوأم يساعد في التصميم ولا يغني عن التحقق في الموقع",
+    "مهندسة السلامة الوظيفية"
+   ],
+   [
+    "C8",
+    "no",
+    "no",
+    "yes",
+    "تحقق موثق من الطراز والإعدادات، وفحص أمن القطعة قبل التشغيل",
+    "مشرف الصيانة ومسؤول أمن التقنيات التشغيلية"
+   ]
+  ],
+  "reassess": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C7"
+  ],
+  "ot_review": [
+   "C1",
+   "C6",
+   "C8"
+  ]
+ },
+ "2.6": {
+  "head": [
+   "role",
+   "may_stop",
+   "may_restart_after_safety_stop",
+   "must_be_informed_of_model_update"
+  ],
+  "rows": [
+   [
+    "مشغل الخلية",
+    "yes",
+    "no",
+    "yes"
+   ],
+   [
+    "أي عامل في المنطقة",
+    "yes",
+    "no",
+    "no"
+   ],
+   [
+    "مشرف الوردية",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   [
+    "فني الصيانة",
+    "yes",
+    "no",
+    "yes"
+   ],
+   [
+    "مهندسة السلامة الوظيفية",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   [
+    "مهندس المكامل عن بعد",
+    "no",
+    "no",
+    "yes"
+   ],
+   [
+    "مسؤول أمن التقنيات التشغيلية",
+    "yes",
+    "no",
+    "yes"
+   ]
+  ]
+ },
+ "2.7": {
+  "scores": {
+   "U01": [
+    5,
+    3,
+    2,
+    2
+   ],
+   "U02": [
+    3,
+    2,
+    3,
+    3
+   ],
+   "U03": [
+    2,
+    4,
+    4,
+    2
+   ],
+   "U04": [
+    3,
+    3,
+    5,
+    3
+   ],
+   "U05": [
+    5,
+    2,
+    2,
+    2
+   ],
+   "U06": [
+    2,
+    5,
+    2,
+    1
+   ],
+   "U07": [
+    3,
+    2,
+    5,
+    4
+   ],
+   "U08": [
+    4,
+    3,
+    1,
+    3
+   ],
+   "U09": null,
+   "U10": [
+    1,
+    3,
+    3,
+    3
+   ],
+   "U11": [
+    2,
+    4,
+    3,
+    1
+   ],
+   "U12": [
+    3,
+    4,
+    1,
+    2
+   ]
+  },
+  "ranking": [
+   "U01",
+   "U06",
+   "U05",
+   "U12",
+   "U11",
+   "U08",
+   "U03",
+   "U04",
+   "U02",
+   "U07",
+   "U10"
+  ],
+  "gated": [
+   "U03",
+   "U04",
+   "U07"
+  ],
+  "off_map": [
+   "U09"
+  ]
+ }
+}

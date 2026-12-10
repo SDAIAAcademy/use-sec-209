@@ -1,0 +1,78 @@
+<article class="lab" data-lab="2.6">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>مصفوفة صلاحية لسبعة أدوار: من يوقف الخلية، ومن يعيد تشغيلها بعد وقفة أمان، ومن يُبلَّغ بتحديث نموذج الرؤية.</li>
+    <li>قرار مكتوب في ثلاثة أحداث طارئة.</li>
+    <li>شروط الدخول عن بعد للتغيير C6.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/robot/stop_authority_sheet.csv" target="_blank"><b>robot/stop_authority_sheet.csv</b><span>المصفوفة الفارغة</span></a>
+  <a href="files/robot/injects.txt" target="_blank"><b>robot/injects.txt</b><span>الأحداث الثلاثة</span></a>
+  <a href="files/robot/change_request_CR-27-014.txt" target="_blank"><b>robot/change_request_CR-27-014.txt</b><span>طلب التعديل، والتغيير C6</span></a>
+</div>
+<div class="callout warn"><b>دون ذكاء اصطناعي.</b> لا يحتاج المختبر نتيجة المختبر 2.5. الأدوار والأحداث اصطناعية.</div>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · املأ مصفوفة الإيقاف وإعادة التشغيل والإبلاغ <span class="min">6 د</span></h3>
+  <p>ثلاثة أعمدة بـ<code>yes</code> أو <code>no</code>. الإيقاف حق، وإعادة التشغيل بعد وقفة أمان قرار يحتاج من يعرف السبب.</p>
+</div>
+
+<div class="step">
+  <h3>2 · قرر في الأحداث الثلاثة <span class="min">7 د</span></h3>
+  <table>
+    <tr><th>الحدث</th><th>من يوقف</th><th>من يقرر العودة</th><th>من يُبلَّغ</th><th>الدليل قبل العودة</th></tr>
+    <tr><td>I1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>I2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>I3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>3 · اكتب شروط الدخول عن بعد للتغيير C6 <span class="min">5 د</span></h3>
+  <p>ضوابط الأمن السيبراني للأنظمة التشغيلية (OTCC) تضع شروطًا للدخول عن بعد ولتنزيل التحديثات. علّم ما يحققه C6 كما كُتب:</p>
+  <table>
+    <tr><th>الشرط</th><th>هل يحققه C6؟</th></tr>
+    <tr><td>الدخول مقيَّد ويُفتح عند الحاجة وبمبرر، لا دائمًا</td><td class="fill"></td></tr>
+    <tr><td>تقييم مخاطر سيبرانية قبل منحه</td><td class="fill"></td></tr>
+    <tr><td>مصادقة متعددة العوامل وقناة مشفرة</td><td class="fill"></td></tr>
+    <tr><td>لمدة محددة وبصلاحيات محدودة</td><td class="fill"></td></tr>
+    <tr><td>الجلسة مراقبة ومسجلة</td><td class="fill"></td></tr>
+    <tr><td>التحديث يُجرَّب في بيئة منفصلة قبل الإنتاج</td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>4 · اقرأ قرارك في الحدث الثالث على زميل <span class="min">2 د</span></h3>
+  <p>جملة واحدة لمشغلة الخلية، وجملة واحدة للمشرف.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>اكتب الجملة التي تضعها على لوحة الخلية عن حق الإيقاف.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>هل تحتاج مشغلة الخلية إذنًا لتوقفها في الحدث I3؟</li>
+  <li>من يقرر إعادة التشغيل بعد وقفات الأمان في الحدث I2؟</li>
+  <li>كم شرطًا من الستة يحققه C6 كما كُتب؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>المصفوفة:</b> كل الأدوار توقف إلا مهندس المكامل عن بعد. إعادة التشغيل بعد وقفة أمان: مشرف الوردية ومهندسة السلامة الوظيفية فقط. يُبلَّغ بالتحديث الجميع إلا «أي عامل في المنطقة». المفتاح في <code>solutions/D2_6_rc2_stop_authority.md</code>.</li>
+    <li><b>I1:</b> تحديث لم يطلبه أحد: يوقف المشرف الخلية، ويعزل مسؤول أمن التقنيات التشغيلية الدخول عن بعد، وتعود الخلية على النسخة المعتمدة بعد التحقق، ويُبلَّغ المكامل ومهندسة السلامة.</li>
+    <li><b>I2:</b> ثلاث وقفات بلا سبب: لا إعادة تشغيل من المشغل؛ يقرر المشرف ومهندسة السلامة بعد معرفة السبب.</li>
+    <li><b>I3:</b> المشغلة توقف دون إذن، والهدف الإنتاجي لا يلغي حق الإيقاف. المشرف لا يأمرها بالإكمال؛ يحقق في السبب.</li>
+    <li><b>C6:</b> لا يحقق أيًّا من الستة كما كُتب («دخول دائم» عبر سحابة لتنزيل النسخ دون زيارة). الشروط من نص ضوابط OTCC الذي قُرئ في بناء المقرر، بصياغة المقرر.</li>
+    <li><b>الفخ:</b> جعل إعادة التشغيل حقًّا لكل من يوقف. التحقق: <code>uv run labs/solutions/check.py 2.6</code>.</li>
+  </ul>
+</details>
+</article>

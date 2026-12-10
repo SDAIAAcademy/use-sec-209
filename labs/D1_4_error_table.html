@@ -1,0 +1,83 @@
+<article class="lab" data-lab="1.4">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول أخطاء نموذج «بصر» عند سبع عتبات: المعيبة الفائتة، والسليمة المرفوضة، ومعدل الإخفاق في الاكتشاف، ومعدل الرفض الخاطئ.</li>
+    <li>الإخفاق بحسب نوع العيب عند ثلاث عتبات.</li>
+    <li>جملة واحدة: ماذا يحدث للمعدلين حين ترتفع العتبة.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/inspection/model_scores.csv" target="_blank"><b>inspection/model_scores.csv</b><span>درجة «بصر» لكل صورة من 0 إلى 1</span></a>
+  <a href="files/start/reference_labels.csv" target="_blank"><b>start/reference_labels.csv</b><span>الوسوم المرجعية للصور المئتين بعد الفصل في الخلاف</span></a>
+</div>
+<p class="small">الوسوم المرجعية معروفة بالبناء (كل صورة اصطناعية رُسمت بفئتها)، ونعاملها هنا وسومًا فصلت فيها رئيسة المفتشين. درجات «بصر» حسبها نموذج كشف شذوذ بسيط في بناء المقرر، تعلّم من 127 صورة سليمة ليست بين المئتين. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اجمع الدرجات والوسوم المرجعية في جدول واحد <span class="min">4 د</span></h3>
+  <p>الملفان بترتيب الصور نفسه. ضع الدرجة بجانب الوسم ونوع العيب. عُدّ المعيبة والسليمة.</p>
+  <pre class="code" data-file="A image_id, B label, C defect_type, D basar_score"><code>defects   =COUNTIF(B:B, "defect")
+goods     =COUNTIF(B:B, "ok")</code></pre>
+</div>
+
+<div class="step">
+  <h3>2 · احسب الفائتة والمرفوضة عند العتبة 0.5 <span class="min">6 د</span></h3>
+  <p>النموذج يرفض القطعة إن كانت درجتها 0.5 أو أكثر. <b>الفائتة</b> معيبة درجتها أقل من العتبة. <b>المرفوضة خطأً</b> سليمة درجتها عند العتبة أو فوقها.</p>
+  <pre class="code" data-file="threshold in G2"><code>missed          =COUNTIFS(B:B, "defect", D:D, "&lt;"&amp;G2)
+false_rejects   =COUNTIFS(B:B, "ok", D:D, "&gt;="&amp;G2)
+miss_rate       = missed / defects
+false_reject_rate = false_rejects / goods</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · أكمل الجدول عند العتبات السبع <span class="min">8 د</span></h3>
+  <table>
+    <tr><th>العتبة</th><th>فائتة</th><th>معدل الإخفاق</th><th>مرفوضة خطأً</th><th>معدل الرفض الخاطئ</th></tr>
+    <tr><td>0.1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.5 (المورّد)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.6</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.7</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>4 · احسب الإخفاق بحسب نوع العيب عند ثلاث عتبات <span class="min">5 د</span></h3>
+  <pre class="code" data-file="defect type in H2"><code>missed_type   =COUNTIFS(C:C, H2, D:D, "&lt;"&amp;G2)</code></pre>
+  <p>عند 0.3 و0.5 و0.7، لكل من <code>bent</code> و<code>color</code> و<code>flip</code> و<code>scratch</code>. أي نوع يفوّته النموذج أكثر؟</p>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب ما يتغير حين ترتفع العتبة <span class="min">2 د</span></h3>
+  <p>جملة واحدة عن المعدلين، وجملة عن النوع الذي يفوت أكثر. احفظ الجدول: يبدأ منه المختبر 1.5.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>ارسم المعدلين على محور العتبة في رسم واحد، وعلّم موضع عتبة المورّد.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>عند عتبة المورّد 0.5، كم معيبة فاتت من 85؟ وكم سليمة رُفضت من 115؟</li>
+  <li>أي نوع عيب لا يفوت عند أي عتبة؟ وأيها يفوت أكثر؟</li>
+  <li>لماذا لا يكفي رقم «دقة» واحد لوصف هذا النموذج؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>85 معيبة و115 سليمة.</b> الجدول (فائتة، معدل الإخفاق، مرفوضة، معدل الرفض): 0.1: 0، 0.0%، 111، 96.5% · 0.2: 3، 3.5%، 79، 68.7% · 0.3: 12، 14.1%، 48، 41.7% · 0.4: 16، 18.8%، 29، 25.2% · 0.5: 23، 27.1%، 20، 17.4% · 0.6: 26، 30.6%، 13، 11.3% · 0.7: 30، 35.3%، 10، 8.7%.</li>
+    <li><b>بحسب النوع:</b> المقلوبة لا تفوت أبدًا. عند 0.5: انثناء 7، لون 5، خدش 11.</li>
+    <li><b>الفخ:</b> قسمة الفائتة على 200 بدل 85، أو المرفوضة على 200 بدل 115. المعدل يُقسم على فئته.</li>
+    <li><b>الفخ الثاني:</b> «أكبر من» بدل «أكبر من أو يساوي» عند العتبة: تتغير بضعة صفوف.</li>
+    <li>من يتأخر في المختبر 1.5 يبدأ من <code>files/start/rates_by_threshold.csv</code>. التحقق: <code>uv run labs/solutions/check.py 1.4</code>.</li>
+  </ul>
+</details>
+</article>

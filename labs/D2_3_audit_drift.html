@@ -1,0 +1,73 @@
+<article class="lab" data-lab="2.3">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>ثلاثة رسوم يومية: سطوع الكاميرا، وحرارة عمود القلوظة، وقطر الثقب، لكل خط.</li>
+    <li>لكل تغيّر: نوعه (انحراف تدريجي، أو قفزة، أو منتج جديد)، ويوم بدايته، والحدث الذي يفسره.</li>
+    <li>ثلاثة بنود لمذكرة الجاهزية.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/quality/quality_log.csv" target="_blank"><b>quality/quality_log.csv</b><span>الأعمدة <code>cam_brightness</code> و<code>spindle_temp_c</code> و<code>bore_mm</code></span></a>
+  <a href="files/quality/quality_manual.txt" target="_blank"><b>quality/quality_manual.txt</b><span>أحداث الخطوط في الشهر</span></a>
+</div>
+<p class="small">لا يحتاج المختبر نتيجة المختبرين 2.1 و2.2. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · ابنِ المتوسط اليومي لسطوع الكاميرا بحسب الخط <span class="min">6 د</span></h3>
+  <p>جدول محوري: الصفوف <code>day</code>، والأعمدة <code>line</code>، والقيمة متوسط <code>cam_brightness</code>. ارسمه خطين.</p>
+</div>
+
+<div class="step">
+  <h3>2 · ابنِ المتوسط اليومي لحرارة عمود القلوظة <span class="min">5 د</span></h3>
+  <p>الجدول نفسه بـ<code>spindle_temp_c</code>. ابحث عن تغيّر يحدث في يوم واحد.</p>
+</div>
+
+<div class="step">
+  <h3>3 · قارن قطر الثقب بحسب المقاس والخط <span class="min">5 د</span></h3>
+  <pre class="code" data-file="quality_log.csv"><code>=AVERAGEIFS(K:K, E:E, "M12")
+first M12 day =MINIFS(B:B, E:E, "M12")</code></pre>
+</div>
+
+<div class="step">
+  <h3>4 · اربط كل تغيّر بحدث في دليل الجودة <span class="min">5 د</span></h3>
+  <table>
+    <tr><th>التغيّر</th><th>الخط</th><th>النوع</th><th>من اليوم</th><th>الحدث</th></tr>
+    <tr><td>سطوع الكاميرا</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>حرارة عمود القلوظة</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>قطر الثقب</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب البنود الثلاثة لمذكرة الجاهزية <span class="min">4 د</span></h3>
+  <p>لكل بند: ما الذي تغيّر، وماذا يعني لنموذج دُرّب على الأيام الأولى، وما يُصلح.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>اقترح قاعدة إنذار من سطر واحد تكشف انحراف الكاميرا قبل يوم 16.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>من أي يوم يبدأ سطوع الكاميرا بالهبوط على N1؟ ومتى يعود؟</li>
+  <li>هل تغيّرت حرارة عمود القلوظة على N2 فعلًا، أم الحساس؟ كيف تعرف؟</li>
+  <li>لماذا لا يُعد تغيّر قطر الثقب عطلًا في الحساس؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>الكاميرا N1:</b> نحو 128 حتى اليوم 9، ثم هبوط تدريجي (126.5 في اليوم 10، تحت 120 من اليوم 16، 111.8 في اليوم 22)، ثم 128.0 في اليوم 23 بعد تنظيف العدسة. انحراف تدريجي. N2 ثابت قرب 128.</li>
+    <li><b>الحرارة N2:</b> 46.0 في اليوم 14، ثم 50.2 من اليوم 15، يوم استبدال الحساس. قفزة. N1 ثابت. لا دليل على تغيّر في الآلة: القفزة في يوم الاستبدال وثابتة بعده، فالأرجح معايرة الحساس.</li>
+    <li><b>القطر:</b> M8 نحو 6.647، وM10 نحو 8.376، وM12 نحو 10.106 ملم. M12 من اليوم 19 على N2. منتج جديد، لا عطل: نموذج دُرّب قبل اليوم 19 لم يرَ هذا المدى.</li>
+    <li><b>التمرين الإضافي:</b> مثل: إنذار إن نزل المتوسط اليومي ثلاث درجات تحت متوسط الأيام السبعة الأولى (يكشفه في اليوم 12 تقريبًا).</li>
+    <li><b>الفخ:</b> الحكم على قفزة الحرارة بأنها ارتفاع حقيقي يحتاج صيانة. التحقق: <code>uv run labs/solutions/check.py 2.3</code>.</li>
+  </ul>
+</details>
+</article>
