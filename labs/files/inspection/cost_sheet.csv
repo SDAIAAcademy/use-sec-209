@@ -1,0 +1,7 @@
+item,value,unit
+line_defect_rate,0.01,share of parts with a defect on line N (quality records)
+cost_per_escaped_defect,80,SAR per defective part that reaches the customer
+cost_per_false_reject,0.4,SAR per good part sent to manual re-inspection
+line_speed,90,parts per minute
+reinspection_capacity,12,parts per minute that two re-inspectors can check
+decision_budget,400,ms from image capture to the reject gate

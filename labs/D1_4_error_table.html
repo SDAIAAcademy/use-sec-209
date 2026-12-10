@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 1.4 · جدول أخطاء نموذج «بصر» · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_4_error_table.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day1.html#lab-1-4">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 1.4</span>
+<h1>جدول أخطاء نموذج «بصر»</h1>
+<p>تقارن درجات نموذج «بصر» بالوسوم المرجعية للصور المئتين، وتحسب عند سبع عتبات عدد المعيبة الفائتة والسليمة المرفوضة ومعدليهما، ثم الإخفاق بحسب نوع العيب.</p>
+<div class="meta"><span>25 دقيقة</span><span>اليوم 1</span><span>الجلسة 4: معدل الإخفاق ومعدل الرفض الخاطئ</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.4">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول أخطاء نموذج «بصر» عند سبع عتبات: المعيبة الفائتة، والسليمة المرفوضة، ومعدل الإخفاق في الاكتشاف، ومعدل الرفض الخاطئ.</li>
+    <li>الإخفاق بحسب نوع العيب عند ثلاث عتبات.</li>
+    <li>جملة واحدة: ماذا يحدث للمعدلين حين ترتفع العتبة.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/inspection/model_scores.csv" target="_blank"><b>inspection/model_scores.csv</b><span>درجة «بصر» لكل صورة من 0 إلى 1</span></a>
+  <a href="files/start/reference_labels.csv" target="_blank"><b>start/reference_labels.csv</b><span>الوسوم المرجعية للصور المئتين بعد الفصل في الخلاف</span></a>
+</div>
+<p class="small">الوسوم المرجعية معروفة بالبناء (كل صورة اصطناعية رُسمت بفئتها)، ونعاملها هنا وسومًا فصلت فيها رئيسة المفتشين. درجات «بصر» حسبها نموذج كشف شذوذ بسيط في بناء المقرر، تعلّم من 127 صورة سليمة ليست بين المئتين. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اجمع الدرجات والوسوم المرجعية في جدول واحد <span class="min">4 د</span></h3>
+  <p>الملفان بترتيب الصور نفسه. ضع الدرجة بجانب الوسم ونوع العيب. عُدّ المعيبة والسليمة.</p>
+  <pre class="code" data-file="A image_id, B label, C defect_type, D basar_score"><code>defects   =COUNTIF(B:B, "defect")
+goods     =COUNTIF(B:B, "ok")</code></pre>
+</div>
+
+<div class="step">
+  <h3>2 · احسب الفائتة والمرفوضة عند العتبة 0.5 <span class="min">6 د</span></h3>
+  <p>النموذج يرفض القطعة إن كانت درجتها 0.5 أو أكثر. <b>الفائتة</b> معيبة درجتها أقل من العتبة. <b>المرفوضة خطأً</b> سليمة درجتها عند العتبة أو فوقها.</p>
+  <pre class="code" data-file="threshold in G2"><code>missed          =COUNTIFS(B:B, "defect", D:D, "&lt;"&amp;G2)
+false_rejects   =COUNTIFS(B:B, "ok", D:D, "&gt;="&amp;G2)
+miss_rate       = missed / defects
+false_reject_rate = false_rejects / goods</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · أكمل الجدول عند العتبات السبع <span class="min">8 د</span></h3>
+  <table>
+    <tr><th>العتبة</th><th>فائتة</th><th>معدل الإخفاق</th><th>مرفوضة خطأً</th><th>معدل الرفض الخاطئ</th></tr>
+    <tr><td>0.1</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.2</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.3</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.4</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.5 (المورّد)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.6</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>0.7</td><td class="fill"></td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>4 · احسب الإخفاق بحسب نوع العيب عند ثلاث عتبات <span class="min">5 د</span></h3>
+  <pre class="code" data-file="defect type in H2"><code>missed_type   =COUNTIFS(C:C, H2, D:D, "&lt;"&amp;G2)</code></pre>
+  <p>عند 0.3 و0.5 و0.7، لكل من <code>bent</code> و<code>color</code> و<code>flip</code> و<code>scratch</code>. أي نوع يفوّته النموذج أكثر؟</p>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب ما يتغير حين ترتفع العتبة <span class="min">2 د</span></h3>
+  <p>جملة واحدة عن المعدلين، وجملة عن النوع الذي يفوت أكثر. احفظ الجدول: يبدأ منه المختبر 1.5.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>ارسم المعدلين على محور العتبة في رسم واحد، وعلّم موضع عتبة المورّد.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>عند عتبة المورّد 0.5، كم معيبة فاتت من 85؟ وكم سليمة رُفضت من 115؟</li>
+  <li>أي نوع عيب لا يفوت عند أي عتبة؟ وأيها يفوت أكثر؟</li>
+  <li>لماذا لا يكفي رقم «دقة» واحد لوصف هذا النموذج؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>85 معيبة و115 سليمة.</b> الجدول (فائتة، معدل الإخفاق، مرفوضة، معدل الرفض): 0.1: 0، 0.0%، 111، 96.5% · 0.2: 3، 3.5%، 79، 68.7% · 0.3: 12، 14.1%، 48، 41.7% · 0.4: 16، 18.8%، 29، 25.2% · 0.5: 23، 27.1%، 20، 17.4% · 0.6: 26، 30.6%، 13، 11.3% · 0.7: 30، 35.3%، 10، 8.7%.</li>
+    <li><b>بحسب النوع:</b> المقلوبة لا تفوت أبدًا. عند 0.5: انثناء 7، لون 5، خدش 11.</li>
+    <li><b>الفخ:</b> قسمة الفائتة على 200 بدل 85، أو المرفوضة على 200 بدل 115. المعدل يُقسم على فئته.</li>
+    <li><b>الفخ الثاني:</b> «أكبر من» بدل «أكبر من أو يساوي» عند العتبة: تتغير بضعة صفوف.</li>
+    <li>من يتأخر في المختبر 1.5 يبدأ من <code>files/start/rates_by_threshold.csv</code>. التحقق: <code>uv run labs/solutions/check.py 1.4</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D1_3_label_part2.html" rel="prev">→ المختبر السابق</a><a href="D1_5_cost_operating_point.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"1.4","title":"جدول أخطاء نموذج «بصر»","summary":"تقارن درجات نموذج «بصر» بالوسوم المرجعية للصور المئتين، وتحسب عند سبع عتبات عدد المعيبة الفائتة والسليمة المرفوضة ومعدليهما، ثم الإخفاق بحسب نوع العيب.","minutes":25,"day":1,"unit":"اليوم 1","session":4,"deck":"../slides/day1.html#lab-1-4","prev":"D1_3_label_part2.html","next":"D1_5_cost_operating_point.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 1.2 · وسم الصور N001 إلى N120 · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_2_label_part1.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day1.html#lab-1-2">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 1.2</span>
+<h1>وسم الصور N001 إلى N120</h1>
+<p>تسِم 120 صورة اصطناعية لصواميل الخط N: سليمة أو معيبة ونوع العيب، بدليل وسم المصنع ودون ذكاء اصطناعي، وتعلّم ما ترددت فيه.</p>
+<div class="meta"><span>25 دقيقة</span><span>اليوم 1</span><span>الجلسة 2: وسم صور الفحص</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.2">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>وسوم 120 صورة في <code>labels_template.csv</code>: سليمة أو معيبة، ونوع العيب، وعلامة التردد.</li>
+    <li>عدد ما وسمته معيبًا ومترددًا، ومتوسط ثوانيك لكل صورة.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/inspection/labelling_guide.txt" target="_blank"><b>inspection/labelling_guide.txt</b><span>دليل الوسم: الأنواع الأربعة وقواعد التردد</span></a>
+  <a href="files/inspection/sheets/guide_G1-G8.jpg" target="_blank"><b>inspection/sheets/guide_G1-G8.jpg</b><span>أمثلة الدليل: صورتان لكل نوع عيب، ليستا من الصور المئتين (وهي منفردة في guide/)</span></a>
+  <a href="files/inspection/sheets/sheet_1_N001-N050.jpg" target="_blank"><b>sheets/sheet_1_N001-N050.jpg</b><span>ورقة الصور 1</span></a>
+  <a href="files/inspection/sheets/sheet_2_N051-N100.jpg" target="_blank"><b>sheets/sheet_2_N051-N100.jpg</b><span>ورقة الصور 2</span></a>
+  <a href="files/inspection/sheets/sheet_3_N101-N150.jpg" target="_blank"><b>sheets/sheet_3_N101-N150.jpg</b><span>ورقة الصور 3 (حتى N120)</span></a>
+  <a href="files/inspection/images/N001.jpg" target="_blank"><b>inspection/images/N001.jpg</b><span>الصور منفردة بحجم 256 نقطة، لمن يكبّر صورة: غيّر الرقم في العنوان (N001 إلى N200)</span></a>
+  <a href="files/inspection/labels_template.csv" target="_blank"><b>inspection/labels_template.csv</b><span>جدول الوسم الفارغ</span></a>
+</div>
+<p class="small">الصور اصطناعية رسمها المقرر نفسه ببذرة ثابتة، فيها عيوب مزروعة بدرجات مختلفة من الوضوح، وتنوب عن صواميل الخط N. التفاصيل في <code>files/inspection/README.txt</code>.</p>
+<div class="callout warn"><b>دون ذكاء اصطناعي.</b> الوسم حكم المفتش. لا ترفع صورة إلى مساعد ولا تسأله عنها: الوسوم التي ستُقاس عليها النماذج لاحقًا يجب أن تكون حكمك أنت.</div>
+
+<h2>الطريقتان</h2>
+<p><b>ورقة الصور وجدول البيانات (لا تثبيت):</b> افتح ورقة الصور على نصف الشاشة، و<b>labels_template.csv</b> على النصف الآخر. في عمود <code>label</code> اكتب <code>ok</code> أو <code>defect</code>، وفي <code>defect_type</code> أحد <code>bent</code> و<code>color</code> و<code>flip</code> و<code>scratch</code>، وفي <code>unsure</code> اكتب <code>y</code> إن ترددت.</p>
+<p><b>أداة وسم (Label Studio أو CVAT):</b> أنشئ مشروع تصنيف صور بخمس فئات (<code>ok</code> والأنواع الأربعة)، وارفع مجلد <code>images/</code>، ثم صدّر الوسوم ملف CSV وانسخها إلى الجدول. الإعداد يأخذ دقائق: استعملها إن كانت جاهزة على جهازك.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اقرأ دليل الوسم وانظر أمثلة الأنواع الأربعة <span class="min">4 د</span></h3>
+  <p>انظر الصور الثماني في ورقة أمثلة الدليل <b>guide_G1-G8.jpg</b>، واقرأ القاعدة 1: لمعة الضوء ليست عيبًا. شغّل مؤقت هاتفك قبل الخطوة التالية.</p>
+</div>
+
+<div class="step">
+  <h3>2 · سِم الصور N001 إلى N060 <span class="min">9 د</span></h3>
+  <p>صورة واحدة كل ثماني ثوانٍ تقريبًا. لا تعد إلى صورة وسمتها. ما ترددت فيه أكثر من خمس ثوانٍ: الوسم الأقرب و<code>y</code>.</p>
+</div>
+
+<div class="step">
+  <h3>3 · سِم الصور N061 إلى N120 <span class="min">9 د</span></h3>
+  <p>الإيقاع نفسه. لاحظ متى يبدأ التعب: هل يزيد ترددك في آخر الصفوف؟</p>
+</div>
+
+<div class="step">
+  <h3>4 · عُدّ المعيبة والمترددة واحسب ثوانيك لكل صورة <span class="min">3 د</span></h3>
+  <pre class="code" data-file="labels_template.csv"><code>defects   =COUNTIF(B2:B121, "defect")
+unsure    =COUNTIF(D2:D121, "y")
+seconds   = total seconds / 120</code></pre>
+  <p>اكتب الأرقام الثلاثة. احفظ الملف باسمك: يعود في المختبر 1.3.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>افتح الصور العشر الأولى في أداة وسم (Label Studio أو CVAT) وقارن الوقت بورقة الصور.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>كم صورة وسمتها معيبة من 120؟ وكم علّمت مترددة؟</li>
+  <li>أي نوع عيب كان أصعب عليك، ولماذا؟</li>
+  <li>بإيقاعك اليوم، كم ساعة يحتاج مفتش لوسم 5,000 صورة لتدريب نموذج؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>في الوسوم المرجعية</b> (وسوم المجموعة المنشورة): 51 معيبة من 120 (انثناء 16، بقعة لون 5، مقلوبة 16، خدش 14). لا تكشف الرقم قبل المختبر 1.4.</li>
+    <li><b>المتوقع:</b> الخدوش والانثناء الخفيف أكثر ما يُتردد فيه؛ المقلوبة تُرى بسهولة.</li>
+    <li><b>الفخ:</b> وسم لمعة الضوء على الحافة خدشًا. أعد قراءة القاعدة 1 لمن يكثر من الخدوش.</li>
+    <li><b>من يستعمل أداة وسم:</b> تأكد أن التصدير يحفظ اسم الصورة لا رقمًا داخليًّا، وإلا ضاع الربط بالجدول.</li>
+    <li>الوسوم تُحفظ دليلًا على العمل (سجلات المختبرات). التحقق: <code>uv run labs/solutions/check.py 1.2</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D1_1_deployments.html" rel="prev">→ المختبر السابق</a><a href="D1_3_label_part2.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"1.2","title":"وسم الصور N001 إلى N120","summary":"تسِم 120 صورة اصطناعية لصواميل الخط N: سليمة أو معيبة ونوع العيب، بدليل وسم المصنع ودون ذكاء اصطناعي، وتعلّم ما ترددت فيه.","minutes":25,"day":1,"unit":"اليوم 1","session":2,"deck":"../slides/day1.html#lab-1-2","prev":"D1_1_deployments.html","next":"D1_3_label_part2.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

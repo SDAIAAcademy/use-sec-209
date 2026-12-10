@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 1.5 · التكلفة لكل ألف قطعة ونقطة التشغيل · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_5_cost_operating_point.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day1.html#lab-1-5">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 1.5</span>
+<h1>التكلفة لكل ألف قطعة ونقطة التشغيل</h1>
+<p>تحوّل جدول الأخطاء إلى تكلفة لكل ألف قطعة بنسبة عيوب الخط وتكاليف المصنع، وتختار نقطة تشغيل تتسع لها إعادة الفحص، وتتحقق من زمن الاستجابة على الجهاز الطرفي والسحابة.</p>
+<div class="meta"><span>20 دقيقة</span><span>اليوم 1</span><span>الجلسة 5: التكلفة لكل ألف قطعة ونقطة التشغيل</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.5">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>التكلفة لكل ألف قطعة عند العتبات السبع، بنسبة عيوب الخط لا بنسبة العينة.</li>
+    <li>نقطة تشغيل مختارة، وسطر قرارها لمديرة الجودة: العتبة، والتكلفة، وما تحتاجه إعادة الفحص.</li>
+    <li>الحكم بين الجهاز الطرفي والسحابة من زمن الاستجابة.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/start/rates_by_threshold.csv" target="_blank"><b>start/rates_by_threshold.csv</b><span>معدلا الإخفاق والرفض الخاطئ عند العتبات السبع (أو جدولك من 1.4)</span></a>
+  <a href="files/inspection/cost_sheet.csv" target="_blank"><b>inspection/cost_sheet.csv</b><span>نسبة عيوب الخط، والتكاليف، وسرعة الخط، وطاقة إعادة الفحص، وميزانية الزمن</span></a>
+  <a href="files/inspection/latency_log.csv" target="_blank"><b>inspection/latency_log.csv</b><span>زمن الاستجابة لألفي قطعة على الجهاز الطرفي وفي السحابة</span></a>
+</div>
+<p class="small">التكاليف وسجل الزمن اصطناعية. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · احسب التكلفة لكل ألف قطعة عند العتبات السبع <span class="min">7 د</span></h3>
+  <p>في الخط قطعة معيبة من كل مئة (<code>line_defect_rate</code> = 0.01)، لا 85 من 200 كما في الصور. المعدلان صفتان للنموذج؛ النسبة صفة للخط.</p>
+  <pre class="code" data-file="cost_sheet.csv"><code>cost_per_1000 = 1000 * ( p * miss_rate * 80  +  (1 - p) * false_reject_rate * 0.4 )
+p = 0.01
+no camera     = 1000 * p * 80</code></pre>
+</div>
+
+<div class="step">
+  <h3>2 · احسب القطع المحوّلة لإعادة الفحص في الدقيقة <span class="min">4 د</span></h3>
+  <pre class="code" data-file="cost_sheet.csv"><code>flagged_per_min = 90 * ( (1 - p) * false_reject_rate + p * (1 - miss_rate) )</code></pre>
+  <p>المفتشان في مختبر الجودة يفحصان 12 قطعة في الدقيقة. علّم العتبات التي تتجاوز ذلك.</p>
+</div>
+
+<div class="step">
+  <h3>3 · اختر نقطة التشغيل واكتب سطرها لمديرة الجودة <span class="min">4 د</span></h3>
+  <p>سطر واحد: العتبة، والتكلفة لكل ألف قطعة، والفرق عن عدم الفحص، وما يحدث لو أصرّ المورّد على عتبته 0.5.</p>
+</div>
+
+<div class="step">
+  <h3>4 · احسب القطع التي تتجاوز ميزانية الزمن في السحابة <span class="min">5 د</span></h3>
+  <p>بين التقاط الصورة وبوابة الرفض 400 جزء من الثانية. القطعة التي يتأخر قرارها تمر دون حكم.</p>
+  <pre class="code" data-file="latency_log.csv"><code>edge_over    =COUNTIF(B:B, "&gt;400")
+cloud_over   =COUNTIF(C:C, "&gt;400")
+per hour     = cloud_over / 2000 * 90 * 60</code></pre>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>احسب كم تتغير التكلفة لو أضيف مفتش ثالث بطاقة 6 قطع في الدقيقة: أي عتبة تصير ممكنة، وكم توفر؟</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>ما العتبة الأرخص؟ وهل تتسع لها إعادة الفحص؟</li>
+  <li>ما العتبة الأرخص بين التي تتسع لها إعادة الفحص؟ وكم توفر لكل ألف قطعة مقابل عدم الفحص؟</li>
+  <li>لو حسبت التكلفة بنسبة العيوب في الصور (85 من 200)، أي خطأ في القرار يحدث؟</li>
+  <li>كم قطعة في الساعة تمر دون حكم لو كان النموذج في السحابة؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>التكلفة لكل ألف قطعة (ريال):</b> 0.1: 382.2 · 0.2: 300.3 · 0.3: 278.3 · 0.4: 250.4 · 0.5: 285.3 · 0.6: 289.5 · 0.7: 316.8. دون كاميرا: 800.</li>
+    <li><b>المحوّلة في الدقيقة:</b> 0.1: 86.9 · 0.2: 62.1 · 0.3: 38.0 · 0.4: 23.2 · 0.5: 16.2 · 0.6: 10.7 · 0.7: 8.3.</li>
+    <li><b>الأرخص 0.4</b> لكنها تحوّل 23.2 قطعة في الدقيقة، قرابة ضعفي الطاقة. <b>الأرخص الممكنة 0.6</b>: 289.5 ريال لكل ألف، توفر 510.5 ريال مقابل عدم الفحص. عتبة المورّد 0.5 تتجاوز الطاقة (16.2).</li>
+    <li><b>الفخ:</b> الحساب بنسبة العينة يضخّم وزن الإخفاق أكثر من أربعين مرة، فتبدو العتبات المنخفضة وحدها معقولة.</li>
+    <li><b>الزمن:</b> الجهاز الطرفي: الوسيط 48 جزءًا والمئين 99 عند 67، ولا قطعة فوق 400. السحابة: الوسيط 171 لكن 73 من 2000 (3.65%) فوق 400، أي نحو 197 قطعة في الساعة دون حكم.</li>
+    <li><b>التمرين الإضافي:</b> بطاقة 18 تصير 0.5 ممكنة (285.3)، فتوفر 4.2 ريال لكل ألف إضافية، نحو 23 ريالًا في الساعة؛ تُقارن بأجر المفتش الثالث، ولا تغطيه على الأرجح.</li>
+    <li>التحقق: <code>uv run labs/solutions/check.py 1.5</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D1_4_error_table.html" rel="prev">→ المختبر السابق</a><a href="D1_6_read_forecasts.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"1.5","title":"التكلفة لكل ألف قطعة ونقطة التشغيل","summary":"تحوّل جدول الأخطاء إلى تكلفة لكل ألف قطعة بنسبة عيوب الخط وتكاليف المصنع، وتختار نقطة تشغيل تتسع لها إعادة الفحص، وتتحقق من زمن الاستجابة على الجهاز الطرفي والسحابة.","minutes":20,"day":1,"unit":"اليوم 1","session":5,"deck":"../slides/day1.html#lab-1-5","prev":"D1_4_error_table.html","next":"D1_6_read_forecasts.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

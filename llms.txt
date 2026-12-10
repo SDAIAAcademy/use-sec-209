@@ -1,0 +1,43 @@
+# الذكاء الاصطناعي في التصنيع والصناعة
+
+> تحكم على نموذج في المصنع بتكلفة خطئه لا بدقته، وتعرف متى تكون بياناته جاهزة ومن يملك إيقافه، ثم ترتب استخداماته في خريطة تدافع عنها. مقرر من أكاديمية سدايا، الرمز USE-SEC-209، الإصدار 2027.1.0، بالعربية.
+
+كل شريحة عنوان مثل "#### [day1#slide-id] العنوان": استشهد بالشرائح بهذا المعرّف، وكل استشهاد رابط (slides/day1.html#slide-id). هذه الملفات هي ما يراه المشارك: لا ملاحظات المدرّب فيها ولا مفاتيح الإجابة.
+
+## المقرر
+
+- [صفحة المقرر](https://sdaiaacademy.github.io/use-sec-209/index.md): نظرة عامة ونواتج التعلم والجدول والمختبرات؛ الصفحة نفسها https://sdaiaacademy.github.io/use-sec-209/index.html
+- [المقرر كاملًا](https://sdaiaacademy.github.io/use-sec-209/llms-full.txt): كل وحدة وجلسة وشريحة في ملف واحد، نحو 20,146 من الوحدات النصية
+- [أسئلة التدريب](https://sdaiaacademy.github.io/use-sec-209/practice.html): أسئلة تختبر بها نفسك، مع تعليل بعد كل إجابة
+
+## الشرائح
+
+- [اليوم 1: الفحص والصيانة: قراءة النتائج بتكلفة الخطأ](https://sdaiaacademy.github.io/use-sec-209/slides/day1.md): من يملك البيانات والوسم، ووسم الصور والاختلاف فيه، ومعدلا الإخفاق والرفض الخاطئ وتكلفتهما لكل ألف قطعة، ومحفّز الصيانة أمام الجدول الثابت، وادعاء توفير الطاقة؛ الجلسات: البيانات والوسوم والمسؤولون في أربعة استخدامات، وسم صور الفحص، اختلاف المفتشين، معدل الإخفاق ومعدل الرفض الخاطئ، التكلفة لكل ألف قطعة ونقطة التشغيل، قراءة تنبؤ العمر المتبقي، محفّز الصيانة أمام الجدول الثابت، تحسين العمليات والطاقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/slides/day1.html؛ نحو 9,264 من الوحدات النصية
+- [اليوم 2: البيانات والسلامة والخريطة](https://sdaiaacademy.github.io/use-sec-209/slides/day2.md): جاهزية سجل الجودة، ومراجعة تعديل على خلية روبوتية، وصلاحية الإيقاف والأمن التشغيلي، وخريطة الفرص والمخاطر؛ الجلسات: العيوب النادرة والفئات المفقودة، الاختلاف في الوسوم أثناء الإنتاج، الانحراف والورديات وتغيير الخط، مذكرة الجاهزية وحدود مراقبة العاملين، الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية، صلاحية الإيقاف وأمن التقنيات التشغيلية، خريطة الفرص والمخاطر، الخريطة في صفحة والدفاع في خمس دقائق؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/slides/day2.html؛ نحو 8,947 من الوحدات النصية
+- [المناقشة الختامية: الخريطة أمام مدير المصنع](https://sdaiaacademy.github.io/use-sec-209/slides/capstone.md): اختبار السيناريوهات دون ذكاء اصطناعي، ثم خريطة من صفحة تُعرض في خمس دقائق وثلاث دقائق للدفاع عن حالة يختارها المدرّب، ومهمة متابعة تقيّم حالتين من عملك؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/slides/capstone.html؛ نحو 1,298 من الوحدات النصية
+
+## المختبرات
+
+- [المختبر 1.1: أربع حالات نشر: البيانات والوسوم والمسؤولون](https://sdaiaacademy.github.io/use-sec-209/labs/D1_1_deployments.md): اليوم 1، الجلسة 1، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_1_deployments.html
+- [المختبر 1.2: وسم الصور N001 إلى N120](https://sdaiaacademy.github.io/use-sec-209/labs/D1_2_label_part1.md): اليوم 1، الجلسة 2، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_2_label_part1.html
+- [المختبر 1.3: وسم N121 إلى N200 والمقارنة بمفتشَين](https://sdaiaacademy.github.io/use-sec-209/labs/D1_3_label_part2.md): اليوم 1، الجلسة 3، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_3_label_part2.html
+- [المختبر 1.4: جدول أخطاء نموذج «بصر»](https://sdaiaacademy.github.io/use-sec-209/labs/D1_4_error_table.md): اليوم 1، الجلسة 4، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_4_error_table.html
+- [المختبر 1.5: التكلفة لكل ألف قطعة ونقطة التشغيل](https://sdaiaacademy.github.io/use-sec-209/labs/D1_5_cost_operating_point.md): اليوم 1، الجلسة 5، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_5_cost_operating_point.html
+- [المختبر 1.6: قراءة تنبؤات 40 آلة](https://sdaiaacademy.github.io/use-sec-209/labs/D1_6_read_forecasts.md): اليوم 1، الجلسة 6، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_6_read_forecasts.html
+- [المختبر 1.7: المحفّز أمام الجدول الثابت](https://sdaiaacademy.github.io/use-sec-209/labs/D1_7_trigger_vs_schedule.md): اليوم 1، الجلسة 7، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_7_trigger_vs_schedule.html
+- [المختبر 1.8: فحص ادعاء توفير الطاقة](https://sdaiaacademy.github.io/use-sec-209/labs/D1_8_energy_claim.md): اليوم 1، الجلسة 8، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D1_8_energy_claim.html
+- [المختبر 2.1: تدقيق السجل 1: الفئات](https://sdaiaacademy.github.io/use-sec-209/labs/D2_1_audit_classes.md): اليوم 2، الجلسة 1، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_1_audit_classes.html
+- [المختبر 2.2: تدقيق السجل 2: الوسوم](https://sdaiaacademy.github.io/use-sec-209/labs/D2_2_audit_labels.md): اليوم 2، الجلسة 2، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_2_audit_labels.html
+- [المختبر 2.3: تدقيق السجل 3: الانحراف والتغييرات](https://sdaiaacademy.github.io/use-sec-209/labs/D2_3_audit_drift.md): اليوم 2، الجلسة 3، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_3_audit_drift.html
+- [المختبر 2.4: مذكرة جاهزية البيانات](https://sdaiaacademy.github.io/use-sec-209/labs/D2_4_readiness_note.md): اليوم 2، الجلسة 4، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_4_readiness_note.html
+- [المختبر 2.5: مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم](https://sdaiaacademy.github.io/use-sec-209/labs/D2_5_rc2_reassessment.md): اليوم 2، الجلسة 5، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_5_rc2_reassessment.html
+- [المختبر 2.6: مراجعة تعديل RC-2 (2): الإيقاف والدخول عن بعد](https://sdaiaacademy.github.io/use-sec-209/labs/D2_6_rc2_stop_authority.md): اليوم 2، الجلسة 6، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_6_rc2_stop_authority.html
+- [المختبر 2.7: تقييم حالات الاستخدام](https://sdaiaacademy.github.io/use-sec-209/labs/D2_7_score_use_cases.md): اليوم 2، الجلسة 7، 25 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_7_score_use_cases.html
+- [المختبر 2.8: الخريطة في صفحة وتمرين الدفاع](https://sdaiaacademy.github.io/use-sec-209/labs/D2_8_one_page_map.md): اليوم 2، الجلسة 8، 20 دقيقة؛ الصفحة: https://sdaiaacademy.github.io/use-sec-209/labs/D2_8_one_page_map.html
+
+## ملفات السياق
+
+- [context/course.md](https://sdaiaacademy.github.io/use-sec-209/context/course.md): المقرر كاملًا، لمساعد يقبل ملفًا مرفقًا، نحو 20,146 من الوحدات النصية
+- [context/day1.md](https://sdaiaacademy.github.io/use-sec-209/context/day1.md): اليوم 1، نحو 9,264 من الوحدات النصية
+- [context/day2.md](https://sdaiaacademy.github.io/use-sec-209/context/day2.md): اليوم 2، نحو 8,947 من الوحدات النصية
+- [context/capstone.md](https://sdaiaacademy.github.io/use-sec-209/context/capstone.md): المناقشة الختامية، نحو 1,298 من الوحدات النصية

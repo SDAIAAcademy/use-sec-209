@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 2.2 · تدقيق السجل 2: الوسوم · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D2_2_audit_labels.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day2.html#lab-2-2">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 2.2</span>
+<h1>تدقيق السجل 2: الوسوم</h1>
+<p>تقيس من عينة إعادة الفحص في السجل نسبة المرفوضات المؤكدة، وعدد المعيبة التي فاتت الفحص الأول بحسب الفئة والوردية، وتكتب السبب المرجح في العملية.</p>
+<div class="meta"><span>20 دقيقة</span><span>اليوم 2</span><span>الجلسة 2: الاختلاف في الوسوم أثناء الإنتاج</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="2.2">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>نسبة المرفوضات التي أكدها الفحص الثاني.</li>
+    <li>عدد المعيبة التي فاتت الفحص الأول في عينة المقبولات، بحسب الفئة والوردية.</li>
+    <li>بند لمذكرة الجاهزية يكتب الخلاف سببًا في العملية، لا ترتيبًا للمفتشين.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/quality/quality_log.csv" target="_blank"><b>quality/quality_log.csv</b><span>السجل نفسه؛ الأعمدة الثلاثة الأخيرة نتيجة إعادة الفحص</span></a>
+  <a href="files/quality/quality_manual.txt" target="_blank"><b>quality/quality_manual.txt</b><span>برنامج إعادة الفحص: كل مرفوضة، وثلاث من كل عشر مقبولة</span></a>
+</div>
+<p class="small">لا يحتاج المختبر نتيجة المختبر 2.1. سياسة الذكاء الاصطناعي: مساعد مرشد. عمود <code>inspector</code> رمز لا اسم، لكنه يشير إلى أشخاص: لا تبنِ منه ترتيبًا للعاملين.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · صفِّ القطع المعاد فحصها <span class="min">3 د</span></h3>
+  <p><code>reinspected</code> = <code>yes</code>. كم صفًّا؟ كم منها مرفوض في الفحص الأول، وكم مقبول؟</p>
+</div>
+
+<div class="step">
+  <h3>2 · احسب المرفوضات التي أكدها الفحص الثاني <span class="min">4 د</span></h3>
+  <pre class="code" data-file="quality_log.csv"><code>confirmed =COUNTIFS(G:G, "defect", L:L, "yes", M:M, "defect")
+rejected  =COUNTIFS(G:G, "defect", L:L, "yes")</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · عُدّ المعيبة الفائتة بحسب الفئة والوردية <span class="min">7 د</span></h3>
+  <p>الفائتة: <code>first_result</code> = <code>ok</code> و<code>reinspect_result</code> = <code>defect</code>. جدول محوري: الصفوف <code>reinspect_class</code>، والأعمدة <code>shift</code>.</p>
+  <pre class="code" data-file="quality_log.csv"><code>sampled_ok_C =COUNTIFS(G:G, "ok", L:L, "yes", C:C, "C")
+escape_rate_C = escapes on C / sampled_ok_C</code></pre>
+</div>
+
+<div class="step">
+  <h3>4 · اكتب البند وسببه في العملية <span class="min">6 د</span></h3>
+  <p>بند واحد: الفئة والوردية والرقم، وثلاثة أسباب ممكنة في العملية (الإضاءة، والتدريب، والدليل، وطول الوردية)، وما يُفحص أولًا. لا اسم ولا رمز مفتش في البند.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>احسب نسبة الفائت إلى المقبولات المعاد فحصها في كل وردية، وقارن الورديات الثلاث.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>كم مرفوضة أكدها الفحص الثاني من كل المرفوضات؟</li>
+  <li>كم معيبة فاتت في عينة المقبولات؟ وفي أي فئة ووردية يتركز معظمها؟</li>
+  <li>لماذا لا يُكتب البند «المفتش I07 يفوّت الخدوش»؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>6,295 قطعة أعيد فحصها:</b> 502 مرفوضة و5,793 مقبولة.</li>
+    <li><b>المؤكدة:</b> 420 من 502 (83.7%): 82 رفضًا خاطئًا.</li>
+    <li><b>الفائتة في العينة:</b> 24؛ الوردية A: 5، B: 2، C: 17. منها 16 خدشًا في الوردية C. نسبة الفائت إلى المقبولات المعاد فحصها: A 0.26%، B 0.11%، C 0.86%.</li>
+    <li><b>البند:</b> الخدوش تفوت في الوردية C أكثر بثلاث مرات على الأقل؛ يُفحص أولًا: إضاءة محطة الفحص ليلًا، ودليل الخدش، وتدريب الوردية. يتعلم نموذج على وسوم الوردية C أن الخدش سليم.</li>
+    <li><b>الفخ:</b> جدول بحسب رمز المفتش يرتبهم. هذا مراقبة لأفراد لم يُجمع السجل لها (يعود في الجلسة 4). اقبل التحليل بحسب الوردية والمحطة.</li>
+    <li>التحقق: <code>uv run labs/solutions/check.py 2.2</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D2_1_audit_classes.html" rel="prev">→ المختبر السابق</a><a href="D2_3_audit_drift.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"2.2","title":"تدقيق السجل 2: الوسوم","summary":"تقيس من عينة إعادة الفحص في السجل نسبة المرفوضات المؤكدة، وعدد المعيبة التي فاتت الفحص الأول بحسب الفئة والوردية، وتكتب السبب المرجح في العملية.","minutes":20,"day":2,"unit":"اليوم 2","session":2,"deck":"../slides/day2.html#lab-2-2","prev":"D2_1_audit_classes.html","next":"D2_3_audit_drift.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 2.1 · تدقيق السجل 1: الفئات · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D2_1_audit_classes.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day2.html#lab-2-1">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 2.1</span>
+<h1>تدقيق السجل 1: الفئات</h1>
+<p>تعدّ في سجل اصطناعي من 20,000 قطعة المرفوضات بحسب الخط والفئة، وتقارنها بفئات دليل الجودة، فتجد الفئة المفقودة والنادرة والفئة التي يغيّر اسمها خط واحد.</p>
+<div class="meta"><span>25 دقيقة</span><span>اليوم 2</span><span>الجلسة 1: العيوب النادرة والفئات المفقودة</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="2.1">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول المرفوضات بحسب الخط والفئة في سجل من 20,000 قطعة.</li>
+    <li>قائمة الفئات المفقودة والنادرة مقارنة بدليل الجودة، والفئة التي يغيّر اسمها خط واحد.</li>
+    <li>ثلاثة بنود لمذكرة الجاهزية، لكل بند رقم.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/quality/quality_log.csv" target="_blank"><b>quality/quality_log.csv</b><span>20,000 قطعة من الخطين N1 وN2 في 30 يومًا</span></a>
+  <a href="files/quality/quality_manual.txt" target="_blank"><b>quality/quality_manual.txt</b><span>فئات العيوب المعتمدة، وبرنامج إعادة الفحص، وأحداث الخطوط</span></a>
+</div>
+<p class="small">السجل اصطناعي ببذرة ثابتة، وفيه مشكلات مزروعة. الأعمدة: رقم القطعة، واليوم، والوردية، والخط، والمقاس، ورمز المفتش، ونتيجة الفحص الأول وفئته، وثلاثة حساسات، ونتيجة إعادة الفحص. سياسة الذكاء الاصطناعي: مساعد مرشد؛ لا ترفع السجل إلى مساعد عام، ففيه رموز العاملين.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · افتح السجل ودليل الجودة واقرأ الأعمدة <span class="min">4 د</span></h3>
+  <p>اكتب الفئات الست في الدليل. لاحظ أي الفئات يعدّها الدليل حرجة.</p>
+</div>
+
+<div class="step">
+  <h3>2 · ابنِ جدولًا محوريًّا: الخط والفئة <span class="min">7 د</span></h3>
+  <p>صفِّ <code>first_result</code> على <code>defect</code>. الصفوف <code>first_class</code>، والأعمدة <code>line</code>، والقيمة العدد.</p>
+  <pre class="code" data-file="quality_log.csv"><code>=COUNTIFS(D:D, "N1", G:G, "defect", H:H, "scratch")</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · قارن الفئات بالدليل وسجّل المفقود والنادر <span class="min">6 د</span></h3>
+  <table>
+    <tr><th>الفئة في الدليل</th><th>N1</th><th>N2</th><th>ملاحظة</th></tr>
+    <tr><td>bent</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>color</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>flip</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>scratch</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>crack</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>thread</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>فئة ليست في الدليل</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>4 · احسب نسبة العيوب ونسبة أكبر فئة إلى أصغرها <span class="min">4 د</span></h3>
+  <pre class="code" data-file="quality_log.csv"><code>defect_rate = COUNTIF(G:G, "defect") / 20000
+imbalance   = largest class / smallest class that appears</code></pre>
+</div>
+
+<div class="step">
+  <h3>5 · اكتب ثلاثة بنود لمذكرة الجاهزية <span class="min">4 د</span></h3>
+  <p>لكل بند: ما وجدت، ورقمه، وما لا يستطيع نموذج أن يتعلمه بسببه. احفظها: تعود في المختبر 2.4.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>كرر العدّ بحسب المقاس (<code>variant</code>)، وانظر ما يتغير مع المقاس M12.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>كم قطعة رُفضت من 20,000؟ وما نسبتها؟</li>
+  <li>أي فئة في الدليل لا تظهر في السجل إطلاقًا؟ ولماذا هذا أخطر من فئة نادرة؟</li>
+  <li>ماذا تعني فئة <code>other</code> على N2، وأين ذهبت <code>color</code>؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>502 مرفوضة من 20,000 (2.51%).</b> N1: انثناء 70، خدش 92، لون 43، مقلوبة 34، تلف السن 3. N2: انثناء 67، خدش 106، مقلوبة 43، other 43، تلف السن 1.</li>
+    <li><b>المفقود:</b> الشق (crack) صفر، والدليل يعده حرجًا: نموذج لا يرى شقًّا واحدًا لا يتعلمه، ولا نعرف هل غاب لأنه لا يقع أم لأن نموذج الإدخال لا يتيحه. <b>النادر:</b> تلف السن 4 فقط.</li>
+    <li><b>other على N2:</b> 43 قطعة، ولا color على N2. نموذج إدخال N2 لا يتيح «بقعة لون»، فتُسجّل other. الفئة نفسها باسمين على خطين.</li>
+    <li><b>عدم التوازن:</b> الخدش 198 أمام تلف السن 4، نحو 50 ضعفًا؛ والسليمة نحو 39 لكل معيبة.</li>
+    <li><b>التمرين الإضافي:</b> M12 من اليوم 19 على N2، 2,432 قطعة، ونسبة رفضه (2.51%) قريبة من غيره؛ لكن لم يره أي نموذج قبل ذلك.</li>
+    <li><b>الفخ:</b> عدّ other فئة جديدة صحيحة. التحقق: <code>uv run labs/solutions/check.py 2.1</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D1_8_energy_claim.html" rel="prev">→ المختبر السابق</a><a href="D2_2_audit_labels.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"2.1","title":"تدقيق السجل 1: الفئات","summary":"تعدّ في سجل اصطناعي من 20,000 قطعة المرفوضات بحسب الخط والفئة، وتقارنها بفئات دليل الجودة، فتجد الفئة المفقودة والنادرة والفئة التي يغيّر اسمها خط واحد.","minutes":25,"day":2,"unit":"اليوم 2","session":1,"deck":"../slides/day2.html#lab-2-1","prev":"D1_8_energy_claim.html","next":"D2_2_audit_labels.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

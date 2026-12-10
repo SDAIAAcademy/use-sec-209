@@ -1,0 +1,5 @@
+item,value,unit
+lead_time,10,cycles from the trigger to a planned replacement (parts and crew)
+failure_cost,240000,"SAR per failure in service: unplanned stop, damage, replacement"
+planned_cost,45000,SAR per planned replacement
+wasted_cycle_cost,300,SAR per cycle of life left unused at replacement

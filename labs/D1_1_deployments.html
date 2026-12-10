@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 1.1 · أربع حالات نشر: البيانات والوسوم والمسؤولون · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_1_deployments.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day1.html#lab-1-1">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 1.1</span>
+<h1>أربع حالات نشر: البيانات والوسوم والمسؤولون</h1>
+<p>تملأ لأربع حالات نشر في مصنع متين جدولًا من ثمانية أعمدة: البيانات، والحقيقة، ومن يسِم، ومتى تصل الحقيقة، وصاحب البيانات، وصاحب القرار، ومن يوقف، ثم تقارنه بالمفتاح.</p>
+<div class="meta"><span>25 دقيقة</span><span>اليوم 1</span><span>الجلسة 1: البيانات والوسوم والمسؤولون في أربعة استخدامات</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.1">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول من أربعة صفوف وثمانية أعمدة: لكل حالة نشر بياناتها، والحقيقة التي تُقاس عليها، ومن يسِمها، ومتى تصل، وأصحاب البيانات والقرار والإيقاف.</li>
+    <li>الخلايا التي اختلفت فيها مع زميلك، والجملة التي حسمت كلًّا منها.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/company_profile.txt" target="_blank"><b>company_profile.txt</b><span>تعريف مصنع متين وأشخاصه ومورّديه</span></a>
+  <a href="files/deployments/deployments.txt" target="_blank"><b>deployments/deployments.txt</b><span>وصف حالات النشر الأربع D1 إلى D4</span></a>
+  <a href="files/deployments/owners_table.csv" target="_blank"><b>deployments/owners_table.csv</b><span>الجدول الفارغ الذي تملؤه</span></a>
+  <a href="files/prework_sheet.csv" target="_blank"><b>prework_sheet.csv</b><span>ورقة العمل التحضيري (للتمرين الإضافي)</span></a>
+</div>
+<p class="small">سياسة الذكاء الاصطناعي: مساعد مرشد. تستطيع أن تسأل مساعدًا عن معنى مصطلح، لكن كل خلية في الجدول تكتبها أنت من جملة في الملف. المصنع وحالاته اصطناعية.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اقرأ تعريف المصنع والحالات الأربع <span class="min">5 د</span></h3>
+  <p>اقرأ <b>company_profile.txt</b> ثم <b>deployments.txt</b>. ضع خطًّا تحت كل جملة تقول من يملك شيئًا أو من يستطيع أن يوقف شيئًا.</p>
+</div>
+
+<div class="step">
+  <h3>2 · املأ أعمدة البيانات والحقيقة ومن يسِم <span class="min">7 د</span></h3>
+  <p>في <b>owners_table.csv</b>: <code>input_data</code> ما يدخل النموذج، و<code>label_or_truth</code> ما يُقاس عليه هل أصاب، و<code>who_labels</code> من يصنع تلك الحقيقة. الحقيقة ليست دائمًا وسمًا يكتبه إنسان: قد تكون عدادًا أو نتيجة آلية.</p>
+</div>
+
+<div class="step">
+  <h3>3 · املأ متى تصل الحقيقة لكل حالة <span class="min">4 د</span></h3>
+  <p>عمود <code>when_truth_arrives</code>: فورًا، أو في نهاية اليوم، أو بعد أسابيع، أو لا تصل إلا بعطل. الحقيقة المتأخرة تعني أن أخطاء النموذج تتراكم قبل أن يراها أحد.</p>
+</div>
+
+<div class="step">
+  <h3>4 · املأ أصحاب البيانات والقرار ومن يوقف <span class="min">6 د</span></h3>
+  <p><code>data_owner</code> من يملك البيانات ويقرر مشاركتها، و<code>decision_owner</code> من يملك القرار الذي يتغير بالنموذج، و<code>who_can_stop</code> من يستطيع إيقاف أثر النموذج في الخط اليوم وبأي وسيلة.</p>
+</div>
+
+<div class="step">
+  <h3>5 · قارن جدولك بجدول زميل وسجّل الخلاف <span class="min">3 د</span></h3>
+  <p>لكل خلية اختلفتما فيها، اكتبا الجملة من <b>deployments.txt</b> التي تحسمها. إن لم تجدا جملة، فهذه فجوة في وصف الحالة: سجّلها.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>أضف حالتك الأولى من العمل التحضيري صفًّا خامسًا، وعلّم الخلية التي لا تعرف جوابها في جهتك.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>في أي حالة لا تصل الحقيقة إلا بعطل؟ وماذا يعني ذلك لقياس النموذج؟</li>
+  <li>في أي حالة لا يكتب إنسان الوسم؟</li>
+  <li>في D1، هل صاحبة قرار العتبة هي من يملك إيقاف البوابة؟</li>
+  <li>أي حالة تخرج بياناتها إلى خارج المصنع؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>المفتاح كاملًا</b> في <code>solutions/D1_1_deployments.md</code>. يطابق الجدول المفتاح إن صحت 26 خلية من 28 على الأقل (دليل الناتج الأول).</li>
+    <li><b>الحقيقة:</b> D1 إعادة فحص فورية للمرفوضات وشكاوى بعد أسابيع للمقبولة؛ D2 لا تصل إلا بعطل أو بفحص القطعة بعد الاستبدال؛ D3 عداد الكهرباء والإنتاج كل يوم؛ D4 نجاح الالتقاط آليًّا في كل دورة.</li>
+    <li><b>الفخ الأول:</b> كتابة «المورّد» صاحبًا لبيانات D1 لأن عنده نسخة. النسخة بعقد؛ البيانات للجودة.</li>
+    <li><b>الفخ الثاني:</b> خلط صاحب القرار بمن يوقف: مديرة الجودة تقرر العتبة، ومشرف الخط يوقف البوابة.</li>
+    <li><b>D3:</b> البيانات تمر إلى سحابة المورّد. تعود في المختبر 2.6 (الدخول عن بعد) وفي الخريطة.</li>
+    <li>التحقق: <code>uv run labs/solutions/check.py 1.1</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><span></span><a href="D1_2_label_part1.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"1.1","title":"أربع حالات نشر: البيانات والوسوم والمسؤولون","summary":"تملأ لأربع حالات نشر في مصنع متين جدولًا من ثمانية أعمدة: البيانات، والحقيقة، ومن يسِم، ومتى تصل الحقيقة، وصاحب البيانات، وصاحب القرار، ومن يوقف، ثم تقارنه بالمفتاح.","minutes":25,"day":1,"unit":"اليوم 1","session":1,"deck":"../slides/day1.html#lab-1-1","prev":null,"next":"D1_2_label_part1.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

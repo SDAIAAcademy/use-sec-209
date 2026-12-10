@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 1.6 · قراءة تنبؤات 40 آلة · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_6_read_forecasts.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day1.html#lab-1-6">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 1.6</span>
+<h1>قراءة تنبؤات 40 آلة</h1>
+<p>تقرأ تنبؤات العمر المتبقي لأربعين آلة حتى العطل، من بيانات C-MAPSS العامة، وتحسب الخطأ والانحياز في أربعة نطاقات من المسافة إلى العطل.</p>
+<div class="meta"><span>20 دقيقة</span><span>اليوم 1</span><span>الجلسة 6: قراءة تنبؤ العمر المتبقي</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.6">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>جدول خطأ التنبؤ بالعمر المتبقي في أربعة نطاقات من المسافة إلى العطل: عدد الصفوف، ومتوسط الخطأ بإشارته، ومتوسط الخطأ المطلق.</li>
+    <li>جملة: في أي جهة يخطئ النموذج قرب العطل، وماذا يعني ذلك لمحفّز صيانة.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/engines/forecasts.csv" target="_blank"><b>engines/forecasts.csv</b><span>40 آلة، كل دورة حتى العطل: تقدير العمر المتبقي والعمر الحقيقي</span></a>
+</div>
+<p class="small">الآلات M01 إلى M40 محركات من مجموعة C-MAPSS العامة من NASA (FD001)، وهي محاكاة لمحركات توربينية شُغّلت حتى العطل، تنوب عن آلات متين الحرجة لأن المصنع لا يترك آلة تتعطل. النموذج انحدار خطي على متوسطات الحساسات، دُرّب في بناء المقرر على 60 محركًا آخر وقُيّد هدفه عند 125 دورة. سياسة الذكاء الاصطناعي: مساعد مرشد.</p>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · ارسم التنبؤ والعمر الحقيقي لآلتين <span class="min">5 د</span></h3>
+  <p>صفِّ <code>M01</code> ثم <code>M02</code>، وارسم <code>forecast_rul</code> و<code>true_rul</code> على محور <code>cycle</code>. أين يقترب الخطان، وأين يبتعدان؟</p>
+</div>
+
+<div class="step">
+  <h3>2 · أضف عمود الخطأ ونطاق المسافة من العطل <span class="min">5 د</span></h3>
+  <pre class="code" data-file="forecasts.csv"><code>E2  =C2-D2                                       error: forecast minus truth
+F2  =IF(D2&lt;=15,"0-15",IF(D2&lt;=30,"16-30",IF(D2&lt;=60,"31-60",IF(D2&lt;=125,"61-125",""))))</code></pre>
+  <p>الخطأ الموجب يعني أن النموذج يظن أن في الآلة عمرًا أكثر مما فيها.</p>
+</div>
+
+<div class="step">
+  <h3>3 · احسب متوسط الخطأ والخطأ المطلق لكل نطاق <span class="min">6 د</span></h3>
+  <pre class="code" data-file="forecasts.csv"><code>rows        =COUNTIF(F:F, "0-15")
+mean_error  =AVERAGEIF(F:F, "0-15", E:E)
+G2  =ABS(E2)
+mae         =AVERAGEIF(F:F, "0-15", G:G)</code></pre>
+  <table>
+    <tr><th>المسافة من العطل (دورات)</th><th>الصفوف</th><th>متوسط الخطأ</th><th>الخطأ المطلق</th></tr>
+    <tr><td>0 إلى 15</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>16 إلى 30</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>31 إلى 60</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+    <tr><td>61 إلى 125</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+  </table>
+</div>
+
+<div class="step">
+  <h3>4 · اكتب ما يعنيه الانحياز لمحفّز صيانة <span class="min">4 د</span></h3>
+  <p>المحفّز يقول: «استبدل حين يصل التقدير إلى 30 دورة». إن كان النموذج متفائلًا بنحو 20 دورة في هذا النطاق، فكم دورة تبقى فعلًا حين ينطلق المحفّز؟ اكتب جملتين لمدير الصيانة.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>احسب في كل نطاق نسبة الصفوف التي يزيد فيها التنبؤ على الحقيقة بأكثر من 15 دورة.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>في أي نطاق يكون الخطأ المطلق أكبر؟ وفي أي نطاق يكون الانحياز أصغر؟</li>
+  <li>لماذا لا يكفي رقم خطأ واحد على كل الصفوف لتقييم نموذج يُستعمل محفّزًا؟</li>
+  <li>من أين جاءت بيانات التدريب، وما الذي يجب التحقق منه قبل استعمال النموذج على آلات متين؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>8,236 صفًّا، 40 آلة.</b> دورة العطل من 128 إلى 362، وسيطها 201.5.</li>
+    <li><b>النطاقات (الصفوف، متوسط الخطأ، الخطأ المطلق):</b> 0 إلى 15: 640، <span class="ltr">+11.2</span>، 15.1 · 16 إلى 30: 600، <span class="ltr">+19.8</span>، 22.2 · 31 إلى 60: 1,200، <span class="ltr">+22.9</span>، 24.3 · 61 إلى 125: 2,600، <span class="ltr">+4.6</span>، 16.2.</li>
+    <li><b>التمرين الإضافي:</b> نسبة ما يزيد بأكثر من 15: 44% و57% و66% و30%.</li>
+    <li><b>الفكرة:</b> النموذج متفائل في النطاق الذي يعمل فيه المحفّز (16 إلى 60). محفّز عند 30 ينطلق والآلة أقرب إلى العطل بنحو 20 دورة: يعود هذا في المختبر 1.7.</li>
+    <li><b>الفخ:</b> حساب متوسط الخطأ بلا إشارة فقط، فيضيع اتجاه الخطأ. وصفوف العمر فوق 125 خارج النطاقات عمدًا: الهدف مقيد عند 125.</li>
+    <li>التحقق: <code>uv run labs/solutions/check.py 1.6</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D1_5_cost_operating_point.html" rel="prev">→ المختبر السابق</a><a href="D1_7_trigger_vs_schedule.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"1.6","title":"قراءة تنبؤات 40 آلة","summary":"تقرأ تنبؤات العمر المتبقي لأربعين آلة حتى العطل، من بيانات C-MAPSS العامة، وتحسب الخطأ والانحياز في أربعة نطاقات من المسافة إلى العطل.","minutes":20,"day":1,"unit":"اليوم 1","session":6,"deck":"../slides/day1.html#lab-1-6","prev":"D1_5_cost_operating_point.html","next":"D1_7_trigger_vs_schedule.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

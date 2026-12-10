@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="deck" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اليوم 2 · البيانات والسلامة والخريطة · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day2.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<div class="deck" data-course="الذكاء الاصطناعي في التصنيع والصناعة" data-track="fluency" data-day="اليوم 2">
+<section class="slide title" id="title" data-auto="title" data-label="الترحيب" data-n="1">
+  <div class="kicker">أكاديمية سدايا · الذكاء الاصطناعي في التصنيع والصناعة</div>
+  <h1>البيانات والسلامة والخريطة</h1>
+  <p class="lead mt">اليوم 2: جاهزية سجل الجودة، ومراجعة تعديل على خلية روبوتية، وصلاحية الإيقاف والأمن التشغيلي، وخريطة الفرص والمخاطر</p>
+  <div class="meta"><span class="track">مسار الطلاقة في البيانات والذكاء الاصطناعي</span><span>يومان تدريبيان + يوم للمشروع الختامي</span><span>8 جلسات · 8 مختبرات</span><span>USE-SEC-209</span></div>
+  <aside class="notes"><p>رحّب بالقاعة، واسأل: من قرأ دليل الجودة ووصف الخلية RC-2 مساء أمس؟ اليوم ينتقل السؤال من النموذج إلى ما حوله: هل البيانات جاهزة، ومن يملك الإيقاف، وأين نبدأ. وينتهي اليوم بخريطة من صفحة واحدة تُعرض في الختام.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="جدول اليوم" data-n="2">
+  <div class="kicker">اليوم</div>
+  <h2>البيانات والسلامة والخريطة</h2>
+  <div class="agenda"><div class="item"><div><b>الجلسة 1 · العيوب النادرة والفئات المفقودة</b><small>عدم التوازن، والفئة المفقودة، ودليل الجودة</small></div></div><div class="item"><div><b>الجلسة 2 · الاختلاف في الوسوم أثناء الإنتاج</b><small>عينة إعادة الفحص، والخلاف بحسب الفئة والوردية</small></div></div><div class="item"><div><b>الجلسة 3 · الانحراف والورديات وتغيير الخط</b><small>الانحراف التدريجي، والقفزة، والمقاس الجديد</small></div></div><div class="item"><div><b>الجلسة 4 · مذكرة الجاهزية وحدود مراقبة العاملين</b><small>الحكم لغرض محدد، والبيانات الشخصية، والحدود</small></div></div><div class="item"><div><b>الجلسة 5 · الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية</b><small>دوائر الأمان، والتوأم الرقمي، وإعادة التقييم</small></div></div><div class="item"><div><b>الجلسة 6 · صلاحية الإيقاف وأمن التقنيات التشغيلية</b><small>من يوقف، ومن يعيد التشغيل، والدخول عن بعد</small></div></div><div class="item"><div><b>الجلسة 7 · خريطة الفرص والمخاطر</b><small>أربعة محاور، والدرجة من واقعة، وبوابة السلامة</small></div></div><div class="item"><div><b>الجلسة 8 · الخريطة في صفحة والدفاع في خمس دقائق</b><small>الصفحة الواحدة، والتجربة الأولى، والدفاع</small></div></div></div>
+  <aside class="notes"><p>أربع جلسات على سجل جودة واحد من 20,000 قطعة، ثم جلستان على الخلية RC-2، ثم جلستان على الخريطة. سياسة الذكاء الاصطناعي: مساعد مرشد في مختبرات السجل، ودون مساعد في مراجعة الخلية، ومساعد كامل في الخريطة مع سطر إفصاح.</p></aside>
+</section>
+
+<section class="slide" id="review-day1" data-lo="LO2" data-n="3">
+  <div class="kicker">مراجعة من أمس</div>
+  <h2>العتبة على خط آخر</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="review-day1-q1">
+    <p class="lead">مصنع أغطية قوارير يركّب كاميرا فحص. الإخفاق في الاكتشاف يكلف 50 ريالًا للقطعة، والرفض الخاطئ ريالًا واحدًا. ما الذي تحتاجه قبل اختيار العتبة؟</p>
+    <div class="opts">
+      <div class="opt" data-why="يختار من أداء النموذج وحده: الدقة رقم واحد يخلط الخطأين ولا يعرف ثمنهما" data-k="أ">العتبة التي تعطي أعلى دقة كلية على بيانات اختبار المورّد، فهي أكثرها توازنًا</div>
+      <div class="opt" data-ok data-k="ب">نسبة المعيب في الخط، والمعدلين لكل عتبة بوسوم المصنع، وطاقة إعادة الفحص</div>
+      <div class="opt" data-why="ينسى أن نسبة المعيب في الخط غير نسبتها في العينة: العينة تبالغ في المعيب" data-k="ج">معدلي الخطأين عند كل عتبة على عينة المورّد، وفيها نصف القطع معيبة</div>
+      <div class="opt" data-why="يظن أن غلاء الإخفاق يحسم الأمر: العتبة الأدنى قد تغرق إعادة الفحص" data-k="د">أدنى عتبة ممكنة، لأن الإخفاق أغلى بخمسين مرة من الرفض الخاطئ</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> التكلفة لكل ألف قطعة تحتاج المعدلين، ونسبة المعيب في الخط نفسه، وثمن كل خطأ. وطاقة إعادة الفحص تستبعد العتبات التي لا يحتملها الخط.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: ب. هذا ملخص المختبرين 1.4 و1.5 في سؤال واحد. إن اختار أحد «د» فاسأله: كم قطعة في الدقيقة ستصل إلى إعادة الفحص؟ الطاقة كانت 12 قطعة في الدقيقة عند متين، وهي التي اختارت العتبة 0.6.</p></aside>
+</section>
+
+<section class="slide" id="results-1-8" data-lo="LO5" data-n="4">
+  <div class="kicker">ما وجدتموه في المختبر 1.8</div>
+  <h2>وعد «وفرة» 19.2%، والمقارنة العادلة 5.5%</h2>
+  <div class="bars">
+    <div class="row"><span>طريقة المورّد: الشهر أمام الأشهر السابقة</span><div class="bar c-coral" style="--w:100%"></div><span class="val">19.2%</span></div>
+    <div class="row"><span>الكهرباء لكل طن</span><div class="bar c-amber" style="--w:67%"></div><span class="val">12.9%</span></div>
+    <div class="row"><span>أيام التشغيل أمام أيام الإيقاف، لكل طن</span><div class="bar c-teal" style="--w:29%"></div><span class="val">5.5%</span></div>
+  </div>
+  <div class="callout note mt"><b>القيمة السنوية.</b> نحو 115,000 ريال، لا 486,000 كما في العرض. هذا الرقم يدخل الخريطة اليوم.</div>
+  <aside class="notes"><p>الأرقام من <code>check.py 1.8</code>: 674.93 كيلوواط ساعة لكل طن في أيام التشغيل، و714.13 في أيام الإيقاف، و796.98 في خط الأساس. الفرق بين 12.9% و5.5% هو ما تغيّر في الفترة نفسها غير النظام: الطقس والصيانة. اسأل: هل 115,000 ريال قليلة؟ ليست قليلة، لكنها ربع ما عُرض، وهي الرقم الذي يُكتب.</p></aside>
+</section>
+
+<!-- الجلسة 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="5">
+  <div class="kicker">الجلسة 1</div>
+  <h1>العيوب النادرة والفئات المفقودة</h1>
+  <ul class="bullets outcomes"><li>تعدّ العيوب بحسب الفئة والخط والمقاس</li><li>تقارن الفئات المسجلة بفئات دليل الجودة</li><li>تحدد ما لا يستطيع نموذج أن يتعلمه من هذا السجل</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="log-before-model" data-lo="LO4" data-n="6" data-session="1">
+  <div class="kicker">قبل النموذج</div>
+  <h2>السجل الذي سيتعلم منه النموذج يُقرأ قبل أن يُدرَّب</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>كل نموذج رفض يتعلم من سجل فحص بشري قديم</li>
+      <li>ما لم يُسجَّل لا يتعلمه النموذج</li>
+      <li>ما سُجّل خطأً يتعلمه النموذج خطأً</li>
+      <li>ما تغيّر أثناء السجل يتعلمه النموذج على أنه طبيعي</li>
+    </ul>
+    <div class="card c-teal"><h4>ثلاثة تدقيقات اليوم</h4><p class="small mb0">الفئات، ثم الوسوم، ثم الانحراف. ثم مذكرة واحدة تجمعها.</p></div>
+  </div>
+  <aside class="notes"><p>اربط بالأمس: الحقيقة أولًا. اليوم الحقيقة ليست صورًا نسِمها، بل سجل كتبه المفتشون شهرًا كاملًا. اسأل: من في مصنعه سجل فحص بهذه الأعمدة؟ ومن قرأه أحد قبل أن يُطلب منه نموذج؟</p></aside>
+</section>
+
+<section class="slide" id="imbalance" data-lo="LO4" data-n="7" data-session="1">
+  <div class="kicker">عدم التوازن</div>
+  <h2>المعيب نادر، وبعض أنواعه أندر</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>في خط جيد، المعيب 1 إلى 3% من القطع</li>
+      <li>نموذج يقول «سليمة» دائمًا يصيب 97% من المرات</li>
+      <li>ما يهم هو عدد الأمثلة لكل فئة عيب، لا لكل القطع</li>
+      <li>فئة بعشرة أمثلة لا يتعلمها نموذج بثقة</li>
+    </ul>
+    <div class="card c-amber"><h4>السؤال الصحيح</h4><p class="small mb0">كم مثالًا لكل فئة، على كل خط، لكل مقاس؟</p></div>
+  </div>
+  <aside class="notes"><p>الرقم 97% يعود إليهم من الأمس: الدقة وحدها مضللة. هنا نذهب أبعد: حتى بين المعيبة، فئة واحدة قد تأخذ نصف الأمثلة وأخرى لا تكاد توجد. لا تذكر أعداد سجل متين قبل المختبر.</p></aside>
+</section>
+
+<section class="slide" id="caps-example" data-lo="LO4" data-n="8" data-session="1">
+  <div class="kicker">مثال موازٍ: مصنع الأغطية</div>
+  <h2>فئة في الدليل لا تظهر في السجل</h2>
+  <table class="t">
+    <tr><th>فئة في دليل الجودة</th><th class="num">في السجل</th><th>الحكم</th></tr>
+    <tr><td>زوائد (flash)</td><td class="num">120</td><td>كافية</td></tr>
+    <tr><td>تشوه (warp)</td><td class="num">64</td><td>كافية</td></tr>
+    <tr><td>نقص الحقن (short shot)</td><td class="num">38</td><td>قليلة</td></tr>
+    <tr><td>فقاعة</td><td class="num">2</td><td>نادرة</td></tr>
+    <tr class="hl"><td>خط لحام (weld line)</td><td class="num">0</td><td>مفقودة</td></tr>
+  </table>
+  <p class="caption">مثال توضيحي اصطناعي: 10,000 غطاء، منها 224 مرفوضة. ليس سجل متين.</p>
+  <aside class="notes"><p>اسأل: خط اللحام صفر. هل يعني أنه لا يحدث؟ ثلاثة احتمالات: لا يحدث فعلًا، أو يحدث ولا يُلتقط، أو يُلتقط ويُسجَّل تحت اسم آخر. السجل وحده لا يفرّق بينها؛ يفرّق بينها سؤال المفتشين ونموذج الإدخال.</p></aside>
+</section>
+
+<section class="slide" id="names-differ" data-lo="LO4" data-n="9" data-session="1">
+  <div class="kicker">الاسم يختلف</div>
+  <h2>الفئة نفسها قد تُكتب باسمين على خطين</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · الدليل</b>قائمة الفئات الرسمية</div>
+    <div class="arrow frag" data-frag="b">←</div><div class="step c-cyan frag" data-frag="b"><b>2 · نموذج الإدخال</b>القائمة التي يختار منها المفتش على كل خط</div>
+    <div class="arrow frag" data-frag="c">←</div><div class="step c-coral frag" data-frag="c"><b>3 · السجل</b>ما كُتب فعلًا، بما فيه «أخرى»</div>
+  </div>
+  <div class="callout tip mt frag"><b>الخلاصة.</b> قارن الثلاثة. فئة «أخرى» كبيرة على خط واحد علامة على أن نموذج الإدخال ينقصه خيار.</div>
+  <aside class="notes"><p>اضغط مرة لكل خطوة. المثال العام: نظامان لخطين اشتُريا في سنتين مختلفتين، وقائمتاهما مختلفتان. نموذج يُدرَّب على الخطين معًا يرى الفئة نفسها مرة باسمها ومرة «أخرى».</p></aside>
+</section>
+
+<section class="slide" id="check-missing-class" data-lo="LO4" data-n="10" data-session="1">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>صفر في فئة حرجة</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-missing-class-q1">
+    <p class="lead">في سجل مصنع الأغطية، لا مثال واحد لخط اللحام في 10,000 قطعة، والدليل يعده عيبًا حرجًا. المورّد يقترح تدريب النموذج على السجل كما هو. ما الرد؟</p>
+    <div class="opts">
+      <div class="opt" data-why="يقرأ الصفر على أنه غياب العيب: قد يكون العيب موجودًا ولا يُسجَّل" data-k="أ">لا بأس، فالسجل يقول إن هذا العيب لا يحدث في الخط، والسجل هو الحقيقة المتاحة</div>
+      <div class="opt" data-why="يظن أن النموذج يكتشف ما لم يره: النموذج يتعلم الفئات التي في وسومه فقط" data-k="ب">لا بأس، فالنموذج سيكتشف خط اللحام وحده لأنه يختلف في الصورة عن القطعة السليمة</div>
+      <div class="opt" data-ok data-k="ج">لن يتعلمها النموذج؛ نسأل هل تحدث وكيف تُسجَّل، ونجمع أمثلة أو نبقي لها فحصًا</div>
+      <div class="opt" data-why="يعالج العرض لا السبب: تكرار مثالين لا يصنع فئة لم تُسجَّل أصلًا" data-k="د">نكرر أمثلة الفقاعة النادرة في السجل حتى تتوازن الفئات قبل التدريب</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> النموذج يتعلم ما في وسومه. الفئة المفقودة تبقى خارج ما يعرفه، فإما تُجمع أمثلتها وإما يبقى لها فحص بشري أو قاعدة.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: ج. «ب» شائع جدًّا: النماذج التي تكشف الشاذ دون وسوم موجودة، وقد استعملنا واحدًا أمس، لكنها لا تسمّي العيب ولا تضمن التقاطه. الصياغة في المذكرة: «لا يعرف النموذج هذه الفئة؛ لها فحص آخر».</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-1" data-auto="lab" data-lab="2.1" data-label="المختبر 2.1" data-n="11" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.1 · 25 دقيقة</div><h2>تدقيق السجل 1: الفئات</h2><p class="lead small">تعدّ في سجل اصطناعي من 20,000 قطعة المرفوضات بحسب الخط والفئة، وتقارنها بفئات دليل الجودة، فتجد الفئة المفقودة والنادرة والفئة التي يغيّر اسمها خط واحد.</p><a class="nb" href="../labs/D2_1_audit_classes.html">D2_1_audit_classes.html</a></div><ul class="checklist"><li>افتح السجل ودليل الجودة واقرأ الأعمدة <span class="min">4 د</span></li><li>ابنِ جدولًا محوريًّا: الخط والفئة <span class="min">7 د</span></li><li>قارن الفئات بالدليل وسجّل المفقود والنادر <span class="min">6 د</span></li><li>احسب نسبة العيوب ونسبة أكبر فئة إلى أصغرها <span class="min">4 د</span></li><li>اكتب ثلاثة بنود لمذكرة الجاهزية <span class="min">4 د</span></li><li class="stretch">✱ إضافي: كرر العدّ بحسب المقاس، وانظر ما يتغير مع المقاس <span class="ltr" dir="ltr">M12</span></li></ul></div>
+  <aside class="notes"><p>تجوّل ولاحظ من يعدّ المرفوضات دون فصل الخطين: الفرق بين الخطين هو الاكتشاف. الفخ الأول: فتح السجل في Excel دون UTF-8. الفخ الثاني: قراءة فئة «other» على أنها فئة جديدة. اطلب من كل طاولة رقمًا واحدًا للنقاش في أول الجلسة القادمة.</p></aside>
+</section>
+
+<!-- الجلسة 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="12">
+  <div class="kicker">الجلسة 2</div>
+  <h1>الاختلاف في الوسوم أثناء الإنتاج</h1>
+  <ul class="bullets outcomes"><li>تقيس من عينة إعادة الفحص المرفوضات المؤكدة والمعيبة الفائتة</li><li>تجد الفئة والوردية التي يتركز فيها الخلاف</li><li>تكتب الخلاف سببًا في العملية لا ترتيبًا للمفتشين</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="results-2-1" data-lo="LO4" data-n="13" data-session="2">
+  <div class="kicker">ما وجدتموه في المختبر 2.1</div>
+  <h2>502 مرفوضة، ولا شق واحد، وبقع اللون على N2 «أخرى»</h2>
+  <table class="t small">
+    <tr><th>الفئة</th><th class="num">N1</th><th class="num">N2</th></tr>
+    <tr><td>scratch</td><td class="num">92</td><td class="num">106</td></tr>
+    <tr><td>bent</td><td class="num">70</td><td class="num">67</td></tr>
+    <tr class="hl"><td>color / other</td><td class="num">43</td><td class="num">43</td></tr>
+    <tr><td>flip</td><td class="num">34</td><td class="num">43</td></tr>
+    <tr><td>thread</td><td class="num">3</td><td class="num">1</td></tr>
+    <tr class="hl"><td>crack</td><td class="num">0</td><td class="num">0</td></tr>
+  </table>
+  <aside class="notes"><p>الأرقام من <code>check.py 2.1</code>: 502 من 20,000 (2.51%). N1 يكتب color، وN2 يكتب other لأن نموذج إدخاله بلا خيار اللون. الشق حرج في الدليل وغائب في السجل. وتلف السن 4 قطع فقط. ومن أكمل التمرين الإضافي وجد M12 من اليوم 19 على N2 (2,432 قطعة): يعود في الجلسة 3.</p></aside>
+</section>
+
+<section class="slide" id="labels-in-production" data-lo="LO4" data-n="14" data-session="2">
+  <div class="kicker">الوسوم أثناء الإنتاج</div>
+  <h2>المفتش على الخط يسِم تحت ضغط الوقت والإضاءة والوردية</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>أمس اختلف مفتشان على ورقة صور واحدة</li>
+      <li>على الخط تختلف الظروف أيضًا: الوردية والإضاءة والسرعة</li>
+      <li>إعادة فحص عينة هي الطريقة الوحيدة لقياس ذلك</li>
+      <li>المرفوضة تُعاد كلها، والمقبولة تُعاد عينة منها</li>
+    </ul>
+    <div class="card c-teal"><h4>رقمان من إعادة الفحص</h4><p class="small mb0">كم من المرفوضة كانت معيبة فعلًا؟ وكم من المقبولة كانت معيبة وفاتت؟</p></div>
+  </div>
+  <aside class="notes"><p>الرقم الثاني هو الأهم للنموذج: كل قطعة معيبة فاتت الفحص الأول مكتوبة في السجل «سليمة»، والنموذج سيتعلمها سليمة. اسأل: في مصانعكم، هل تُعاد عينة من المقبولات؟ ومن يقرأ نتيجتها؟</p></aside>
+</section>
+
+<section class="slide" id="casting-example" data-lo="LO4" data-n="15" data-session="2">
+  <div class="kicker">مثال موازٍ: مسبك الألمنيوم</div>
+  <h2>الفائت يتركز في فئة واحدة ووردية واحدة</h2>
+  <table class="t">
+    <tr><th>الوردية</th><th class="num">مقبولات أعيد فحصها</th><th class="num">معيبة فاتت</th><th class="num">النسبة</th></tr>
+    <tr><td>الصباح</td><td class="num">800</td><td class="num">2</td><td class="num">0.25%</td></tr>
+    <tr><td>المساء</td><td class="num">800</td><td class="num">1</td><td class="num">0.13%</td></tr>
+    <tr class="hl"><td>الليل</td><td class="num">800</td><td class="num">11</td><td class="num">1.38%</td></tr>
+  </table>
+  <p class="caption">مثال توضيحي اصطناعي: 10 من الـ11 في وردية الليل مسامية (porosity) سطحية. ليس سجل متين.</p>
+  <aside class="notes"><p>اسأل: ما أول ما تفحصه؟ الإضاءة في محطة الفحص ليلًا، وتعريف المسامية في الدليل، وتدريب الوردية. لا أحد في القاعة يقترح «المفتش الفلاني»: السجل يدل على عملية، لا على شخص. انتقل إلى الشريحة التالية بهذا السؤال.</p></aside>
+</section>
+
+<section class="slide" id="process-not-person" data-lo="LO4" data-n="16" data-session="2">
+  <div class="kicker">العملية لا الشخص</div>
+  <h2>الخلاف في الوسم يُقرأ بحسب الفئة والوردية، لا بحسب المفتش</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>ما نفعله</h4><p class="small mb0">نقسم الفائت بحسب الفئة والوردية والخط، ونبحث عن سبب في العملية: الإضاءة، والتعريف، والسرعة.</p></div>
+    <div class="card c-coral"><h4>ما لا نفعله</h4><p class="small mb0">ترتيب المفتشين بأسمائهم أو رموزهم. السجل لم يُجمع لتقييمهم، والعينة صغيرة لكل فرد.</p></div>
+  </div>
+  <div class="callout warn mt"><b>أين يقع الخطأ.</b> جدول «أكثر المفتشين خطأً» يظهر في أول دقيقة مع أي مساعد. لا يدخل المذكرة.</div>
+  <aside class="notes"><p>هذا يمهد لحدود مراقبة العاملين في الجلسة 4. السبب العملي: الحافز. إذا عرف المفتشون أن السجل يرتبهم، تغيّر ما يكتبونه، وفسد السجل نفسه. والسبب النظامي يأتي مع نظام حماية البيانات الشخصية.</p></aside>
+</section>
+
+<section class="slide" id="check-process-cause" data-lo="LO4" data-n="17" data-session="2">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>فقاعات تفوت ليلًا</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-process-cause-q1">
+    <p class="lead">في مصنع قطع بلاستيكية، أظهرت عينة إعادة الفحص أن معظم الفقاعات السطحية الفائتة في وردية الليل. مدير الإنتاج يطلب قائمة بأسماء مفتشي الليل وعدد ما فوّته كل منهم. ما الخطوة الأولى الأنسب؟</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="أ">فحص إضاءة محطة الفحص ليلًا وتعريف الفقاعة في الدليل، ثم القياس</div>
+      <div class="opt" data-why="يقرأ النمط على أنه أداء أفراد: تركّزه في وردية وفئة يدل على ظرف مشترك" data-k="ب">إعداد القائمة كما طلب، لأن البيانات موجودة في السجل وهو صاحب القرار</div>
+      <div class="opt" data-why="يرمي الإشارة: الوسوم الفائتة ستدخل التدريب سليمة، فلا يصح تجاهلها" data-k="ج">لا شيء، فالنموذج الذي سيُدرَّب على السجل سيصحح أخطاء المفتشين</div>
+      <div class="opt" data-why="يعالج النموذج قبل البيانات: حذف وردية كاملة يحذف ثلث السجل ولا يعرف السبب" data-k="د">حذف سجلات وردية الليل كلها من بيانات التدريب حتى لا تفسد النموذج</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> نمط في وردية وفئة يدل على ظرف مشترك في العملية. إصلاحه يحسّن الوسوم كلها، والقائمة لا تحسّن شيئًا.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: أ. «ج» فكرة شائعة: النموذج يتعلم ما في الوسوم، ومنها أخطاؤها. «د» يبدو حلًّا نظيفًا، لكنه يرمي ثلث البيانات ويترك المشكلة قائمة في الإنتاج.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-2" data-auto="lab" data-lab="2.2" data-label="المختبر 2.2" data-n="18" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.2 · 20 دقيقة</div><h2>تدقيق السجل 2: الوسوم</h2><p class="lead small">تقيس من عينة إعادة الفحص في السجل نسبة المرفوضات المؤكدة، وعدد المعيبة التي فاتت الفحص الأول بحسب الفئة والوردية، وتكتب السبب المرجح في العملية.</p><a class="nb" href="../labs/D2_2_audit_labels.html">D2_2_audit_labels.html</a></div><ul class="checklist"><li>صفِّ القطع المعاد فحصها <span class="min">3 د</span></li><li>احسب المرفوضات التي أكدها الفحص الثاني <span class="min">4 د</span></li><li>عُدّ المعيبة الفائتة بحسب الفئة والوردية <span class="min">7 د</span></li><li>اكتب البند وسببه في العملية <span class="min">6 د</span></li><li class="stretch">✱ إضافي: احسب نسبة الفائت إلى المقبولات المعاد فحصها في كل وردية</li></ul></div>
+  <aside class="notes"><p>الفخ: حساب نسبة الفائت من كل القطع لا من المقبولات المعاد فحصها. وفخ آخر: الجدول المحوري بحسب عمود المفتش. إن رأيته فأعد الطاولة إلى الفئة والوردية دون تعليق أمام الآخرين. اطلب رقمًا واحدًا لكل طاولة: أين يتركز الفائت؟</p></aside>
+</section>
+
+<!-- الجلسة 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="19">
+  <div class="kicker">الجلسة 3</div>
+  <h1>الانحراف والورديات وتغيير الخط</h1>
+  <ul class="bullets outcomes"><li>ترسم متوسطًا يوميًّا لحساس وتجد الانحراف</li><li>تفرّق بين انحراف تدريجي وقفزة ومنتج جديد</li><li>تربط كل تغيّر بحدث في سجل الإنتاج</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="results-2-2" data-lo="LO4" data-n="20" data-session="3">
+  <div class="kicker">ما وجدتموه في المختبر 2.2</div>
+  <h2>16 من 24 قطعة فائتة خدوش في الوردية C</h2>
+  <table class="t small">
+    <tr><th>الوردية</th><th class="num">مقبولات أعيد فحصها</th><th class="num">فائتة</th><th class="num">منها خدوش</th></tr>
+    <tr><td>A</td><td class="num">1,937</td><td class="num">5</td><td class="num">2</td></tr>
+    <tr><td>B</td><td class="num">1,890</td><td class="num">2</td><td class="num">0</td></tr>
+    <tr class="hl"><td>C</td><td class="num">1,966</td><td class="num">17</td><td class="num">16</td></tr>
+  </table>
+  <div class="callout note mt"><b>والمرفوضة:</b> 420 من 502 أكدها الفحص الثاني (83.7%).</div>
+  <aside class="notes"><p>الأرقام من <code>check.py 2.2</code>. الخدوش هي أكبر فئة (198 مرفوضة)، وهي أيضًا التي تفوت ليلًا. النموذج المدرَّب على هذا السجل يتعلم أن بعض الخدوش سليمة. البند في المذكرة: إضاءة محطة الوردية C وتعريف الخدش، لا ترتيب المفتشين.</p></aside>
+</section>
+
+<section class="slide" id="three-changes" data-lo="LO4" data-n="21" data-session="3">
+  <div class="kicker">ما يتغير أثناء السجل</div>
+  <h2>ثلاثة أشكال للتغير، ولكل منها علاج مختلف</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>انحراف تدريجي</h4><p class="small mb0">القراءة تنزلق يومًا بعد يوم: عدسة تتسخ، أداة تبلى.</p></div>
+    <div class="card c-coral"><h4>قفزة</h4><p class="small mb0">القراءة تقفز في يوم وتبقى: حساس استُبدل، إعداد تغيّر.</p></div>
+    <div class="card c-purple"><h4>منتج جديد</h4><p class="small mb0">قطع لم يرها النموذج من قبل: مقاس، أو مادة، أو مورّد خام.</p></div>
+  </div>
+  <div class="callout tip mt"><b>كيف تراها.</b> متوسط يومي لكل حساس على كل خط، ثم سجل الصيانة والتغييرات بجانبه.</div>
+  <aside class="notes"><p>المتوسط اليومي يكفي في جدول بيانات: جدول محوري بالأيام في الصفوف والخط في الأعمدة، ثم رسم خطي. الأدوات المتقدمة تكتشف هذا آليًّا، لكن الفكرة واحدة. والسؤال الثاني دائمًا: ماذا حدث في المصنع في ذلك اليوم؟</p></aside>
+</section>
+
+<section class="slide" id="weld-example" data-lo="LO4" data-n="22" data-session="3">
+  <div class="kicker">مثال موازٍ: خط لحام</div>
+  <h2>قراءة تيار اللحام تنزلق، وحساس الضغط يقفز</h2>
+  <table class="t small">
+    <tr><th>اليوم</th><th class="num">1</th><th class="num">5</th><th class="num">9</th><th class="num">13</th><th class="num">17</th><th class="num">21</th></tr>
+    <tr><td>تيار اللحام (أمبير)</td><td class="num">180</td><td class="num">180</td><td class="num">177</td><td class="num">173</td><td class="num">169</td><td class="num">180</td></tr>
+    <tr><td>ضغط الغاز (بار)</td><td class="num">2.0</td><td class="num">2.0</td><td class="num">2.0</td><td class="num">2.4</td><td class="num">2.4</td><td class="num">2.4</td></tr>
+  </table>
+  <p class="caption">مثال توضيحي اصطناعي. التيار عاد بعد تغيير الطرف في اليوم 20؛ والضغط قفز يوم استُبدل حساسه في اليوم 12.</p>
+  <aside class="notes"><p>اسأل: أيهما تغيّر في العملية، وأيهما تغيّر في القياس؟ التيار تغيّر فعلًا ثم عاد بالصيانة؛ الضغط لم يتغير في الخط، تغيّر الحساس. الأول يُعلَّم في بيانات التدريب، والثاني يُعاير ويُصحح. ارجع إلى سجل الصيانة دائمًا.</p></aside>
+</section>
+
+<section class="slide" id="what-to-do-with-drift" data-lo="LO4" data-n="23" data-session="3">
+  <div class="kicker">ما نفعله بكل شكل</div>
+  <h2>التغير لا يُحذف بصمت: يُعلَّم ويُفسَّر</h2>
+  <table class="t">
+    <tr><th>الشكل</th><th>في بيانات التدريب</th><th>في التشغيل</th></tr>
+    <tr><td>انحراف تدريجي</td><td>تعليم الأيام المتأثرة</td><td>إنذار عند الابتعاد عن خط الأساس</td></tr>
+    <tr><td>قفزة حساس</td><td>معايرة القراءات أو استبعادها</td><td>إجراء معايرة بعد كل استبدال</td></tr>
+    <tr class="hl"><td>منتج جديد</td><td>لا يدخل قبل جمع بياناته</td><td>لا نموذج عليه حتى يُقاس</td></tr>
+  </table>
+  <aside class="notes"><p>الإنذار البسيط يكفي غالبًا: متوسط يومي يبتعد بعدد ثابت عن متوسط الأيام الأولى. قاعدة كهذه رخيصة جدًّا، وتكفي غالبًا قبل أي نموذج. الصف الأخير أهم ما في الجدول: نموذج على منتج لم يره قبل تشغيله هو تجربة على العملاء.</p></aside>
+</section>
+
+<section class="slide" id="check-drift-type" data-lo="LO4" data-n="24" data-session="3">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>قفزة في يوم واحد</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-drift-type-q1">
+    <p class="lead">في مصنع زجاج، قفز متوسط حرارة الفرن المسجلة 6 درجات في يوم واحد وبقي هناك، والإنتاج والعيوب لم يتغيرا. سجل الصيانة يذكر عملًا في ذلك اليوم. ما التفسير الأرجح، وما العمل؟</p>
+    <div class="opts">
+      <div class="opt" data-why="يقرأ القفزة على أنها انحراف: الانحراف تدريجي، وهذه قفزة في يوم" data-k="أ">انحراف تدريجي في حرارة الفرن؛ ننتظر حتى يعود إلى مستواه ثم نقرر</div>
+      <div class="opt" data-why="يرى منتجًا جديدًا حيث لم يتغير المنتج: الإنتاج لم يتغير" data-k="ب">منتج جديد دخل الخط؛ نجمع بياناته شهرًا كاملًا قبل إعادة التدريب</div>
+      <div class="opt" data-why="يثق بالقراءة دون سؤال: العيوب لم تتغير، فالأرجح أن الفرن نفسه لم يسخن" data-k="ج">الفرن صار أسخن فعلًا؛ نعيد تدريب النموذج على القراءات الجديدة فورًا</div>
+      <div class="opt" data-ok data-k="د">حساس استُبدل أو أُعيدت معايرته يومها؛ نصحح القراءات قبل استعمالها</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> قفزة في يوم واحد، مع عمل صيانة وثبات المنتج والعيوب، تدل على تغيّر في القياس لا في العملية.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: د. «ج» هو الخطأ الأخطر: نموذج يُدرَّب على قراءات حساس غير معاير يتعلم علاقة لا وجود لها. اطلب من القاعة أن تنظر في عمود الحساسات وسجل الصيانة معًا في المختبر.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-3" data-auto="lab" data-lab="2.3" data-label="المختبر 2.3" data-n="25" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.3 · 25 دقيقة</div><h2>تدقيق السجل 3: الانحراف والتغييرات</h2><p class="lead small">ترسم المتوسط اليومي لسطوع الكاميرا وحرارة عمود القلوظة وقطر الثقب على كل خط، وتجد الانحراف التدريجي والقفزة والمقاس الجديد، وتربطها بأحداث الإنتاج.</p><a class="nb" href="../labs/D2_3_audit_drift.html">D2_3_audit_drift.html</a></div><ul class="checklist"><li>ابنِ المتوسط اليومي لسطوع الكاميرا بحسب الخط <span class="min">6 د</span></li><li>ابنِ المتوسط اليومي لحرارة عمود القلوظة <span class="min">5 د</span></li><li>قارن قطر الثقب بحسب المقاس والخط <span class="min">5 د</span></li><li>اربط كل تغيّر بحدث في دليل الجودة <span class="min">5 د</span></li><li>اكتب البنود الثلاثة لمذكرة الجاهزية <span class="min">4 د</span></li><li class="stretch">✱ إضافي: اقترح قاعدة إنذار من سطر واحد تكشف انحراف الكاميرا قبل يوم 16</li></ul></div>
+  <aside class="notes"><p>من يعرف الجدول المحوري ينهي في عشر دقائق؛ اعرض على البقية الرسم من المتوسطات اليومية. الفخ: متوسط الشهر كله يخفي الانحراف. وفخ آخر: خلط الخطين في متوسط واحد. ذكّر بقراءة دليل الجودة: سجل الصيانة فيه.</p></aside>
+</section>
+
+<!-- الجلسة 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="26">
+  <div class="kicker">الجلسة 4</div>
+  <h1>مذكرة الجاهزية وحدود مراقبة العاملين</h1>
+  <ul class="bullets outcomes"><li>تكتب حكمًا على جاهزية البيانات لغرض محدد</li><li>تسند كل إصلاح إلى صاحب ومهلة</li><li>تحدد ما لا يُستعمل له السجل وكيف تُحمى البيانات الشخصية فيه</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="results-2-3" data-lo="LO4" data-n="27" data-session="4">
+  <div class="kicker">ما وجدتموه في المختبر 2.3</div>
+  <h2>كاميرا N1 تُعتم 13 يومًا، وحساس N2 يقفز، وM12 جديد</h2>
+  <table class="t small">
+    <tr><th>التغير</th><th>الخط</th><th>الشكل</th><th>من اليوم</th><th>الحدث</th></tr>
+    <tr><td>السطوع من نحو 128 إلى 111.8</td><td>N1</td><td>انحراف</td><td>10</td><td>تنظيف العدسة يوم 23</td></tr>
+    <tr><td>الحرارة من 46.0 إلى 50.2</td><td>N2</td><td>قفزة</td><td>15</td><td>استبدال الحساس</td></tr>
+    <tr class="hl"><td>قطر الثقب نحو 10.1 ملم</td><td>N2</td><td>منتج جديد</td><td>19</td><td>بدء M12</td></tr>
+  </table>
+  <aside class="notes"><p>الأرقام من <code>check.py 2.3</code>: السطوع تحت 120 من اليوم 16، وعاد إلى 128.0 في اليوم 23. والإنذار البسيط (ثلاث درجات تحت متوسط الأيام السبعة الأولى) كان سيطلق في اليوم 12.</p></aside>
+</section>
+
+<section class="slide" id="readiness-for-what" data-lo="LO4" data-n="28" data-session="4">
+  <div class="kicker">مذكرة الجاهزية</div>
+  <h2>البيانات جاهزة لغرض محدد، لا جاهزة مطلقًا</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>السجل نفسه قد يصلح لإنذار انحراف ولا يصلح لنموذج رفض</li>
+      <li>الحكم في أول سطر: جاهز، أو جاهز بشروط، أو غير جاهز</li>
+      <li>كل بند بواقعة من السجل ورقم</li>
+      <li>كل مانع بمالك وموعد</li>
+    </ul>
+    <div class="card c-teal"><h4>خمسة أجزاء</h4><p class="small mb0">الحكم والغرض، وما وجدناه، وما يمنع ومن يصلحه، وما لا نستعمل البيانات له، والبيانات الشخصية.</p></div>
+  </div>
+  <aside class="notes"><p>القالب في <code>quality/readiness_note_template.txt</code>. من لم يكمل التدقيقات يبدأ من <code>start/audit_findings.csv</code>. القارئة هي مديرة الجودة: صفحة واحدة تقرأ في دقيقتين وتقرر منها.</p></aside>
+</section>
+
+<section class="slide" id="pdpl-minimum" data-lo="LO4" data-n="29" data-session="4">
+  <div class="kicker">البيانات الشخصية</div>
+  <h2>رمز المفتش بيانات شخصية: يُجمع لغرض، ولا يُستعمل لغيره</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>رمز يشير إلى شخص بعينه بيانات شخصية</li>
+      <li>نظام حماية البيانات الشخصية يقصر الجمع على الحد الأدنى اللازم للغرض</li>
+      <li>ولا يُستعمل لغرض غير الذي جُمع له إلا بأساس نظامي</li>
+      <li>في نسخة التدريب: الوردية بدل الرمز، أو لا شيء</li>
+    </ul>
+    <div class="card c-coral"><h4>حدود المراقبة</h4><p class="small mb0">سجل جُمع لجودة القطع لا يصير أداة لتقييم العاملين لأن البيانات صارت سهلة التحليل.</p></div>
+  </div>
+  <aside class="notes"><p>الصياغة هنا صياغة المقرر لما في نظام حماية البيانات الشخصية (المادتان 10 و11 كما قُرئتا في بناء المقرر): الغرض، والحد الأدنى اللازم. ليست استشارة نظامية؛ في مصنع حقيقي يراجعها مسؤول حماية البيانات. وأخلاقيات الذكاء الاصطناعي تضيف مبدأ الخصوصية والإنصاف. Sources: PDPL; AI Ethics Principles.</p></aside>
+</section>
+
+<section class="slide" id="note-example" data-lo="LO4" data-n="30" data-session="4">
+  <div class="kicker">مثال موازٍ: مصنع الأغطية</div>
+  <h2>حكم في سطر، ثم الوقائع</h2>
+  <div class="card c-teal"><p class="small mb0"><b>الحكم.</b> غير جاهز لتدريب نموذج رفض للأغطية. جاهز لإنذار انحراف حرارة القوالب.<br><b>أهم واقعة.</b> لا مثال لخط اللحام في 10,000 غطاء، والدليل يعده حرجًا.<br><b>المانع ومالكه.</b> إضافة خط اللحام إلى نموذج الإدخال، الجودة، أسبوعان.<br><b>ما لا نستعمله له.</b> تقييم المفتشين أفرادًا.</p></div>
+  <p class="caption">مثال توضيحي اصطناعي، من المثال الموازي في الجلسة 1.</p>
+  <aside class="notes"><p>اسأل: ما الذي يجعل الحكم مفيدًا؟ أنه يقول «لأي غرض». حكم «البيانات غير جيدة» لا يتخذ منه أحد قرارًا. لاحظ أن كل جملة فيها رقم أو مالك أو موعد.</p></aside>
+</section>
+
+<section class="slide" id="check-note-limits" data-lo="LO4" data-n="31" data-session="4">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>ما لا تفعله المذكرة</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="check-note-limits-q1">
+    <p class="lead">مذكرة جاهزية لسجل فحص في مصنع أنابيب. أي بند لا ينبغي أن يكون فيها؟</p>
+    <div class="opts">
+      <div class="opt" data-why="هذا من صلب المذكرة: حكم لغرض محدد" data-k="أ">الحكم: جاهز بشروط لإنذار الانحراف، وغير جاهز لنموذج الرفض</div>
+      <div class="opt" data-ok data-k="ب">جدول بأكثر خمسة مفتشين تفويتًا للعيوب، لمكافأة الأفضل</div>
+      <div class="opt" data-why="هذا مانع بمالك وموعد، وهو ما تطلبه المذكرة" data-k="ج">إضافة فئة التشقق إلى نموذج الإدخال، الجودة، خلال أسبوعين</div>
+      <div class="opt" data-why="هذا ما يطلبه الحد الأدنى من البيانات: لا يُبقي الرمز في نسخة التدريب" data-k="د">استبدال رمز المفتش بالوردية في نسخة التدريب</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> ترتيب الأفراد استعمال للسجل في غير غرض جمعه، ويغيّر ما يكتبه المفتشون بعد ذلك. المذكرة تذكره فيما لا تُستعمل البيانات له.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: ب. «المكافأة» تجعل الخيار يبدو إيجابيًّا، وهذا مقصود: الحافز يفسد السجل في الاتجاهين. من يريد تقييم الأداء يصمم له قياسًا مستقلًّا بغرض معلن.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-4" data-auto="lab" data-lab="2.4" data-label="المختبر 2.4" data-n="32" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.4 · 20 دقيقة</div><h2>مذكرة جاهزية البيانات</h2><p class="lead small">تكتب مذكرة جاهزية سجل الجودة من صفحة واحدة لمديرة الجودة: الحكم، وما وُجد بأرقامه، وما يمنع الاستعمال ومن يصلحه، وما لا يُستعمل له السجل، وحماية البيانات الشخصية.</p><a class="nb" href="../labs/D2_4_readiness_note.html">D2_4_readiness_note.html</a></div><ul class="checklist"><li>اجمع البنود من مختبراتك أو من ملف البداية <span class="min">3 د</span></li><li>اكتب الحكم والبنود بأرقامها <span class="min">7 د</span></li><li>اكتب الإصلاحات وأصحابها ومهلها <span class="min">5 د</span></li><li>اكتب ما لا يُستعمل له السجل وحماية البيانات الشخصية <span class="min">5 د</span></li><li class="stretch">✱ إضافي: بادل مذكرتك مع زميل، وعلّم في مذكرته كل بند بلا رقم</li></ul></div>
+  <aside class="notes"><p>عشرون دقيقة لصفحة واحدة: اطلب الحكم أولًا في خمس دقائق، ثم الوقائع. الفخ: مذكرة تعدّد المشكلات دون حكم. وفخ آخر: إغفال الجزء الخامس. اطلب من متطوع قراءة حكمه بصوت عالٍ في أول الجلسة القادمة.</p></aside>
+</section>
+
+<!-- الجلسة 5 -->
+
+<section class="slide section" id="s5" data-auto="section" data-session="5" data-n="33">
+  <div class="kicker">الجلسة 5</div>
+  <h1>الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية</h1>
+  <ul class="bullets outcomes"><li>تفرّق بين ما يحرّكه نموذج الرؤية وما تحميه دوائر الأمان</li><li>تحدد أي تغيير يوجب إعادة تقييم المخاطر</li><li>تقول ما يستطيع التوأم الرقمي إثباته وما لا يستطيع</li></ul>
+  <div class="sess-no">05</div>
+</section>
+
+<section class="slide" id="results-2-4" data-lo="LO4" data-n="34" data-session="5">
+  <div class="kicker">ما كتبتموه في المختبر 2.4</div>
+  <h2>غير جاهز لنموذج الرفض، وجاهز بشروط لإنذارات الانحراف</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>الشق مفقود، وتلف السن 4 قطع، واللون باسمين</li>
+      <li>الخدوش تفوت في الوردية C</li>
+      <li>كاميرا N1 وحساس N2 وM12</li>
+    </ul>
+    <div class="card c-coral"><h4>ما لا يُستعمل السجل له</h4><p class="small mb0">تقييم المفتشين أفرادًا. وفي نسخة التدريب يُستبدل الرمز بالوردية.</p></div>
+  </div>
+  <aside class="notes"><p>اقرأ حكمين من القاعة وقارنهما بالمذكرة المرجعية في <code>solutions/D2_4_readiness_note.md</code>. المعيار: هل الحكم لغرض محدد؟ هل لكل مانع مالك وموعد؟ المذكرة دليل الناتج الرابع.</p></aside>
+</section>
+
+<section class="slide" id="robot-cells" data-lo="LO1 LO5" data-n="35" data-session="5">
+  <div class="kicker">الخلايا الروبوتية</div>
+  <h2>في الخلية الروبوتية، النموذج يقرر أين تتحرك ذراع</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>نظام الرؤية يحدد مكان القطعة وزاوية الالتقاط</li>
+      <li>الحماية مستقلة عنه: سياج، وستارة ضوئية، وزر طوارئ</li>
+      <li>دوائر الأمان لا تمر بالنموذج</li>
+      <li>كل تغيير في القطعة أو البيئة أو البرنامج يغيّر الحركات</li>
+    </ul>
+    <div class="card c-teal"><h4>السلامة الوظيفية</h4><p class="small mb0">أن تؤدي أنظمة الحماية وظيفتها عند الطلب. يملكها مختص، ويوثّق تقييم مخاطرها.</p></div>
+  </div>
+  <aside class="notes"><p>دليل OSHA الفني عن الروبوتات يوصي بتقييم مخاطر في كل مرحلة من حياة النظام: التصميم والتكامل والتشغيل والصيانة، ويذكر أن تغيير القطعة أو البيئة يغيّر حركات الروبوت. هذه الصياغة من قراءة الدليل في بناء المقرر. معايير ISO للروبوتات لم تُقرأ ولا تُقتبس هنا. Source: OSHA Technical Manual, Sec. IV Ch. 4.</p></aside>
+</section>
+
+<section class="slide" id="digital-twin" data-lo="LO1 LO5" data-n="36" data-session="5">
+  <div class="kicker">التوأم الرقمي</div>
+  <h2>التوأم الرقمي يساعد في التصميم، ولا يغني عن التحقق في الموقع</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>ما يفيد فيه</h4><p class="small mb0">تجربة مسارات وسرعات وترتيبات قبل لمس الخلية، وتدريب المشغلين، وتقدير زمن الدورة.</p></div>
+    <div class="card c-coral"><h4>ما لا يثبته</h4><p class="small mb0">أن الستارة توقف الذراع في الزمن اللازم على هذه الأرضية، بهذه الصناديق، بهذا الضوء.</p></div>
+  </div>
+  <div class="callout warn mt"><b>أين يقع الخطأ.</b> «جرّبناه على التوأم» تُقدَّم بديلًا من اختبار التوقف في الموقع.</div>
+  <aside class="notes"><p>التوأم نموذج، وكل نموذج يحمل افتراضات. اسأل: من في مصنعه توأم رقمي؟ لأي شيء يُستعمل؟ ومن يتحقق من أنه يطابق الخلية بعد كل تعديل؟</p></aside>
+</section>
+
+<section class="slide" id="weld-cell-example" data-lo="LO5" data-n="37" data-session="5">
+  <div class="kicker">مثال موازٍ: خلية لحام W-3</div>
+  <h2>ثلاثة تعديلات على خلية أخرى</h2>
+  <table class="t">
+    <tr><th>التعديل</th><th>يمس الحركة أو الحماية؟</th><th>إعادة تقييم؟</th></tr>
+    <tr><td>شعار المصنع على شاشة المشغل</td><td>لا</td><td>لا</td></tr>
+    <tr class="hl"><td>مسار لحام جديد لقطعة أطول</td><td>نعم</td><td>نعم</td></tr>
+    <tr><td>مروحة شفط أقوى خارج السياج</td><td>لا يبدو</td><td>يسأل المختص</td></tr>
+  </table>
+  <p class="caption">مثال توضيحي اصطناعي في مصنع آخر. ليس الخلية RC-2.</p>
+  <aside class="notes"><p>السؤال لكل تعديل: هل يغيّر أين تتحرك الذراع، أو بأي سرعة، أو متى تتوقف، أو من يقترب منها؟ إن كان الجواب نعم أو لا أعرف، فالقرار للمختص بعد تقييم موثق. الصف الثالث مقصود: «لا يبدو» ليس «لا».</p></aside>
+</section>
+
+<section class="slide" id="reassess-flow" data-lo="LO5" data-n="38" data-session="5">
+  <div class="kicker">بعد التعديل</div>
+  <h2>لا إعادة تشغيل قبل التقييم والتحقق والاعتماد</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · التصنيف</b>هل يمس الحركة أو الحماية أو الشبكة؟</div>
+    <div class="arrow frag" data-frag="b">←</div><div class="step c-cyan frag" data-frag="b"><b>2 · التقييم</b>مخاطر السلامة، أو مراجعة الأمن التشغيلي، أو كلاهما</div>
+    <div class="arrow frag" data-frag="c">←</div><div class="step c-coral frag" data-frag="c"><b>3 · الدليل</b>اختبار في الموقع، واعتماد موقّع</div>
+  </div>
+  <div class="callout tip mt frag"><b>الخلاصة.</b> تحديث نموذج الرؤية تعديل على الخلية، مثل تغيير السرعة.</div>
+  <aside class="notes"><p>اضغط مرة لكل خطوة. ضوابط الأمن السيبراني للأنظمة التشغيلية (OTCC) تطلب أن يُتحقق من التغيير في بيئة منفصلة قبل الإنتاج، وأن تُختبر التحديثات قبل تطبيقها. الصياغة من قراءة الضوابط في بناء المقرر. Source: NCA OTCC-1:2022.</p></aside>
+</section>
+
+<section class="slide" id="check-weld-change" data-lo="LO5" data-n="39" data-session="5">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>نموذج رؤية جديد على خلية اللحام</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-weld-change-q1">
+    <p class="lead">مكامل خلية اللحام W-3 درّب نموذج رؤية جديدًا يتعرف على قطعة أطول، ويقول: «الحماية لم تتغير، فلا حاجة لإعادة التقييم». ما الرد؟</p>
+    <div class="opts">
+      <div class="opt" data-why="يظن أن ثبات السياج يكفي: المسار الجديد قد يقرّب الذراع من حدود الحماية" data-k="أ">صحيح، فالسياج والستارة الضوئية وأزرار الطوارئ كلها كما هي دون تغيير</div>
+      <div class="opt" data-why="يكتفي بالمحاكاة: التوأم لا يثبت زمن التوقف في الموقع" data-k="ب">صحيح إن جرّبه على التوأم الرقمي أولًا ولم تظهر فيه أي مشكلة</div>
+      <div class="opt" data-ok data-k="ج">النموذج الجديد يغيّر المسارات؛ يلزم تقييم مخاطر واختبار في الموقع</div>
+      <div class="opt" data-why="يخلط المسؤوليات: الأمن التشغيلي يراجع الدخول والتحديث، لا مسافات الأمان" data-k="د">يكفي أن يراجعه مسؤول الأمن السيبراني قبل تحميله على الخلية</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> نموذج يتعرف على قطعة جديدة يغيّر أين تتحرك الذراع. تغيير الحركة أو القطعة يعيد تقييم المخاطر.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: ج. «ب» يعود بعد قليل في المختبر بصيغة أخرى. اربط بالأمس: النموذج نفسه قد يكون أدق، لكن الخلية تغيّرت.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-5" data-auto="lab" data-lab="2.5" data-label="المختبر 2.5" data-n="40" data-session="5">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.5 · 25 دقيقة</div><h2>مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم</h2><p class="lead small">تراجع دون ذكاء اصطناعي ثمانية تغييرات في طلب تعديل الخلية <span class="ltr" dir="ltr">RC-2</span>: هل يمس الحركة أو وسائل الحماية، وهل يوجب إعادة تقييم المخاطر أو مراجعة أمنية، وما الدليل قبل إعادة التشغيل ومن يعتمده.</p><a class="nb" href="../labs/D2_5_rc2_reassessment.html">D2_5_rc2_reassessment.html</a></div><ul class="checklist"><li>اقرأ وصف الخلية وطلب التعديل <span class="min">5 د</span></li><li>صنّف التغييرات الثمانية: الحركة والحماية <span class="min">6 د</span></li><li>قرر إعادة التقييم والمراجعة الأمنية لكل تغيير <span class="min">6 د</span></li><li>اكتب الدليل قبل إعادة التشغيل ومن يعتمده <span class="min">6 د</span></li><li>قارن مع زميل التغيير الذي اختلفتما فيه <span class="min">2 د</span></li><li class="stretch">✱ إضافي: اكتب لمكامل الخلية ردًّا من ثلاثة أسطر على اقتراح التنفيذ في عطلة واحدة</li></ul></div>
+  <aside class="notes"><p>دون ذكاء اصطناعي. الطاولات تعمل على وثيقتين: وصف الخلية وطلب التعديل. الفخ: الحكم على كل تعديل بأنه «يحتاج تقييمًا» دون تمييز. وفخ آخر: إغفال عمود الأمن التشغيلي. ذكّر بأن هذا تمرين على طاولة، لا تقييم مخاطر لخلية حقيقية.</p></aside>
+</section>
+
+<!-- الجلسة 6 -->
+
+<section class="slide section" id="s6" data-auto="section" data-session="6" data-n="41">
+  <div class="kicker">الجلسة 6</div>
+  <h1>صلاحية الإيقاف وأمن التقنيات التشغيلية</h1>
+  <ul class="bullets outcomes"><li>تكتب مصفوفة من يوقف ومن يعيد التشغيل ومن يُبلَّغ</li><li>تحدد شروط الدخول عن بعد لتحديث نموذج في الشبكة التشغيلية</li><li>تقرر في حدث طارئ من يوقف وما الدليل قبل العودة</li></ul>
+  <div class="sess-no">06</div>
+</section>
+
+<section class="slide" id="results-2-5" data-lo="LO5" data-n="42" data-session="6">
+  <div class="kicker">ما وجدتموه في المختبر 2.5</div>
+  <h2>خمسة تعديلات تعيد التقييم، وثلاثة تحتاج مراجعة الأمن التشغيلي</h2>
+  <table class="t small">
+    <tr><th>المراجعة</th><th>التعديلات</th></tr>
+    <tr><td>إعادة تقييم المخاطر</td><td>C1 النموذج، C2 السرعة، C3 الستارة، C4 الوضع التعاوني، C7 التوأم بدل الاختبار</td></tr>
+    <tr><td>مراجعة الأمن التشغيلي</td><td>C1 النموذج، C6 الدخول عن بعد، C8 الكاميرا البديلة</td></tr>
+    <tr class="hl"><td>لا هذه ولا تلك</td><td>C5 ألوان الشاشة، مع مراجعة أن أزرار الأمان لم تتغير</td></tr>
+  </table>
+  <aside class="notes"><p>المفتاح في <code>solutions/D2_5_rc2_reassessment.md</code>. C1 الوحيد في الصفين: نموذج جديد يغيّر الحركة، ويصل عبر تحديث. C4 أكبرها: الوضع التعاوني يغيّر الافتراض الأساسي للخلية. الرد على «ذراع»: لا إعادة تشغيل قبل اعتماد التقييم والتحقق في الموقع.</p></aside>
+</section>
+
+<section class="slide" id="stop-authority" data-lo="LO5" data-n="43" data-session="6">
+  <div class="kicker">صلاحية الإيقاف</div>
+  <h2>الإيقاف لأي شخص يرى خطرًا، وإعادة التشغيل لقلة محددة</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>الإيقاف</h4><p class="small mb0">دون إذن، ودون عقوبة إن تبيّن أنه لا خطر. زر الطوارئ في متناول كل من في المنطقة.</p></div>
+    <div class="card c-coral"><h4>إعادة التشغيل</h4><p class="small mb0">بعد وقفة أمان: من يعرف السبب ويملك الاعتماد، بعد إصلاحه والتحقق منه.</p></div>
+  </div>
+  <div class="callout warn mt"><b>أين يقع الخطأ.</b> المشغل يعيد التشغيل بعد وقفة لا يعرف سببها، لأن هدف الإنتاج متأخر.</div>
+  <aside class="notes"><p>اسأل: في مصانعكم، هل يوقف العامل الجديد خطًّا دون أن يسأل؟ إن لم يكن، فالصلاحية مكتوبة ولا تُمارس. الإنسان في الحلقة يعني أن يستطيع الإنسان الإيقاف فعلًا، لا أن يوقّع على ما قرره النظام.</p></aside>
+</section>
+
+<section class="slide" id="ot-remote-access" data-lo="LO5" data-n="44" data-session="6">
+  <div class="kicker">أمن التقنيات التشغيلية</div>
+  <h2>الدخول عن بعد إلى نظام تشغيلي مقيّد ومؤقت ومسجّل</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>يُمنع أصلًا، ويُفتح عند الحاجة بمبرر</li>
+      <li>بعد تقييم مخاطر سيبرانية</li>
+      <li>مصادقة متعددة العوامل وقناة مشفرة</li>
+      <li>لمدة محددة وبصلاحيات محدودة</li>
+      <li>الجلسة مراقبة ومسجلة</li>
+    </ul>
+    <div class="card c-purple"><h4>والتحديث</h4><p class="small mb0">يُجرَّب في بيئة منفصلة قبل الإنتاج. تحديث النموذج عن بعد تغيير على النظام التشغيلي.</p></div>
+  </div>
+  <aside class="notes"><p>هذه صياغة المقرر لما في ضوابط الأمن السيبراني للأنظمة التشغيلية (OTCC-1:2022) كما قُرئت في بناء المقرر، لا نص الضوابط. في مصنع حقيقي يرجع مسؤول الأمن السيبراني إلى النص وإلى مستوى الضوابط المطلوب للمنشأة. Source: NCA OTCC-1:2022.</p></aside>
+</section>
+
+<section class="slide" id="palletiser-example" data-lo="LO5" data-n="45" data-session="6">
+  <div class="kicker">مثال موازٍ: مصنع أغذية</div>
+  <h2>خلية تغليف توقفت ليلًا</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li><time>02:10</time> الخلية تقف وحدها، ولا إنذار واضح</li>
+      <li><time>02:15</time> المشغل يعيدها، وتعمل</li>
+      <li><time>02:40</time> تقف مرة ثانية</li>
+      <li>صباحًا: المورّد حدّث برنامج الرؤية عن بعد في الليلة نفسها</li>
+    </ul>
+    <div class="card c-amber"><h4>ثلاثة أسئلة</h4><p class="small mb0">من كان يجب أن يعيد التشغيل؟ من كان يجب أن يعرف بالتحديث؟ ومن سمح بالدخول؟</p></div>
+  </div>
+  <p class="caption">مثال توضيحي اصطناعي في مصنع آخر.</p>
+  <aside class="notes"><p>دع القاعة تجيب. الإعادة الأولى لم تكن للمشغل: لم يعرف السبب. والتحديث كان يجب أن يُعلَن ويُجرّب خارج الإنتاج. والدخول الليلي لم يكن مسجلًا عند أحد. لاحظ أن الحادث ليس عطلًا في النموذج: هو غياب من يملك القرار.</p></aside>
+</section>
+
+<section class="slide" id="check-who-stops" data-lo="LO5" data-n="46" data-session="6">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>من يوقف خلية التغليف؟</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-who-stops-q1">
+    <p class="lead">عامل تعبئة جديد يرى ذراع خلية التغليف تلتقط صندوقًا بزاوية غريبة مرتين. المشرف في اجتماع. ماذا ينبغي أن تقول سياسة الخلية؟</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="أ">يوقفها فورًا دون إذن ولا يعيدها؛ يعيدها المشرف بعد معرفة السبب</div>
+      <div class="opt" data-why="يربط الإيقاف بالرتبة: الخطر لا ينتظر نهاية الاجتماع" data-k="ب">ينتظر المشرف حتى يخرج من الاجتماع، لأن الإيقاف يؤخر الإنتاج</div>
+      <div class="opt" data-why="يجعل من أوقف هو من يعيد: إعادة التشغيل تحتاج معرفة السبب واعتمادًا" data-k="ج">يوقفها ثم يعيدها بنفسه بعد دقيقة إن لم يتكرر الالتقاط الغريب</div>
+      <div class="opt" data-why="يرسل الإيقاف إلى المورّد: المورّد بعيد، والخطر في الخلية الآن" data-k="د">يتصل بالمورّد ليوقفها عن بعد، فهو أعرف ببرنامج الذراع</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> الإيقاف لأقرب شخص يرى الخطر، وإعادة التشغيل لمن يعرف السبب ويملك الاعتماد.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: أ. «ج» شائع في الواقع: الإيقاف ثم الإعادة السريعة. السؤال للقاعة: هل تكتب هذه السياسة على لوحة عند الخلية؟ هذا ما سيكتبونه في آخر المختبر.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-6" data-auto="lab" data-lab="2.6" data-label="المختبر 2.6" data-n="47" data-session="6">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.6 · 20 دقيقة</div><h2>مراجعة تعديل RC-2 (2): الإيقاف والدخول عن بعد</h2><p class="lead small">تملأ دون ذكاء اصطناعي مصفوفة صلاحية الإيقاف وإعادة التشغيل لسبعة أدوار، وتقرر في ثلاثة أحداث طارئة، وتكتب شروط الدخول عن بعد لتحديث نموذج الرؤية.</p><a class="nb" href="../labs/D2_6_rc2_stop_authority.html">D2_6_rc2_stop_authority.html</a></div><ul class="checklist"><li>املأ مصفوفة الإيقاف وإعادة التشغيل والإبلاغ <span class="min">6 د</span></li><li>قرر في الأحداث الثلاثة <span class="min">7 د</span></li><li>اكتب شروط الدخول عن بعد للتغيير <span class="ltr" dir="ltr">C6</span> <span class="min">5 د</span></li><li>اقرأ قرارك في الحدث الثالث على زميل <span class="min">2 د</span></li><li class="stretch">✱ إضافي: اكتب الجملة التي تضعها على لوحة الخلية عن حق الإيقاف</li></ul></div>
+  <aside class="notes"><p>دون ذكاء اصطناعي. وزّع الأحداث الثلاثة على الطاولات إن ضاق الوقت، ثم اجمعها. الفخ: إعطاء المكامل عن بعد صلاحية الإيقاف وإعادة التشغيل لأنه «يعرف النظام». وفخ آخر: قبول C6 بشرط واحد من شروط الدخول عن بعد.</p></aside>
+</section>
+
+<!-- الجلسة 7 -->
+
+<section class="slide section" id="s7" data-auto="section" data-session="7" data-n="48">
+  <div class="kicker">الجلسة 7</div>
+  <h1>خريطة الفرص والمخاطر</h1>
+  <ul class="bullets outcomes"><li>تقيّم حالة استخدام على المحاور الأربعة من وقائعها</li><li>تطبّق بوابة السلامة على الحالات التي تحرّك آلات أو تكتب في نظام تشغيلي</li><li>تخرج من الخريطة حالة تراقب الأفراد وتكتب لماذا</li></ul>
+  <div class="sess-no">07</div>
+</section>
+
+<section class="slide" id="results-2-6" data-lo="LO5" data-n="49" data-session="7">
+  <div class="kicker">ما وجدتموه في المختبر 2.6</div>
+  <h2>الكل يوقف إلا المكامل البعيد، وإعادة التشغيل للمشرف ومهندسة السلامة</h2>
+  <table class="t small">
+    <tr><th>الحدث</th><th>من يوقف</th><th>من يقرر العودة</th></tr>
+    <tr><td>I1 تحديث لم يطلبه أحد</td><td>المشرف؛ ومسؤول أمن التقنيات التشغيلية يعزل الدخول</td><td>المشرف ومهندسة السلامة الوظيفية، بعد العودة إلى النسخة المعتمدة</td></tr>
+    <tr><td>I2 ثلاث وقفات بلا سبب</td><td>توقفت؛ لا يعيدها المشغل</td><td>المشرف ومهندسة السلامة الوظيفية، بعد معرفة السبب</td></tr>
+    <tr class="hl"><td>I3 التقاط غريب والهدف متأخر</td><td>المشغلة، دون إذن</td><td>المشرف، بعد معرفة السبب</td></tr>
+  </table>
+  <aside class="notes"><p>المفتاح في <code>solutions/D2_6_rc2_stop_authority.md</code>. والطلب C6 كما كُتب (دخول دائم) لا يحقق أي شرط من شروط الدخول عن بعد. اقرأ لوحة الخلية بصوت عالٍ من طاولة.</p></aside>
+</section>
+
+<section class="slide" id="four-axes" data-lo="LO5" data-n="50" data-session="7">
+  <div class="kicker">خريطة الفرص والمخاطر</div>
+  <h2>أربعة محاور، ودرجة من 1 إلى 5 لكل منها</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>القيمة</h4><p class="small mb0">ريالات في السنة من قياس، لا من عرض مورّد.</p></div>
+    <div class="card c-cyan"><h4>جاهزية البيانات</h4><p class="small mb0">هل الوسوم والسجلات موجودة وصالحة لهذا الغرض؟</p></div>
+    <div class="card c-coral"><h4>الأثر في السلامة</h4><p class="small mb0">هل يكتب النظام في شيء يتحرك أو يسخن أو يضغط؟</p></div>
+    <div class="card c-purple"><h4>جهد التوسع</h4><p class="small mb0">تكامل، وتدريب، وتغيير عملية، ومورّدون.</p></div>
+  </div>
+  <aside class="notes"><p>الأولوية في هذه الورشة: القيمة + الجاهزية − الجهد. السلامة ليست في المجموع: هي بوابة. الدليل في <code>map/scoring_guide.txt</code>. اسأل: لماذا لا نطرح السلامة؟ لأن حالة عالية القيمة والخطر قد تتقدم على حالة آمنة بالجمع، وهذا ما لا نريده.</p></aside>
+</section>
+
+<section class="slide" id="score-from-fact" data-lo="LO5" data-n="51" data-session="7">
+  <div class="kicker">الدرجة من واقعة</div>
+  <h2>كل درجة تكتب بجانبها الواقعة التي جاءت منها</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>القيمة من المختبرات: الفحص والصيانة والطاقة</li>
+      <li>الجاهزية من مذكرة الجاهزية والسجلات</li>
+      <li>تقدير المورّد غير المقيس ينزل درجة</li>
+      <li>«لا أعرف» واقعة أيضًا: جاهزية منخفضة</li>
+    </ul>
+    <div class="card c-amber"><h4>بوابة السلامة</h4><p class="small mb0">الأثر 4 أو 5: الحالة لا تُبدأ قبل تقييم مخاطر يملكه مختص، مهما كان ترتيبها.</p></div>
+  </div>
+  <aside class="notes"><p>اربط بما بنوه: كل رقم من أمس رقم على الخريطة اليوم. الدرجة دون واقعة رأي، ومن يسأل في الختام سيسأل «من أين جاءت هذه الخمسة؟». وتقدير المورّد ينزل درجة لأنكم رأيتم في المختبر 1.8 الفرق بين 19.2% و5.5%.</p></aside>
+</section>
+
+<section class="slide" id="plastics-example" data-lo="LO5" data-n="52" data-session="7">
+  <div class="kicker">مثال موازٍ: مصنع بلاستيك</div>
+  <h2>ثلاث حالات، والبوابة تؤخر الأعلى قيمة</h2>
+  <table class="t small">
+    <tr><th>الحالة</th><th class="num">القيمة</th><th class="num">الجاهزية</th><th class="num">السلامة</th><th class="num">الجهد</th><th class="num">الأولوية</th></tr>
+    <tr><td>فحص الغطاء بالكاميرا</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">5</td></tr>
+    <tr class="hl"><td>ضبط حرارة القوالب آليًّا</td><td class="num">5</td><td class="num">3</td><td class="num">4</td><td class="num">2</td><td class="num">6، بوابة</td></tr>
+    <tr><td>تنبؤ بأعطال المضخات</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">2</td></tr>
+  </table>
+  <p class="caption">مثال توضيحي اصطناعي. ليست حالات متين.</p>
+  <aside class="notes"><p>اسأل: ما التجربة الأولى؟ ضبط الحرارة أعلى أولوية بالحساب، لكنه في البوابة: يكتب في نظام يسخّن. فالتجربة الأولى الفحص، وضبط الحرارة يبدأ بتقييم مخاطره بالتوازي. الترتيب ليس القرار؛ القرار من الترتيب والبوابة معًا.</p></aside>
+</section>
+
+<section class="slide" id="off-the-map" data-lo="LO5" data-n="53" data-session="7">
+  <div class="kicker">خارج الخريطة</div>
+  <h2>بعض الحالات لا تُرتَّب، بل تُرَدّ إلى من يقرر هل تُبحث</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>حالة تراقب أفرادًا بأعينهم</li>
+      <li>حالة تستعمل بيانات جُمعت لغرض آخر</li>
+      <li>حالة لا مالك لها في المصنع</li>
+    </ul>
+    <div class="card c-coral"><h4>ما تكتبه</h4><p class="small mb0">«خارج الخريطة حتى يراجعها …» واسم الجهة: الشؤون القانونية، صاحب البيانات، الإدارة.</p></div>
+  </div>
+  <aside class="notes"><p>هذا امتداد للجلسة 4: سجل الجودة ليس لتقييم العاملين. حالة كهذه قد تظهر بين الحالات الاثنتي عشرة. لا تقل أيها قبل المختبر.</p></aside>
+</section>
+
+<section class="slide" id="check-score-fact" data-lo="LO5" data-n="54" data-session="7">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>من أين جاءت الخمسة؟</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-score-fact-q1">
+    <p class="lead">في مصنع البلاستيك، أعطى فريق «ضبط حرارة القوالب» قيمة 5. أي واقعة تبرر هذه الدرجة أكثر من غيرها؟</p>
+    <div class="opts">
+      <div class="opt" data-why="يأخذ وعد المورّد درجة كاملة: التقدير غير المقيس ينزل درجة" data-k="أ">عرض المورّد يعد بتوفير 30% من الطاقة، مع مراجع من مصانع أخرى</div>
+      <div class="opt" data-why="يخلط الحماس بالقيمة: اهتمام الإدارة لا يقيس الريالات" data-k="ب">مدير المصنع متحمس جدًّا للمشروع ومستعد لتمويله من ميزانيته</div>
+      <div class="opt" data-why="يقيس القيمة بالتقنية: حداثة الطريقة لا تقول كم توفر" data-k="ج">النموذج يستعمل أحدث طرق التعلم المعزز، وفاز المورّد به بجائزة صناعية</div>
+      <div class="opt" data-ok data-k="د">تجربة تشغيل وإيقاف لشهر على خط واحد قاست توفيرًا لكل طن بالريالات</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> القيمة على الخريطة رقم مقيس في المصنع نفسه بمقارنة عادلة، محوّل إلى ريالات.</div>
+  </div>
+  <aside class="notes"><p>الإجابة: د. اربط بالمختبر 1.8: هذه بالضبط المقارنة العادلة. الخيارات الثلاثة الأخرى تظهر في كل اجتماع تقريبًا.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-7" data-auto="lab" data-lab="2.7" data-label="المختبر 2.7" data-n="55" data-session="7">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.7 · 25 دقيقة</div><h2>تقييم حالات الاستخدام</h2><p class="lead small">تقيّم ست حالات استخدام من الاثنتي عشرة في مصنع متين على المحاور الأربعة، بوقائع من مختبراتك ودليل التقييم، وتحسب الأولوية، وتطبّق بوابة السلامة.</p><a class="nb" href="../labs/D2_7_score_use_cases.html">D2_7_score_use_cases.html</a></div><ul class="checklist"><li>اقرأ دليل التقييم ووقائع الحالات <span class="min">5 د</span></li><li>قيّم القيمة والجاهزية للحالات الست <span class="min">8 د</span></li><li>قيّم الأثر في السلامة والجهد <span class="min">6 د</span></li><li>احسب الأولوية وطبّق البوابة <span class="min">3 د</span></li><li>قارن ترتيبك بترتيب زميل <span class="min">3 د</span></li><li class="stretch">✱ إضافي: قيّم حالتك الأولى من العمل التحضيري بالدليل نفسه</li></ul></div>
+  <aside class="notes"><p>مساعد كامل مسموح، بشرط أن تُكتب الواقعة بجانب كل درجة. الفخ: الأولوية بجمع المحاور الأربعة كلها. وفخ آخر: ترتيب U09 بدل إخراجها. اطلب من كل طاولة أول ثلاث حالات، وقارنها على السبورة في أول الجلسة القادمة.</p></aside>
+</section>
+
+<!-- الجلسة 8 -->
+
+<section class="slide section" id="s8" data-auto="section" data-session="8" data-n="56">
+  <div class="kicker">الجلسة 8</div>
+  <h1>الخريطة في صفحة والدفاع في خمس دقائق</h1>
+  <ul class="bullets outcomes"><li>تبني خريطة من صفحة واحدة ترتب الحالات وتعلّم البوابة</li><li>تختار تجربة أولى بمعيار إيقاف وصاحب إيقاف</li><li>تدافع في خمس دقائق عن حالة لم تخترها</li></ul>
+  <div class="sess-no">08</div>
+</section>
+
+<section class="slide" id="results-2-7" data-lo="LO5" data-n="57" data-session="8">
+  <div class="kicker">ما وجدتموه في المختبر 2.7</div>
+  <h2>الفحص والإنذار في المقدمة، وثلاث حالات في البوابة، وواحدة خارج الخريطة</h2>
+  <table class="t small">
+    <tr><th>الحالة</th><th class="num">الأولوية</th><th>ملاحظة</th></tr>
+    <tr><td>U01 فحص الصواميل</td><td class="num">6</td><td>510.5 ريال لكل ألف قطعة</td></tr>
+    <tr><td>U06 إنذار الانحراف</td><td class="num">6</td><td>جهد 1، جاهزية 5</td></tr>
+    <tr><td>U05، U12، U11</td><td class="num">5</td><td>U05 بلا صور موسومة</td></tr>
+    <tr class="hl"><td>U03، U04، U07</td><td class="num">4، 3، 1</td><td>بوابة السلامة</td></tr>
+    <tr><td>U09 إنتاجية كل عامل</td><td class="num">لا تُرتَّب</td><td>خارج الخريطة</td></tr>
+  </table>
+  <aside class="notes"><p>المفتاح في <code>solutions/D2_7_score_use_cases.md</code>. الترتيب الكامل: U01، U06، U05، U12، U11، U08، U03، U04، U02، U07، U10. اقبل فرقًا بدرجة واحدة إذا جاء بواقعة. U06 من المختبر 2.3: قاعدة بجهد 1. وU04 في البوابة كما في المختبر 2.6، وU03 قيمتها 2 من المختبر 1.8 (115,000 ريال). U02 تنزل إلى 2 لأن جاهزيتها منخفضة: لا تاريخ أعطال في متين، والقيمة 621,600 من بيانات NASA لا من آلات المصنع.</p></aside>
+</section>
+
+<section class="slide" id="one-page" data-lo="LO5" data-n="58" data-session="8">
+  <div class="kicker">الخريطة في صفحة</div>
+  <h2>صفحة واحدة يقرأها مدير المصنع في دقيقتين</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>الترتيب بالدرجات، والمربع، والبوابة</li>
+      <li>التجربة الأولى: الحالة، ومعيار الإيقاف، ومالكه</li>
+      <li>لماذا لا: حالتان عاليتا القيمة لم تُختارا</li>
+      <li>ما يغيّر الترتيب: واقعة واحدة لو تغيرت</li>
+      <li>سطر الإفصاح عن استعمال الذكاء الاصطناعي</li>
+    </ul>
+    <div class="card c-teal"><h4>معيار الإيقاف</h4><p class="small mb0">رقم يُقاس كل أسبوع، وحد يتوقف عنده المشروع، واسم من يملك القرار.</p></div>
+  </div>
+  <aside class="notes"><p>القالب في <code>map/map_template.txt</code>، والبداية لمن لم يكمل في <code>start/map_scored.csv</code>. أصعب جزء «لماذا لا»: من يسأل في الختام سيبدأ به. ومعيار الإيقاف هو ما يجعل التجربة تجربة لا التزامًا.</p></aside>
+</section>
+
+<section class="slide" id="five-minutes" data-lo="LO5" data-n="59" data-session="8">
+  <div class="kicker">الدفاع</div>
+  <h2>خمس دقائق للعرض، وثلاث للأسئلة</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · دقيقة</b>الترتيب والتجربة الأولى في جملتين</div>
+    <div class="arrow frag" data-frag="b">←</div><div class="step c-cyan frag" data-frag="b"><b>2 · ثلاث دقائق</b>الوقائع وراء أول ثلاث حالات، ولماذا لا</div>
+    <div class="arrow frag" data-frag="c">←</div><div class="step c-coral frag" data-frag="c"><b>3 · دقيقة</b>معيار الإيقاف وما يغيّر الترتيب</div>
+  </div>
+  <div class="callout tip mt frag"><b>الأسئلة.</b> يختار الميسر حالة من الخريطة، ويسأل: من أين جاءت هذه الدرجة؟</div>
+  <aside class="notes"><p>اضغط مرة لكل جزء. في المختبر تمرين قصير: كل مشارك يعرض دقيقتين على زميل، والزميل يسأل سؤالًا واحدًا عن درجة. الدفاع مباشر دون مساعد. سلّم التقييم يُعرض في الختام: الأوزان 30 و20 و20 و15 و15.</p></aside>
+</section>
+
+<section class="slide" id="follow-up" data-lo="LO5" data-n="60" data-session="8">
+  <div class="kicker">بعد الورشة</div>
+  <h2>حالتان من عملك على الخريطة نفسها</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>الحالتان من ورقة العمل التحضيري</li>
+      <li>درجة لكل محور بواقعتها، أو «لا أعرف»</li>
+      <li>من يملك الإيقاف، وما الحقيقة، ومتى تصل</li>
+    </ul>
+    <div class="card c-purple"><h4>الحالات التي «لا أعرف» فيها كثيرة</h4><p class="small mb0">هي أول ما تبدأ به: سؤال يُطرح في المصنع، لا نموذج يُشترى.</p></div>
+  </div>
+  <aside class="notes"><p>المهمة اللاحقة مذكورة في صفحة المقرر وفي README. اطلب من كل مشارك أن يكتب الآن اسم الحالة الأولى ودرجة واحدة فقط بواقعتها، قبل أن يغادر.</p></aside>
+</section>
+
+<section class="slide" id="check-defence" data-lo="LO5" data-n="61" data-session="8">
+  <div class="kicker">نقطة تحقق</div>
+  <h2>أقوى سطر في الدفاع</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="check-defence-q1">
+    <p class="lead">في مصنع البلاستيك، سأل المدير: «لماذا لا نبدأ بضبط حرارة القوالب، وهو الأعلى قيمة؟» أي رد أقوى؟</p>
+    <div class="opts">
+      <div class="opt" data-why="يحتمي بالأداة: الحساب لا يجيب عن سبب البوابة" data-k="أ">لأن جدول الأولوية وضعه بعد الفحص، والجدول حُسب بالمعادلة التي اتفقنا عليها أمس</div>
+      <div class="opt" data-ok data-k="ب">لأنه يكتب في نظام يسخّن فيمر بالبوابة؛ نقيّم مخاطره ونجرب الفحص بمعيار إيقاف</div>
+      <div class="opt" data-why="يرد بالرأي: الحذر العام لا يقول ما يلزم ليبدأ" data-k="ج">لأن الذكاء الاصطناعي في الأفران خطير عمومًا، ولا يُستعمل في التحكم بها</div>
+      <div class="opt" data-why="يغيّر الدرجة ليتخلص من السؤال: الدرجة تتبع الواقعة لا الرد المطلوب" data-k="د">لأن قيمته في الحقيقة أقل مما كتبنا، والأرقام في الخريطة متفائلة</div>
+    </div>
+    <div class="callout tip why"><b>لماذا.</b> الرد القوي يذكر الواقعة (يكتب في نظام يسخّن)، والقاعدة (البوابة)، والخطوة التالية (تقييم المخاطر الآن).</div>
+  </div>
+  <aside class="notes"><p>الإجابة: ب. هذا شكل الدفاع المطلوب في الختام: واقعة، ثم قاعدة، ثم خطوة. «د» يحدث تحت الضغط: لا تغيّر درجة لأن سؤالًا أحرجك.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-2-8" data-auto="lab" data-lab="2.8" data-label="المختبر 2.8" data-n="62" data-session="8">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">المختبر 2.8 · 20 دقيقة</div><h2>الخريطة في صفحة وتمرين الدفاع</h2><p class="lead small">تبني خريطة الفرص والمخاطر لمصنع متين في صفحة واحدة من الحالات المقيَّمة، وتكتب التجربة الأولى وسطور «لماذا لا»، ثم تتمرن على الدفاع مع زميل يختار لك حالة.</p><a class="nb" href="../labs/D2_8_one_page_map.html">D2_8_one_page_map.html</a></div><ul class="checklist"><li>ضع الحالات في المربع وعلّم البوابة <span class="min">5 د</span></li><li>اكتب التجربة الأولى ومعيار إيقافها <span class="min">5 د</span></li><li>اكتب سطور «لماذا لا» وما يغيّر الترتيب <span class="min">4 د</span></li><li>تمرّن على الدفاع: زميلك يختار حالة <span class="min">6 د</span></li><li class="stretch">✱ إضافي: اكتب سؤالين تتوقعهما من المدرّب على أضعف درجة في خريطتك</li></ul></div>
+  <aside class="notes"><p>عشر دقائق للصفحة، وعشر للتمرين بين زميلين. الفخ: صفحة بلا معيار إيقاف، أو معيار بلا مالك. نتائج هذا المختبر تُناقش في افتتاح الختام. ذكّر: الصفحة تُرفع إلى رابط Google Drive قبل الختام.</p></aside>
+</section>
+
+<section class="slide" id="wrap-up" data-n="63" data-session="8">
+  <div class="kicker">خلاصة اليوم 2</div>
+  <h2>ثلاثة أمور تبقى معك</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>جاهز لأي غرض؟</h4><p class="small mb0">الفئات والوسوم والانحراف، ثم حكم لغرض محدد، دون تقييم الأفراد.</p></div>
+    <div class="card c-coral"><h4>من يوقف</h4><p class="small mb0">كل تعديل يمس الحركة يعيد التقييم، والإيقاف لمن يرى الخطر.</p></div>
+    <div class="card c-purple"><h4>الدرجة بواقعتها</h4><p class="small mb0">القيمة والجاهزية والجهد بالحساب، والسلامة بوابة.</p></div>
+  </div>
+  <aside class="notes"><p>اطلب من كل مشارك أن يقول لجاره جملة واحدة: ما التجربة الأولى في خريطته، ومن يملك إيقافها؟</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="التالي" data-n="64" data-session="8">
+  <div class="kicker">التالي</div>
+  <h2>الختام: الخريطة أمام مدير المصنع</h2>
+  <p class="lead">راجع خريطتك، وارفعها إلى رابط Google Drive. خمس دقائق للعرض، وثلاث للأسئلة.</p>
+  <aside class="notes"><p>الختام يبدأ بفحص قصير دون ذكاء اصطناعي، ثم نتائج المختبر 2.8، ثم العروض. من لم يكمل صفحته يبدأ من <code>start/map_scored.csv</code> والمفتاح في المختبر 2.7.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"deck":{"id":"day2","kind":"day","day":2,"label":"اليوم 2","title":"البيانات والسلامة والخريطة","prev":"day1.html","next":"capstone.html","md":"day2.md","alt":{}},"sessions":[{"n":1,"label":"الجلسة 1","title":"العيوب النادرة والفئات المفقودة","slide":"s1","outcomes":["تعدّ العيوب بحسب الفئة والخط والمقاس","تقارن الفئات المسجلة بفئات دليل الجودة","تحدد ما لا يستطيع نموذج أن يتعلمه من هذا السجل"],"minutes":45,"lab":{"id":"2.1","title":"تدقيق السجل 1: الفئات","minutes":25,"href":"../labs/D2_1_audit_classes.html"}},{"n":2,"label":"الجلسة 2","title":"الاختلاف في الوسوم أثناء الإنتاج","slide":"s2","outcomes":["تقيس من عينة إعادة الفحص المرفوضات المؤكدة والمعيبة الفائتة","تجد الفئة والوردية التي يتركز فيها الخلاف","تكتب الخلاف سببًا في العملية لا ترتيبًا للمفتشين"],"minutes":37,"lab":{"id":"2.2","title":"تدقيق السجل 2: الوسوم","minutes":20,"href":"../labs/D2_2_audit_labels.html"}},{"n":3,"label":"الجلسة 3","title":"الانحراف والورديات وتغيير الخط","slide":"s3","outcomes":["ترسم متوسطًا يوميًّا لحساس وتجد الانحراف","تفرّق بين انحراف تدريجي وقفزة ومنتج جديد","تربط كل تغيّر بحدث في سجل الإنتاج"],"minutes":45,"lab":{"id":"2.3","title":"تدقيق السجل 3: الانحراف والتغييرات","minutes":25,"href":"../labs/D2_3_audit_drift.html"}},{"n":4,"label":"الجلسة 4","title":"مذكرة الجاهزية وحدود مراقبة العاملين","slide":"s4","outcomes":["تكتب حكمًا على جاهزية البيانات لغرض محدد","تسند كل إصلاح إلى صاحب ومهلة","تحدد ما لا يُستعمل له السجل وكيف تُحمى البيانات الشخصية فيه"],"minutes":38,"lab":{"id":"2.4","title":"مذكرة جاهزية البيانات","minutes":20,"href":"../labs/D2_4_readiness_note.html"}},{"n":5,"label":"الجلسة 5","title":"الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية","slide":"s5","outcomes":["تفرّق بين ما يحرّكه نموذج الرؤية وما تحميه دوائر الأمان","تحدد أي تغيير يوجب إعادة تقييم المخاطر","تقول ما يستطيع التوأم الرقمي إثباته وما لا يستطيع"],"minutes":45,"lab":{"id":"2.5","title":"مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم","minutes":25,"href":"../labs/D2_5_rc2_reassessment.html"}},{"n":6,"label":"الجلسة 6","title":"صلاحية الإيقاف وأمن التقنيات التشغيلية","slide":"s6","outcomes":["تكتب مصفوفة من يوقف ومن يعيد التشغيل ومن يُبلَّغ","تحدد شروط الدخول عن بعد لتحديث نموذج في الشبكة التشغيلية","تقرر في حدث طارئ من يوقف وما الدليل قبل العودة"],"minutes":37,"lab":{"id":"2.6","title":"مراجعة تعديل RC-2 (2): الإيقاف والدخول عن بعد","minutes":20,"href":"../labs/D2_6_rc2_stop_authority.html"}},{"n":7,"label":"الجلسة 7","title":"خريطة الفرص والمخاطر","slide":"s7","outcomes":["تقيّم حالة استخدام على المحاور الأربعة من وقائعها","تطبّق بوابة السلامة على الحالات التي تحرّك آلات أو تكتب في نظام تشغيلي","تخرج من الخريطة حالة تراقب الأفراد وتكتب لماذا"],"minutes":45,"lab":{"id":"2.7","title":"تقييم حالات الاستخدام","minutes":25,"href":"../labs/D2_7_score_use_cases.html"}},{"n":8,"label":"الجلسة 8","title":"الخريطة في صفحة والدفاع في خمس دقائق","slide":"s8","outcomes":["تبني خريطة من صفحة واحدة ترتب الحالات وتعلّم البوابة","تختار تجربة أولى بمعيار إيقاف وصاحب إيقاف","تدافع في خمس دقائق عن حالة لم تخترها"],"minutes":38,"lab":{"id":"2.8","title":"الخريطة في صفحة وتمرين الدفاع","minutes":20,"href":"../labs/D2_8_one_page_map.html"}}],"slides":[{"id":"title","n":1,"title":"البيانات والسلامة والخريطة","kind":"title","session":0,"hash":"39b4b18a","md":"#### [day2#title] البيانات والسلامة والخريطة\n\n*أكاديمية سدايا · الذكاء الاصطناعي في التصنيع والصناعة*\n\nاليوم 2: جاهزية سجل الجودة، ومراجعة تعديل على خلية روبوتية، وصلاحية الإيقاف والأمن التشغيلي، وخريطة الفرص والمخاطر\n\nمسار الطلاقة في البيانات والذكاء الاصطناعي · يومان تدريبيان + يوم للمشروع الختامي · 8 جلسات · 8 مختبرات · USE-SEC-209","notes":"رحّب بالقاعة، واسأل: من قرأ دليل الجودة ووصف الخلية RC-2 مساء أمس؟ اليوم ينتقل السؤال من النموذج إلى ما حوله: هل البيانات جاهزة، ومن يملك الإيقاف، وأين نبدأ. وينتهي اليوم بخريطة من صفحة واحدة تُعرض في الختام.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"البيانات والسلامة والخريطة","kind":"content","session":0,"hash":"4f9747b2","md":"#### [day2#agenda] البيانات والسلامة والخريطة\n\n*اليوم*\n\n- **الجلسة 1 · العيوب النادرة والفئات المفقودة**: عدم التوازن، والفئة المفقودة، ودليل الجودة\n- **الجلسة 2 · الاختلاف في الوسوم أثناء الإنتاج**: عينة إعادة الفحص، والخلاف بحسب الفئة والوردية\n- **الجلسة 3 · الانحراف والورديات وتغيير الخط**: الانحراف التدريجي، والقفزة، والمقاس الجديد\n- **الجلسة 4 · مذكرة الجاهزية وحدود مراقبة العاملين**: الحكم لغرض محدد، والبيانات الشخصية، والحدود\n- **الجلسة 5 · الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية**: دوائر الأمان، والتوأم الرقمي، وإعادة التقييم\n- **الجلسة 6 · صلاحية الإيقاف وأمن التقنيات التشغيلية**: من يوقف، ومن يعيد التشغيل، والدخول عن بعد\n- **الجلسة 7 · خريطة الفرص والمخاطر**: أربعة محاور، والدرجة من واقعة، وبوابة السلامة\n- **الجلسة 8 · الخريطة في صفحة والدفاع في خمس دقائق**: الصفحة الواحدة، والتجربة الأولى، والدفاع","notes":"أربع جلسات على سجل جودة واحد من 20,000 قطعة، ثم جلستان على الخلية RC-2، ثم جلستان على الخريطة. سياسة الذكاء الاصطناعي: مساعد مرشد في مختبرات السجل، ودون مساعد في مراجعة الخلية، ومساعد كامل في الخريطة مع سطر إفصاح.","minutes":null,"lo":[]},{"id":"review-day1","n":3,"title":"العتبة على خط آخر","kind":"quiz","session":0,"hash":"e56de126","md":"#### [day2#review-day1] العتبة على خط آخر\n\n*مراجعة من أمس*\n\n**سؤال:** مصنع أغطية قوارير يركّب كاميرا فحص. الإخفاق في الاكتشاف يكلف 50 ريالًا للقطعة، والرفض الخاطئ ريالًا واحدًا. ما الذي تحتاجه قبل اختيار العتبة؟\n\n- أ. العتبة التي تعطي أعلى دقة كلية على بيانات اختبار المورّد، فهي أكثرها توازنًا\n- ب. نسبة المعيب في الخط، والمعدلين لكل عتبة بوسوم المصنع، وطاقة إعادة الفحص\n- ج. معدلي الخطأين عند كل عتبة على عينة المورّد، وفيها نصف القطع معيبة\n- د. أدنى عتبة ممكنة، لأن الإخفاق أغلى بخمسين مرة من الرفض الخاطئ","notes":"الإجابة: ب. هذا ملخص المختبرين 1.4 و1.5 في سؤال واحد. إن اختار أحد «د» فاسأله: كم قطعة في الدقيقة ستصل إلى إعادة الفحص؟ الطاقة كانت 12 قطعة في الدقيقة عند متين، وهي التي اختارت العتبة 0.6.","minutes":null,"lo":["LO2"]},{"id":"results-1-8","n":4,"title":"وعد «وفرة» 19.2%، والمقارنة العادلة 5.5%","kind":"content","session":0,"hash":"c0a9f05b","md":"#### [day2#results-1-8] وعد «وفرة» 19.2%، والمقارنة العادلة 5.5%\n\n*ما وجدتموه في المختبر 1.8*\n\n| البند | القيمة |\n| --- | --- |\n| طريقة المورّد: الشهر أمام الأشهر السابقة | 19.2% |\n| الكهرباء لكل طن | 12.9% |\n| أيام التشغيل أمام أيام الإيقاف، لكل طن | 5.5% |\n\n> **القيمة السنوية.** نحو 115,000 ريال، لا 486,000 كما في العرض. هذا الرقم يدخل الخريطة اليوم.","notes":"الأرقام من `check.py 1.8`: 674.93 كيلوواط ساعة لكل طن في أيام التشغيل، و714.13 في أيام الإيقاف، و796.98 في خط الأساس. الفرق بين 12.9% و5.5% هو ما تغيّر في الفترة نفسها غير النظام: الطقس والصيانة. اسأل: هل 115,000 ريال قليلة؟ ليست قليلة، لكنها ربع ما عُرض، وهي الرقم الذي يُكتب.","minutes":null,"lo":["LO5"]},{"id":"s1","n":5,"title":"العيوب النادرة والفئات المفقودة","kind":"section","session":1,"hash":"71152507","md":"#### [day2#s1] العيوب النادرة والفئات المفقودة\n\n*الجلسة 1*\n\n- تعدّ العيوب بحسب الفئة والخط والمقاس\n- تقارن الفئات المسجلة بفئات دليل الجودة\n- تحدد ما لا يستطيع نموذج أن يتعلمه من هذا السجل","notes":"","minutes":null,"lo":["LO4"]},{"id":"log-before-model","n":6,"title":"السجل الذي سيتعلم منه النموذج يُقرأ قبل أن يُدرَّب","kind":"content","session":1,"hash":"d551a9d4","md":"#### [day2#log-before-model] السجل الذي سيتعلم منه النموذج يُقرأ قبل أن يُدرَّب\n\n*قبل النموذج*\n\n- كل نموذج رفض يتعلم من سجل فحص بشري قديم\n- ما لم يُسجَّل لا يتعلمه النموذج\n- ما سُجّل خطأً يتعلمه النموذج خطأً\n- ما تغيّر أثناء السجل يتعلمه النموذج على أنه طبيعي\n\n- **ثلاثة تدقيقات اليوم.** الفئات، ثم الوسوم، ثم الانحراف. ثم مذكرة واحدة تجمعها.","notes":"اربط بالأمس: الحقيقة أولًا. اليوم الحقيقة ليست صورًا نسِمها، بل سجل كتبه المفتشون شهرًا كاملًا. اسأل: من في مصنعه سجل فحص بهذه الأعمدة؟ ومن قرأه أحد قبل أن يُطلب منه نموذج؟","minutes":null,"lo":["LO4"]},{"id":"imbalance","n":7,"title":"المعيب نادر، وبعض أنواعه أندر","kind":"content","session":1,"hash":"a6d3cc7a","md":"#### [day2#imbalance] المعيب نادر، وبعض أنواعه أندر\n\n*عدم التوازن*\n\n- في خط جيد، المعيب 1 إلى 3% من القطع\n- نموذج يقول «سليمة» دائمًا يصيب 97% من المرات\n- ما يهم هو عدد الأمثلة لكل فئة عيب، لا لكل القطع\n- فئة بعشرة أمثلة لا يتعلمها نموذج بثقة\n\n- **السؤال الصحيح.** كم مثالًا لكل فئة، على كل خط، لكل مقاس؟","notes":"الرقم 97% يعود إليهم من الأمس: الدقة وحدها مضللة. هنا نذهب أبعد: حتى بين المعيبة، فئة واحدة قد تأخذ نصف الأمثلة وأخرى لا تكاد توجد. لا تذكر أعداد سجل متين قبل المختبر.","minutes":null,"lo":["LO4"]},{"id":"caps-example","n":8,"title":"فئة في الدليل لا تظهر في السجل","kind":"content","session":1,"hash":"10d84921","md":"#### [day2#caps-example] فئة في الدليل لا تظهر في السجل\n\n*مثال موازٍ: مصنع الأغطية*\n\n| فئة في دليل الجودة | في السجل | الحكم |\n| --- | --- | --- |\n| زوائد (flash) | 120 | كافية |\n| تشوه (warp) | 64 | كافية |\n| نقص الحقن (short shot) | 38 | قليلة |\n| فقاعة | 2 | نادرة |\n| خط لحام (weld line) | 0 | مفقودة |\n\nمثال توضيحي اصطناعي: 10,000 غطاء، منها 224 مرفوضة. ليس سجل متين.","notes":"اسأل: خط اللحام صفر. هل يعني أنه لا يحدث؟ ثلاثة احتمالات: لا يحدث فعلًا، أو يحدث ولا يُلتقط، أو يُلتقط ويُسجَّل تحت اسم آخر. السجل وحده لا يفرّق بينها؛ يفرّق بينها سؤال المفتشين ونموذج الإدخال.","minutes":null,"lo":["LO4"]},{"id":"names-differ","n":9,"title":"الفئة نفسها قد تُكتب باسمين على خطين","kind":"content","session":1,"hash":"c76588fa","md":"#### [day2#names-differ] الفئة نفسها قد تُكتب باسمين على خطين\n\n*الاسم يختلف*\n\n1. **1 · الدليل** قائمة الفئات الرسمية\n2. **2 · نموذج الإدخال** القائمة التي يختار منها المفتش على كل خط\n3. **3 · السجل** ما كُتب فعلًا، بما فيه «أخرى»\n\n> **الخلاصة.** قارن الثلاثة. فئة «أخرى» كبيرة على خط واحد علامة على أن نموذج الإدخال ينقصه خيار.","notes":"اضغط مرة لكل خطوة. المثال العام: نظامان لخطين اشتُريا في سنتين مختلفتين، وقائمتاهما مختلفتان. نموذج يُدرَّب على الخطين معًا يرى الفئة نفسها مرة باسمها ومرة «أخرى».","minutes":null,"lo":["LO4"]},{"id":"check-missing-class","n":10,"title":"صفر في فئة حرجة","kind":"quiz","session":1,"hash":"de97b529","md":"#### [day2#check-missing-class] صفر في فئة حرجة\n\n*نقطة تحقق*\n\n**سؤال:** في سجل مصنع الأغطية، لا مثال واحد لخط اللحام في 10,000 قطعة، والدليل يعده عيبًا حرجًا. المورّد يقترح تدريب النموذج على السجل كما هو. ما الرد؟\n\n- أ. لا بأس، فالسجل يقول إن هذا العيب لا يحدث في الخط، والسجل هو الحقيقة المتاحة\n- ب. لا بأس، فالنموذج سيكتشف خط اللحام وحده لأنه يختلف في الصورة عن القطعة السليمة\n- ج. لن يتعلمها النموذج؛ نسأل هل تحدث وكيف تُسجَّل، ونجمع أمثلة أو نبقي لها فحصًا\n- د. نكرر أمثلة الفقاعة النادرة في السجل حتى تتوازن الفئات قبل التدريب","notes":"الإجابة: ج. «ب» شائع جدًّا: النماذج التي تكشف الشاذ دون وسوم موجودة، وقد استعملنا واحدًا أمس، لكنها لا تسمّي العيب ولا تضمن التقاطه. الصياغة في المذكرة: «لا يعرف النموذج هذه الفئة؛ لها فحص آخر».","minutes":null,"lo":["LO4"]},{"id":"lab-2-1","n":11,"title":"تدقيق السجل 1: الفئات","kind":"lab","session":1,"hash":"38fdfe2e","md":"#### [day2#lab-2-1] تدقيق السجل 1: الفئات\n\nالمختبر 2.1 · 25 دقيقة\n\nتعدّ في سجل اصطناعي من 20,000 قطعة المرفوضات بحسب الخط والفئة، وتقارنها بفئات دليل الجودة، فتجد الفئة المفقودة والنادرة والفئة التي يغيّر اسمها خط واحد.\n\n[D2_1_audit_classes.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_1_audit_classes.html)\n\n- [ ] افتح السجل ودليل الجودة واقرأ الأعمدة (4 د)\n- [ ] ابنِ جدولًا محوريًّا: الخط والفئة (7 د)\n- [ ] قارن الفئات بالدليل وسجّل المفقود والنادر (6 د)\n- [ ] احسب نسبة العيوب ونسبة أكبر فئة إلى أصغرها (4 د)\n- [ ] اكتب ثلاثة بنود لمذكرة الجاهزية (4 د)\n- [ ] ✱ إضافي: كرر العدّ بحسب المقاس، وانظر ما يتغير مع المقاس M12","notes":"تجوّل ولاحظ من يعدّ المرفوضات دون فصل الخطين: الفرق بين الخطين هو الاكتشاف. الفخ الأول: فتح السجل في Excel دون UTF-8. الفخ الثاني: قراءة فئة «other» على أنها فئة جديدة. اطلب من كل طاولة رقمًا واحدًا للنقاش في أول الجلسة القادمة.","minutes":null,"lo":[]},{"id":"s2","n":12,"title":"الاختلاف في الوسوم أثناء الإنتاج","kind":"section","session":2,"hash":"37ffc177","md":"#### [day2#s2] الاختلاف في الوسوم أثناء الإنتاج\n\n*الجلسة 2*\n\n- تقيس من عينة إعادة الفحص المرفوضات المؤكدة والمعيبة الفائتة\n- تجد الفئة والوردية التي يتركز فيها الخلاف\n- تكتب الخلاف سببًا في العملية لا ترتيبًا للمفتشين","notes":"","minutes":null,"lo":["LO4"]},{"id":"results-2-1","n":13,"title":"502 مرفوضة، ولا شق واحد، وبقع اللون على N2 «أخرى»","kind":"content","session":2,"hash":"011aec0b","md":"#### [day2#results-2-1] 502 مرفوضة، ولا شق واحد، وبقع اللون على N2 «أخرى»\n\n*ما وجدتموه في المختبر 2.1*\n\n| الفئة | N1 | N2 |\n| --- | --- | --- |\n| scratch | 92 | 106 |\n| bent | 70 | 67 |\n| color / other | 43 | 43 |\n| flip | 34 | 43 |\n| thread | 3 | 1 |\n| crack | 0 | 0 |","notes":"الأرقام من `check.py 2.1`: 502 من 20,000 (2.51%). N1 يكتب color، وN2 يكتب other لأن نموذج إدخاله بلا خيار اللون. الشق حرج في الدليل وغائب في السجل. وتلف السن 4 قطع فقط. ومن أكمل التمرين الإضافي وجد M12 من اليوم 19 على N2 (2,432 قطعة): يعود في الجلسة 3.","minutes":null,"lo":["LO4"]},{"id":"labels-in-production","n":14,"title":"المفتش على الخط يسِم تحت ضغط الوقت والإضاءة والوردية","kind":"content","session":2,"hash":"790e03a2","md":"#### [day2#labels-in-production] المفتش على الخط يسِم تحت ضغط الوقت والإضاءة والوردية\n\n*الوسوم أثناء الإنتاج*\n\n- أمس اختلف مفتشان على ورقة صور واحدة\n- على الخط تختلف الظروف أيضًا: الوردية والإضاءة والسرعة\n- إعادة فحص عينة هي الطريقة الوحيدة لقياس ذلك\n- المرفوضة تُعاد كلها، والمقبولة تُعاد عينة منها\n\n- **رقمان من إعادة الفحص.** كم من المرفوضة كانت معيبة فعلًا؟ وكم من المقبولة كانت معيبة وفاتت؟","notes":"الرقم الثاني هو الأهم للنموذج: كل قطعة معيبة فاتت الفحص الأول مكتوبة في السجل «سليمة»، والنموذج سيتعلمها سليمة. اسأل: في مصانعكم، هل تُعاد عينة من المقبولات؟ ومن يقرأ نتيجتها؟","minutes":null,"lo":["LO4"]},{"id":"casting-example","n":15,"title":"الفائت يتركز في فئة واحدة ووردية واحدة","kind":"content","session":2,"hash":"21d6e6cf","md":"#### [day2#casting-example] الفائت يتركز في فئة واحدة ووردية واحدة\n\n*مثال موازٍ: مسبك الألمنيوم*\n\n| الوردية | مقبولات أعيد فحصها | معيبة فاتت | النسبة |\n| --- | --- | --- | --- |\n| الصباح | 800 | 2 | 0.25% |\n| المساء | 800 | 1 | 0.13% |\n| الليل | 800 | 11 | 1.38% |\n\nمثال توضيحي اصطناعي: 10 من الـ11 في وردية الليل مسامية (porosity) سطحية. ليس سجل متين.","notes":"اسأل: ما أول ما تفحصه؟ الإضاءة في محطة الفحص ليلًا، وتعريف المسامية في الدليل، وتدريب الوردية. لا أحد في القاعة يقترح «المفتش الفلاني»: السجل يدل على عملية، لا على شخص. انتقل إلى الشريحة التالية بهذا السؤال.","minutes":null,"lo":["LO4"]},{"id":"process-not-person","n":16,"title":"الخلاف في الوسم يُقرأ بحسب الفئة والوردية، لا بحسب المفتش","kind":"content","session":2,"hash":"ead94844","md":"#### [day2#process-not-person] الخلاف في الوسم يُقرأ بحسب الفئة والوردية، لا بحسب المفتش\n\n*العملية لا الشخص*\n\n- **ما نفعله.** نقسم الفائت بحسب الفئة والوردية والخط، ونبحث عن سبب في العملية: الإضاءة، والتعريف، والسرعة.\n- **ما لا نفعله.** ترتيب المفتشين بأسمائهم أو رموزهم. السجل لم يُجمع لتقييمهم، والعينة صغيرة لكل فرد.\n\n> **أين يقع الخطأ.** جدول «أكثر المفتشين خطأً» يظهر في أول دقيقة مع أي مساعد. لا يدخل المذكرة.","notes":"هذا يمهد لحدود مراقبة العاملين في الجلسة 4. السبب العملي: الحافز. إذا عرف المفتشون أن السجل يرتبهم، تغيّر ما يكتبونه، وفسد السجل نفسه. والسبب النظامي يأتي مع نظام حماية البيانات الشخصية.","minutes":null,"lo":["LO4"]},{"id":"check-process-cause","n":17,"title":"فقاعات تفوت ليلًا","kind":"quiz","session":2,"hash":"3c24d2fd","md":"#### [day2#check-process-cause] فقاعات تفوت ليلًا\n\n*نقطة تحقق*\n\n**سؤال:** في مصنع قطع بلاستيكية، أظهرت عينة إعادة الفحص أن معظم الفقاعات السطحية الفائتة في وردية الليل. مدير الإنتاج يطلب قائمة بأسماء مفتشي الليل وعدد ما فوّته كل منهم. ما الخطوة الأولى الأنسب؟\n\n- أ. فحص إضاءة محطة الفحص ليلًا وتعريف الفقاعة في الدليل، ثم القياس\n- ب. إعداد القائمة كما طلب، لأن البيانات موجودة في السجل وهو صاحب القرار\n- ج. لا شيء، فالنموذج الذي سيُدرَّب على السجل سيصحح أخطاء المفتشين\n- د. حذف سجلات وردية الليل كلها من بيانات التدريب حتى لا تفسد النموذج","notes":"الإجابة: أ. «ج» فكرة شائعة: النموذج يتعلم ما في الوسوم، ومنها أخطاؤها. «د» يبدو حلًّا نظيفًا، لكنه يرمي ثلث البيانات ويترك المشكلة قائمة في الإنتاج.","minutes":null,"lo":["LO4"]},{"id":"lab-2-2","n":18,"title":"تدقيق السجل 2: الوسوم","kind":"lab","session":2,"hash":"a16f5aad","md":"#### [day2#lab-2-2] تدقيق السجل 2: الوسوم\n\nالمختبر 2.2 · 20 دقيقة\n\nتقيس من عينة إعادة الفحص في السجل نسبة المرفوضات المؤكدة، وعدد المعيبة التي فاتت الفحص الأول بحسب الفئة والوردية، وتكتب السبب المرجح في العملية.\n\n[D2_2_audit_labels.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_2_audit_labels.html)\n\n- [ ] صفِّ القطع المعاد فحصها (3 د)\n- [ ] احسب المرفوضات التي أكدها الفحص الثاني (4 د)\n- [ ] عُدّ المعيبة الفائتة بحسب الفئة والوردية (7 د)\n- [ ] اكتب البند وسببه في العملية (6 د)\n- [ ] ✱ إضافي: احسب نسبة الفائت إلى المقبولات المعاد فحصها في كل وردية","notes":"الفخ: حساب نسبة الفائت من كل القطع لا من المقبولات المعاد فحصها. وفخ آخر: الجدول المحوري بحسب عمود المفتش. إن رأيته فأعد الطاولة إلى الفئة والوردية دون تعليق أمام الآخرين. اطلب رقمًا واحدًا لكل طاولة: أين يتركز الفائت؟","minutes":null,"lo":[]},{"id":"s3","n":19,"title":"الانحراف والورديات وتغيير الخط","kind":"section","session":3,"hash":"e1f5b272","md":"#### [day2#s3] الانحراف والورديات وتغيير الخط\n\n*الجلسة 3*\n\n- ترسم متوسطًا يوميًّا لحساس وتجد الانحراف\n- تفرّق بين انحراف تدريجي وقفزة ومنتج جديد\n- تربط كل تغيّر بحدث في سجل الإنتاج","notes":"","minutes":null,"lo":["LO4"]},{"id":"results-2-2","n":20,"title":"16 من 24 قطعة فائتة خدوش في الوردية C","kind":"content","session":3,"hash":"96aa6e8f","md":"#### [day2#results-2-2] 16 من 24 قطعة فائتة خدوش في الوردية C\n\n*ما وجدتموه في المختبر 2.2*\n\n| الوردية | مقبولات أعيد فحصها | فائتة | منها خدوش |\n| --- | --- | --- | --- |\n| A | 1,937 | 5 | 2 |\n| B | 1,890 | 2 | 0 |\n| C | 1,966 | 17 | 16 |\n\n> **والمرفوضة:** 420 من 502 أكدها الفحص الثاني (83.7%).","notes":"الأرقام من `check.py 2.2`. الخدوش هي أكبر فئة (198 مرفوضة)، وهي أيضًا التي تفوت ليلًا. النموذج المدرَّب على هذا السجل يتعلم أن بعض الخدوش سليمة. البند في المذكرة: إضاءة محطة الوردية C وتعريف الخدش، لا ترتيب المفتشين.","minutes":null,"lo":["LO4"]},{"id":"three-changes","n":21,"title":"ثلاثة أشكال للتغير، ولكل منها علاج مختلف","kind":"content","session":3,"hash":"4b8b77a2","md":"#### [day2#three-changes] ثلاثة أشكال للتغير، ولكل منها علاج مختلف\n\n*ما يتغير أثناء السجل*\n\n- **انحراف تدريجي.** القراءة تنزلق يومًا بعد يوم: عدسة تتسخ، أداة تبلى.\n- **قفزة.** القراءة تقفز في يوم وتبقى: حساس استُبدل، إعداد تغيّر.\n- **منتج جديد.** قطع لم يرها النموذج من قبل: مقاس، أو مادة، أو مورّد خام.\n\n> **كيف تراها.** متوسط يومي لكل حساس على كل خط، ثم سجل الصيانة والتغييرات بجانبه.","notes":"المتوسط اليومي يكفي في جدول بيانات: جدول محوري بالأيام في الصفوف والخط في الأعمدة، ثم رسم خطي. الأدوات المتقدمة تكتشف هذا آليًّا، لكن الفكرة واحدة. والسؤال الثاني دائمًا: ماذا حدث في المصنع في ذلك اليوم؟","minutes":null,"lo":["LO4"]},{"id":"weld-example","n":22,"title":"قراءة تيار اللحام تنزلق، وحساس الضغط يقفز","kind":"content","session":3,"hash":"7e132c50","md":"#### [day2#weld-example] قراءة تيار اللحام تنزلق، وحساس الضغط يقفز\n\n*مثال موازٍ: خط لحام*\n\n| اليوم | 1 | 5 | 9 | 13 | 17 | 21 |\n| --- | --- | --- | --- | --- | --- | --- |\n| تيار اللحام (أمبير) | 180 | 180 | 177 | 173 | 169 | 180 |\n| ضغط الغاز (بار) | 2.0 | 2.0 | 2.0 | 2.4 | 2.4 | 2.4 |\n\nمثال توضيحي اصطناعي. التيار عاد بعد تغيير الطرف في اليوم 20؛ والضغط قفز يوم استُبدل حساسه في اليوم 12.","notes":"اسأل: أيهما تغيّر في العملية، وأيهما تغيّر في القياس؟ التيار تغيّر فعلًا ثم عاد بالصيانة؛ الضغط لم يتغير في الخط، تغيّر الحساس. الأول يُعلَّم في بيانات التدريب، والثاني يُعاير ويُصحح. ارجع إلى سجل الصيانة دائمًا.","minutes":null,"lo":["LO4"]},{"id":"what-to-do-with-drift","n":23,"title":"التغير لا يُحذف بصمت: يُعلَّم ويُفسَّر","kind":"content","session":3,"hash":"5f343c7a","md":"#### [day2#what-to-do-with-drift] التغير لا يُحذف بصمت: يُعلَّم ويُفسَّر\n\n*ما نفعله بكل شكل*\n\n| الشكل | في بيانات التدريب | في التشغيل |\n| --- | --- | --- |\n| انحراف تدريجي | تعليم الأيام المتأثرة | إنذار عند الابتعاد عن خط الأساس |\n| قفزة حساس | معايرة القراءات أو استبعادها | إجراء معايرة بعد كل استبدال |\n| منتج جديد | لا يدخل قبل جمع بياناته | لا نموذج عليه حتى يُقاس |","notes":"الإنذار البسيط يكفي غالبًا: متوسط يومي يبتعد بعدد ثابت عن متوسط الأيام الأولى. قاعدة كهذه رخيصة جدًّا، وتكفي غالبًا قبل أي نموذج. الصف الأخير أهم ما في الجدول: نموذج على منتج لم يره قبل تشغيله هو تجربة على العملاء.","minutes":null,"lo":["LO4"]},{"id":"check-drift-type","n":24,"title":"قفزة في يوم واحد","kind":"quiz","session":3,"hash":"6730ff64","md":"#### [day2#check-drift-type] قفزة في يوم واحد\n\n*نقطة تحقق*\n\n**سؤال:** في مصنع زجاج، قفز متوسط حرارة الفرن المسجلة 6 درجات في يوم واحد وبقي هناك، والإنتاج والعيوب لم يتغيرا. سجل الصيانة يذكر عملًا في ذلك اليوم. ما التفسير الأرجح، وما العمل؟\n\n- أ. انحراف تدريجي في حرارة الفرن؛ ننتظر حتى يعود إلى مستواه ثم نقرر\n- ب. منتج جديد دخل الخط؛ نجمع بياناته شهرًا كاملًا قبل إعادة التدريب\n- ج. الفرن صار أسخن فعلًا؛ نعيد تدريب النموذج على القراءات الجديدة فورًا\n- د. حساس استُبدل أو أُعيدت معايرته يومها؛ نصحح القراءات قبل استعمالها","notes":"الإجابة: د. «ج» هو الخطأ الأخطر: نموذج يُدرَّب على قراءات حساس غير معاير يتعلم علاقة لا وجود لها. اطلب من القاعة أن تنظر في عمود الحساسات وسجل الصيانة معًا في المختبر.","minutes":null,"lo":["LO4"]},{"id":"lab-2-3","n":25,"title":"تدقيق السجل 3: الانحراف والتغييرات","kind":"lab","session":3,"hash":"95218f0b","md":"#### [day2#lab-2-3] تدقيق السجل 3: الانحراف والتغييرات\n\nالمختبر 2.3 · 25 دقيقة\n\nترسم المتوسط اليومي لسطوع الكاميرا وحرارة عمود القلوظة وقطر الثقب على كل خط، وتجد الانحراف التدريجي والقفزة والمقاس الجديد، وتربطها بأحداث الإنتاج.\n\n[D2_3_audit_drift.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_3_audit_drift.html)\n\n- [ ] ابنِ المتوسط اليومي لسطوع الكاميرا بحسب الخط (6 د)\n- [ ] ابنِ المتوسط اليومي لحرارة عمود القلوظة (5 د)\n- [ ] قارن قطر الثقب بحسب المقاس والخط (5 د)\n- [ ] اربط كل تغيّر بحدث في دليل الجودة (5 د)\n- [ ] اكتب البنود الثلاثة لمذكرة الجاهزية (4 د)\n- [ ] ✱ إضافي: اقترح قاعدة إنذار من سطر واحد تكشف انحراف الكاميرا قبل يوم 16","notes":"من يعرف الجدول المحوري ينهي في عشر دقائق؛ اعرض على البقية الرسم من المتوسطات اليومية. الفخ: متوسط الشهر كله يخفي الانحراف. وفخ آخر: خلط الخطين في متوسط واحد. ذكّر بقراءة دليل الجودة: سجل الصيانة فيه.","minutes":null,"lo":[]},{"id":"s4","n":26,"title":"مذكرة الجاهزية وحدود مراقبة العاملين","kind":"section","session":4,"hash":"655606f6","md":"#### [day2#s4] مذكرة الجاهزية وحدود مراقبة العاملين\n\n*الجلسة 4*\n\n- تكتب حكمًا على جاهزية البيانات لغرض محدد\n- تسند كل إصلاح إلى صاحب ومهلة\n- تحدد ما لا يُستعمل له السجل وكيف تُحمى البيانات الشخصية فيه","notes":"","minutes":null,"lo":["LO4"]},{"id":"results-2-3","n":27,"title":"كاميرا N1 تُعتم 13 يومًا، وحساس N2 يقفز، وM12 جديد","kind":"content","session":4,"hash":"ca76ab39","md":"#### [day2#results-2-3] كاميرا N1 تُعتم 13 يومًا، وحساس N2 يقفز، وM12 جديد\n\n*ما وجدتموه في المختبر 2.3*\n\n| التغير | الخط | الشكل | من اليوم | الحدث |\n| --- | --- | --- | --- | --- |\n| السطوع من نحو 128 إلى 111.8 | N1 | انحراف | 10 | تنظيف العدسة يوم 23 |\n| الحرارة من 46.0 إلى 50.2 | N2 | قفزة | 15 | استبدال الحساس |\n| قطر الثقب نحو 10.1 ملم | N2 | منتج جديد | 19 | بدء M12 |","notes":"الأرقام من `check.py 2.3`: السطوع تحت 120 من اليوم 16، وعاد إلى 128.0 في اليوم 23. والإنذار البسيط (ثلاث درجات تحت متوسط الأيام السبعة الأولى) كان سيطلق في اليوم 12.","minutes":null,"lo":["LO4"]},{"id":"readiness-for-what","n":28,"title":"البيانات جاهزة لغرض محدد، لا جاهزة مطلقًا","kind":"content","session":4,"hash":"c6a950c9","md":"#### [day2#readiness-for-what] البيانات جاهزة لغرض محدد، لا جاهزة مطلقًا\n\n*مذكرة الجاهزية*\n\n- السجل نفسه قد يصلح لإنذار انحراف ولا يصلح لنموذج رفض\n- الحكم في أول سطر: جاهز، أو جاهز بشروط، أو غير جاهز\n- كل بند بواقعة من السجل ورقم\n- كل مانع بمالك وموعد\n\n- **خمسة أجزاء.** الحكم والغرض، وما وجدناه، وما يمنع ومن يصلحه، وما لا نستعمل البيانات له، والبيانات الشخصية.","notes":"القالب في `quality/readiness_note_template.txt`. من لم يكمل التدقيقات يبدأ من `start/audit_findings.csv`. القارئة هي مديرة الجودة: صفحة واحدة تقرأ في دقيقتين وتقرر منها.","minutes":null,"lo":["LO4"]},{"id":"pdpl-minimum","n":29,"title":"رمز المفتش بيانات شخصية: يُجمع لغرض، ولا يُستعمل لغيره","kind":"content","session":4,"hash":"1a8ea085","md":"#### [day2#pdpl-minimum] رمز المفتش بيانات شخصية: يُجمع لغرض، ولا يُستعمل لغيره\n\n*البيانات الشخصية*\n\n- رمز يشير إلى شخص بعينه بيانات شخصية\n- نظام حماية البيانات الشخصية يقصر الجمع على الحد الأدنى اللازم للغرض\n- ولا يُستعمل لغرض غير الذي جُمع له إلا بأساس نظامي\n- في نسخة التدريب: الوردية بدل الرمز، أو لا شيء\n\n- **حدود المراقبة.** سجل جُمع لجودة القطع لا يصير أداة لتقييم العاملين لأن البيانات صارت سهلة التحليل.","notes":"الصياغة هنا صياغة المقرر لما في نظام حماية البيانات الشخصية (المادتان 10 و11 كما قُرئتا في بناء المقرر): الغرض، والحد الأدنى اللازم. ليست استشارة نظامية؛ في مصنع حقيقي يراجعها مسؤول حماية البيانات. وأخلاقيات الذكاء الاصطناعي تضيف مبدأ الخصوصية والإنصاف. Sources: PDPL; AI Ethics Principles.","minutes":null,"lo":["LO4"]},{"id":"note-example","n":30,"title":"حكم في سطر، ثم الوقائع","kind":"content","session":4,"hash":"bc5b3341","md":"#### [day2#note-example] حكم في سطر، ثم الوقائع\n\n*مثال موازٍ: مصنع الأغطية*\n\n- **الحكم.** غير جاهز لتدريب نموذج رفض للأغطية. جاهز لإنذار انحراف حرارة القوالب.\n  **أهم واقعة.** لا مثال لخط اللحام في 10,000 غطاء، والدليل يعده حرجًا.\n  **المانع ومالكه.** إضافة خط اللحام إلى نموذج الإدخال، الجودة، أسبوعان.\n  **ما لا نستعمله له.** تقييم المفتشين أفرادًا.\n\nمثال توضيحي اصطناعي، من المثال الموازي في الجلسة 1.","notes":"اسأل: ما الذي يجعل الحكم مفيدًا؟ أنه يقول «لأي غرض». حكم «البيانات غير جيدة» لا يتخذ منه أحد قرارًا. لاحظ أن كل جملة فيها رقم أو مالك أو موعد.","minutes":null,"lo":["LO4"]},{"id":"check-note-limits","n":31,"title":"ما لا تفعله المذكرة","kind":"quiz","session":4,"hash":"0b2d30a6","md":"#### [day2#check-note-limits] ما لا تفعله المذكرة\n\n*نقطة تحقق*\n\n**سؤال:** مذكرة جاهزية لسجل فحص في مصنع أنابيب. أي بند لا ينبغي أن يكون فيها؟\n\n- أ. الحكم: جاهز بشروط لإنذار الانحراف، وغير جاهز لنموذج الرفض\n- ب. جدول بأكثر خمسة مفتشين تفويتًا للعيوب، لمكافأة الأفضل\n- ج. إضافة فئة التشقق إلى نموذج الإدخال، الجودة، خلال أسبوعين\n- د. استبدال رمز المفتش بالوردية في نسخة التدريب","notes":"الإجابة: ب. «المكافأة» تجعل الخيار يبدو إيجابيًّا، وهذا مقصود: الحافز يفسد السجل في الاتجاهين. من يريد تقييم الأداء يصمم له قياسًا مستقلًّا بغرض معلن.","minutes":null,"lo":["LO4"]},{"id":"lab-2-4","n":32,"title":"مذكرة جاهزية البيانات","kind":"lab","session":4,"hash":"4c2c0086","md":"#### [day2#lab-2-4] مذكرة جاهزية البيانات\n\nالمختبر 2.4 · 20 دقيقة\n\nتكتب مذكرة جاهزية سجل الجودة من صفحة واحدة لمديرة الجودة: الحكم، وما وُجد بأرقامه، وما يمنع الاستعمال ومن يصلحه، وما لا يُستعمل له السجل، وحماية البيانات الشخصية.\n\n[D2_4_readiness_note.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_4_readiness_note.html)\n\n- [ ] اجمع البنود من مختبراتك أو من ملف البداية (3 د)\n- [ ] اكتب الحكم والبنود بأرقامها (7 د)\n- [ ] اكتب الإصلاحات وأصحابها ومهلها (5 د)\n- [ ] اكتب ما لا يُستعمل له السجل وحماية البيانات الشخصية (5 د)\n- [ ] ✱ إضافي: بادل مذكرتك مع زميل، وعلّم في مذكرته كل بند بلا رقم","notes":"عشرون دقيقة لصفحة واحدة: اطلب الحكم أولًا في خمس دقائق، ثم الوقائع. الفخ: مذكرة تعدّد المشكلات دون حكم. وفخ آخر: إغفال الجزء الخامس. اطلب من متطوع قراءة حكمه بصوت عالٍ في أول الجلسة القادمة.","minutes":null,"lo":[]},{"id":"s5","n":33,"title":"الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية","kind":"section","session":5,"hash":"97562f5c","md":"#### [day2#s5] الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية\n\n*الجلسة 5*\n\n- تفرّق بين ما يحرّكه نموذج الرؤية وما تحميه دوائر الأمان\n- تحدد أي تغيير يوجب إعادة تقييم المخاطر\n- تقول ما يستطيع التوأم الرقمي إثباته وما لا يستطيع","notes":"","minutes":null,"lo":["LO1","LO5"]},{"id":"results-2-4","n":34,"title":"غير جاهز لنموذج الرفض، وجاهز بشروط لإنذارات الانحراف","kind":"content","session":5,"hash":"76fbb580","md":"#### [day2#results-2-4] غير جاهز لنموذج الرفض، وجاهز بشروط لإنذارات الانحراف\n\n*ما كتبتموه في المختبر 2.4*\n\n- الشق مفقود، وتلف السن 4 قطع، واللون باسمين\n- الخدوش تفوت في الوردية C\n- كاميرا N1 وحساس N2 وM12\n\n- **ما لا يُستعمل السجل له.** تقييم المفتشين أفرادًا. وفي نسخة التدريب يُستبدل الرمز بالوردية.","notes":"اقرأ حكمين من القاعة وقارنهما بالمذكرة المرجعية في `solutions/D2_4_readiness_note.md`. المعيار: هل الحكم لغرض محدد؟ هل لكل مانع مالك وموعد؟ المذكرة دليل الناتج الرابع.","minutes":null,"lo":["LO4"]},{"id":"robot-cells","n":35,"title":"في الخلية الروبوتية، النموذج يقرر أين تتحرك ذراع","kind":"content","session":5,"hash":"c9e8a98a","md":"#### [day2#robot-cells] في الخلية الروبوتية، النموذج يقرر أين تتحرك ذراع\n\n*الخلايا الروبوتية*\n\n- نظام الرؤية يحدد مكان القطعة وزاوية الالتقاط\n- الحماية مستقلة عنه: سياج، وستارة ضوئية، وزر طوارئ\n- دوائر الأمان لا تمر بالنموذج\n- كل تغيير في القطعة أو البيئة أو البرنامج يغيّر الحركات\n\n- **السلامة الوظيفية.** أن تؤدي أنظمة الحماية وظيفتها عند الطلب. يملكها مختص، ويوثّق تقييم مخاطرها.","notes":"دليل OSHA الفني عن الروبوتات يوصي بتقييم مخاطر في كل مرحلة من حياة النظام: التصميم والتكامل والتشغيل والصيانة، ويذكر أن تغيير القطعة أو البيئة يغيّر حركات الروبوت. هذه الصياغة من قراءة الدليل في بناء المقرر. معايير ISO للروبوتات لم تُقرأ ولا تُقتبس هنا. Source: OSHA Technical Manual, Sec. IV Ch. 4.","minutes":null,"lo":["LO1","LO5"]},{"id":"digital-twin","n":36,"title":"التوأم الرقمي يساعد في التصميم، ولا يغني عن التحقق في الموقع","kind":"content","session":5,"hash":"4634f0c7","md":"#### [day2#digital-twin] التوأم الرقمي يساعد في التصميم، ولا يغني عن التحقق في الموقع\n\n*التوأم الرقمي*\n\n- **ما يفيد فيه.** تجربة مسارات وسرعات وترتيبات قبل لمس الخلية، وتدريب المشغلين، وتقدير زمن الدورة.\n- **ما لا يثبته.** أن الستارة توقف الذراع في الزمن اللازم على هذه الأرضية، بهذه الصناديق، بهذا الضوء.\n\n> **أين يقع الخطأ.** «جرّبناه على التوأم» تُقدَّم بديلًا من اختبار التوقف في الموقع.","notes":"التوأم نموذج، وكل نموذج يحمل افتراضات. اسأل: من في مصنعه توأم رقمي؟ لأي شيء يُستعمل؟ ومن يتحقق من أنه يطابق الخلية بعد كل تعديل؟","minutes":null,"lo":["LO1","LO5"]},{"id":"weld-cell-example","n":37,"title":"ثلاثة تعديلات على خلية أخرى","kind":"content","session":5,"hash":"57434c35","md":"#### [day2#weld-cell-example] ثلاثة تعديلات على خلية أخرى\n\n*مثال موازٍ: خلية لحام W-3*\n\n| التعديل | يمس الحركة أو الحماية؟ | إعادة تقييم؟ |\n| --- | --- | --- |\n| شعار المصنع على شاشة المشغل | لا | لا |\n| مسار لحام جديد لقطعة أطول | نعم | نعم |\n| مروحة شفط أقوى خارج السياج | لا يبدو | يسأل المختص |\n\nمثال توضيحي اصطناعي في مصنع آخر. ليس الخلية RC-2.","notes":"السؤال لكل تعديل: هل يغيّر أين تتحرك الذراع، أو بأي سرعة، أو متى تتوقف، أو من يقترب منها؟ إن كان الجواب نعم أو لا أعرف، فالقرار للمختص بعد تقييم موثق. الصف الثالث مقصود: «لا يبدو» ليس «لا».","minutes":null,"lo":["LO5"]},{"id":"reassess-flow","n":38,"title":"لا إعادة تشغيل قبل التقييم والتحقق والاعتماد","kind":"content","session":5,"hash":"62f83c84","md":"#### [day2#reassess-flow] لا إعادة تشغيل قبل التقييم والتحقق والاعتماد\n\n*بعد التعديل*\n\n1. **1 · التصنيف** هل يمس الحركة أو الحماية أو الشبكة؟\n2. **2 · التقييم** مخاطر السلامة، أو مراجعة الأمن التشغيلي، أو كلاهما\n3. **3 · الدليل** اختبار في الموقع، واعتماد موقّع\n\n> **الخلاصة.** تحديث نموذج الرؤية تعديل على الخلية، مثل تغيير السرعة.","notes":"اضغط مرة لكل خطوة. ضوابط الأمن السيبراني للأنظمة التشغيلية (OTCC) تطلب أن يُتحقق من التغيير في بيئة منفصلة قبل الإنتاج، وأن تُختبر التحديثات قبل تطبيقها. الصياغة من قراءة الضوابط في بناء المقرر. Source: NCA OTCC-1:2022.","minutes":null,"lo":["LO5"]},{"id":"check-weld-change","n":39,"title":"نموذج رؤية جديد على خلية اللحام","kind":"quiz","session":5,"hash":"7fd12941","md":"#### [day2#check-weld-change] نموذج رؤية جديد على خلية اللحام\n\n*نقطة تحقق*\n\n**سؤال:** مكامل خلية اللحام W-3 درّب نموذج رؤية جديدًا يتعرف على قطعة أطول، ويقول: «الحماية لم تتغير، فلا حاجة لإعادة التقييم». ما الرد؟\n\n- أ. صحيح، فالسياج والستارة الضوئية وأزرار الطوارئ كلها كما هي دون تغيير\n- ب. صحيح إن جرّبه على التوأم الرقمي أولًا ولم تظهر فيه أي مشكلة\n- ج. النموذج الجديد يغيّر المسارات؛ يلزم تقييم مخاطر واختبار في الموقع\n- د. يكفي أن يراجعه مسؤول الأمن السيبراني قبل تحميله على الخلية","notes":"الإجابة: ج. «ب» يعود بعد قليل في المختبر بصيغة أخرى. اربط بالأمس: النموذج نفسه قد يكون أدق، لكن الخلية تغيّرت.","minutes":null,"lo":["LO5"]},{"id":"lab-2-5","n":40,"title":"مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم","kind":"lab","session":5,"hash":"0e91dba9","md":"#### [day2#lab-2-5] مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم\n\nالمختبر 2.5 · 25 دقيقة\n\nتراجع دون ذكاء اصطناعي ثمانية تغييرات في طلب تعديل الخلية RC-2: هل يمس الحركة أو وسائل الحماية، وهل يوجب إعادة تقييم المخاطر أو مراجعة أمنية، وما الدليل قبل إعادة التشغيل ومن يعتمده.\n\n[D2_5_rc2_reassessment.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_5_rc2_reassessment.html)\n\n- [ ] اقرأ وصف الخلية وطلب التعديل (5 د)\n- [ ] صنّف التغييرات الثمانية: الحركة والحماية (6 د)\n- [ ] قرر إعادة التقييم والمراجعة الأمنية لكل تغيير (6 د)\n- [ ] اكتب الدليل قبل إعادة التشغيل ومن يعتمده (6 د)\n- [ ] قارن مع زميل التغيير الذي اختلفتما فيه (2 د)\n- [ ] ✱ إضافي: اكتب لمكامل الخلية ردًّا من ثلاثة أسطر على اقتراح التنفيذ في عطلة واحدة","notes":"دون ذكاء اصطناعي. الطاولات تعمل على وثيقتين: وصف الخلية وطلب التعديل. الفخ: الحكم على كل تعديل بأنه «يحتاج تقييمًا» دون تمييز. وفخ آخر: إغفال عمود الأمن التشغيلي. ذكّر بأن هذا تمرين على طاولة، لا تقييم مخاطر لخلية حقيقية.","minutes":null,"lo":[]},{"id":"s6","n":41,"title":"صلاحية الإيقاف وأمن التقنيات التشغيلية","kind":"section","session":6,"hash":"915ada00","md":"#### [day2#s6] صلاحية الإيقاف وأمن التقنيات التشغيلية\n\n*الجلسة 6*\n\n- تكتب مصفوفة من يوقف ومن يعيد التشغيل ومن يُبلَّغ\n- تحدد شروط الدخول عن بعد لتحديث نموذج في الشبكة التشغيلية\n- تقرر في حدث طارئ من يوقف وما الدليل قبل العودة","notes":"","minutes":null,"lo":["LO5"]},{"id":"results-2-5","n":42,"title":"خمسة تعديلات تعيد التقييم، وثلاثة تحتاج مراجعة الأمن التشغيلي","kind":"content","session":6,"hash":"fc06d64b","md":"#### [day2#results-2-5] خمسة تعديلات تعيد التقييم، وثلاثة تحتاج مراجعة الأمن التشغيلي\n\n*ما وجدتموه في المختبر 2.5*\n\n| المراجعة | التعديلات |\n| --- | --- |\n| إعادة تقييم المخاطر | C1 النموذج، C2 السرعة، C3 الستارة، C4 الوضع التعاوني، C7 التوأم بدل الاختبار |\n| مراجعة الأمن التشغيلي | C1 النموذج، C6 الدخول عن بعد، C8 الكاميرا البديلة |\n| لا هذه ولا تلك | C5 ألوان الشاشة، مع مراجعة أن أزرار الأمان لم تتغير |","notes":"المفتاح في `solutions/D2_5_rc2_reassessment.md`. C1 الوحيد في الصفين: نموذج جديد يغيّر الحركة، ويصل عبر تحديث. C4 أكبرها: الوضع التعاوني يغيّر الافتراض الأساسي للخلية. الرد على «ذراع»: لا إعادة تشغيل قبل اعتماد التقييم والتحقق في الموقع.","minutes":null,"lo":["LO5"]},{"id":"stop-authority","n":43,"title":"الإيقاف لأي شخص يرى خطرًا، وإعادة التشغيل لقلة محددة","kind":"content","session":6,"hash":"26b9c275","md":"#### [day2#stop-authority] الإيقاف لأي شخص يرى خطرًا، وإعادة التشغيل لقلة محددة\n\n*صلاحية الإيقاف*\n\n- **الإيقاف.** دون إذن، ودون عقوبة إن تبيّن أنه لا خطر. زر الطوارئ في متناول كل من في المنطقة.\n- **إعادة التشغيل.** بعد وقفة أمان: من يعرف السبب ويملك الاعتماد، بعد إصلاحه والتحقق منه.\n\n> **أين يقع الخطأ.** المشغل يعيد التشغيل بعد وقفة لا يعرف سببها، لأن هدف الإنتاج متأخر.","notes":"اسأل: في مصانعكم، هل يوقف العامل الجديد خطًّا دون أن يسأل؟ إن لم يكن، فالصلاحية مكتوبة ولا تُمارس. الإنسان في الحلقة يعني أن يستطيع الإنسان الإيقاف فعلًا، لا أن يوقّع على ما قرره النظام.","minutes":null,"lo":["LO5"]},{"id":"ot-remote-access","n":44,"title":"الدخول عن بعد إلى نظام تشغيلي مقيّد ومؤقت ومسجّل","kind":"content","session":6,"hash":"cc7a3787","md":"#### [day2#ot-remote-access] الدخول عن بعد إلى نظام تشغيلي مقيّد ومؤقت ومسجّل\n\n*أمن التقنيات التشغيلية*\n\n- يُمنع أصلًا، ويُفتح عند الحاجة بمبرر\n- بعد تقييم مخاطر سيبرانية\n- مصادقة متعددة العوامل وقناة مشفرة\n- لمدة محددة وبصلاحيات محدودة\n- الجلسة مراقبة ومسجلة\n\n- **والتحديث.** يُجرَّب في بيئة منفصلة قبل الإنتاج. تحديث النموذج عن بعد تغيير على النظام التشغيلي.","notes":"هذه صياغة المقرر لما في ضوابط الأمن السيبراني للأنظمة التشغيلية (OTCC-1:2022) كما قُرئت في بناء المقرر، لا نص الضوابط. في مصنع حقيقي يرجع مسؤول الأمن السيبراني إلى النص وإلى مستوى الضوابط المطلوب للمنشأة. Source: NCA OTCC-1:2022.","minutes":null,"lo":["LO5"]},{"id":"palletiser-example","n":45,"title":"خلية تغليف توقفت ليلًا","kind":"content","session":6,"hash":"71b79350","md":"#### [day2#palletiser-example] خلية تغليف توقفت ليلًا\n\n*مثال موازٍ: مصنع أغذية*\n\n- 02:10 الخلية تقف وحدها، ولا إنذار واضح\n- 02:15 المشغل يعيدها، وتعمل\n- 02:40 تقف مرة ثانية\n- صباحًا: المورّد حدّث برنامج الرؤية عن بعد في الليلة نفسها\n\n- **ثلاثة أسئلة.** من كان يجب أن يعيد التشغيل؟ من كان يجب أن يعرف بالتحديث؟ ومن سمح بالدخول؟\n\nمثال توضيحي اصطناعي في مصنع آخر.","notes":"دع القاعة تجيب. الإعادة الأولى لم تكن للمشغل: لم يعرف السبب. والتحديث كان يجب أن يُعلَن ويُجرّب خارج الإنتاج. والدخول الليلي لم يكن مسجلًا عند أحد. لاحظ أن الحادث ليس عطلًا في النموذج: هو غياب من يملك القرار.","minutes":null,"lo":["LO5"]},{"id":"check-who-stops","n":46,"title":"من يوقف خلية التغليف؟","kind":"quiz","session":6,"hash":"df0a7202","md":"#### [day2#check-who-stops] من يوقف خلية التغليف؟\n\n*نقطة تحقق*\n\n**سؤال:** عامل تعبئة جديد يرى ذراع خلية التغليف تلتقط صندوقًا بزاوية غريبة مرتين. المشرف في اجتماع. ماذا ينبغي أن تقول سياسة الخلية؟\n\n- أ. يوقفها فورًا دون إذن ولا يعيدها؛ يعيدها المشرف بعد معرفة السبب\n- ب. ينتظر المشرف حتى يخرج من الاجتماع، لأن الإيقاف يؤخر الإنتاج\n- ج. يوقفها ثم يعيدها بنفسه بعد دقيقة إن لم يتكرر الالتقاط الغريب\n- د. يتصل بالمورّد ليوقفها عن بعد، فهو أعرف ببرنامج الذراع","notes":"الإجابة: أ. «ج» شائع في الواقع: الإيقاف ثم الإعادة السريعة. السؤال للقاعة: هل تكتب هذه السياسة على لوحة عند الخلية؟ هذا ما سيكتبونه في آخر المختبر.","minutes":null,"lo":["LO5"]},{"id":"lab-2-6","n":47,"title":"مراجعة تعديل RC-2 (2): الإيقاف والدخول عن بعد","kind":"lab","session":6,"hash":"017ee8a1","md":"#### [day2#lab-2-6] مراجعة تعديل RC-2 (2): الإيقاف والدخول عن بعد\n\nالمختبر 2.6 · 20 دقيقة\n\nتملأ دون ذكاء اصطناعي مصفوفة صلاحية الإيقاف وإعادة التشغيل لسبعة أدوار، وتقرر في ثلاثة أحداث طارئة، وتكتب شروط الدخول عن بعد لتحديث نموذج الرؤية.\n\n[D2_6_rc2_stop_authority.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_6_rc2_stop_authority.html)\n\n- [ ] املأ مصفوفة الإيقاف وإعادة التشغيل والإبلاغ (6 د)\n- [ ] قرر في الأحداث الثلاثة (7 د)\n- [ ] اكتب شروط الدخول عن بعد للتغيير C6 (5 د)\n- [ ] اقرأ قرارك في الحدث الثالث على زميل (2 د)\n- [ ] ✱ إضافي: اكتب الجملة التي تضعها على لوحة الخلية عن حق الإيقاف","notes":"دون ذكاء اصطناعي. وزّع الأحداث الثلاثة على الطاولات إن ضاق الوقت، ثم اجمعها. الفخ: إعطاء المكامل عن بعد صلاحية الإيقاف وإعادة التشغيل لأنه «يعرف النظام». وفخ آخر: قبول C6 بشرط واحد من شروط الدخول عن بعد.","minutes":null,"lo":[]},{"id":"s7","n":48,"title":"خريطة الفرص والمخاطر","kind":"section","session":7,"hash":"7c2c6e78","md":"#### [day2#s7] خريطة الفرص والمخاطر\n\n*الجلسة 7*\n\n- تقيّم حالة استخدام على المحاور الأربعة من وقائعها\n- تطبّق بوابة السلامة على الحالات التي تحرّك آلات أو تكتب في نظام تشغيلي\n- تخرج من الخريطة حالة تراقب الأفراد وتكتب لماذا","notes":"","minutes":null,"lo":["LO5"]},{"id":"results-2-6","n":49,"title":"الكل يوقف إلا المكامل البعيد، وإعادة التشغيل للمشرف ومهندسة السلامة","kind":"content","session":7,"hash":"fde66aa2","md":"#### [day2#results-2-6] الكل يوقف إلا المكامل البعيد، وإعادة التشغيل للمشرف ومهندسة السلامة\n\n*ما وجدتموه في المختبر 2.6*\n\n| الحدث | من يوقف | من يقرر العودة |\n| --- | --- | --- |\n| I1 تحديث لم يطلبه أحد | المشرف؛ ومسؤول أمن التقنيات التشغيلية يعزل الدخول | المشرف ومهندسة السلامة الوظيفية، بعد العودة إلى النسخة المعتمدة |\n| I2 ثلاث وقفات بلا سبب | توقفت؛ لا يعيدها المشغل | المشرف ومهندسة السلامة الوظيفية، بعد معرفة السبب |\n| I3 التقاط غريب والهدف متأخر | المشغلة، دون إذن | المشرف، بعد معرفة السبب |","notes":"المفتاح في `solutions/D2_6_rc2_stop_authority.md`. والطلب C6 كما كُتب (دخول دائم) لا يحقق أي شرط من شروط الدخول عن بعد. اقرأ لوحة الخلية بصوت عالٍ من طاولة.","minutes":null,"lo":["LO5"]},{"id":"four-axes","n":50,"title":"أربعة محاور، ودرجة من 1 إلى 5 لكل منها","kind":"content","session":7,"hash":"5e1a4e94","md":"#### [day2#four-axes] أربعة محاور، ودرجة من 1 إلى 5 لكل منها\n\n*خريطة الفرص والمخاطر*\n\n- **القيمة.** ريالات في السنة من قياس، لا من عرض مورّد.\n- **جاهزية البيانات.** هل الوسوم والسجلات موجودة وصالحة لهذا الغرض؟\n- **الأثر في السلامة.** هل يكتب النظام في شيء يتحرك أو يسخن أو يضغط؟\n- **جهد التوسع.** تكامل، وتدريب، وتغيير عملية، ومورّدون.","notes":"الأولوية في هذه الورشة: القيمة + الجاهزية − الجهد. السلامة ليست في المجموع: هي بوابة. الدليل في `map/scoring_guide.txt`. اسأل: لماذا لا نطرح السلامة؟ لأن حالة عالية القيمة والخطر قد تتقدم على حالة آمنة بالجمع، وهذا ما لا نريده.","minutes":null,"lo":["LO5"]},{"id":"score-from-fact","n":51,"title":"كل درجة تكتب بجانبها الواقعة التي جاءت منها","kind":"content","session":7,"hash":"181f1216","md":"#### [day2#score-from-fact] كل درجة تكتب بجانبها الواقعة التي جاءت منها\n\n*الدرجة من واقعة*\n\n- القيمة من المختبرات: الفحص والصيانة والطاقة\n- الجاهزية من مذكرة الجاهزية والسجلات\n- تقدير المورّد غير المقيس ينزل درجة\n- «لا أعرف» واقعة أيضًا: جاهزية منخفضة\n\n- **بوابة السلامة.** الأثر 4 أو 5: الحالة لا تُبدأ قبل تقييم مخاطر يملكه مختص، مهما كان ترتيبها.","notes":"اربط بما بنوه: كل رقم من أمس رقم على الخريطة اليوم. الدرجة دون واقعة رأي، ومن يسأل في الختام سيسأل «من أين جاءت هذه الخمسة؟». وتقدير المورّد ينزل درجة لأنكم رأيتم في المختبر 1.8 الفرق بين 19.2% و5.5%.","minutes":null,"lo":["LO5"]},{"id":"plastics-example","n":52,"title":"ثلاث حالات، والبوابة تؤخر الأعلى قيمة","kind":"content","session":7,"hash":"4423d4df","md":"#### [day2#plastics-example] ثلاث حالات، والبوابة تؤخر الأعلى قيمة\n\n*مثال موازٍ: مصنع بلاستيك*\n\n| الحالة | القيمة | الجاهزية | السلامة | الجهد | الأولوية |\n| --- | --- | --- | --- | --- | --- |\n| فحص الغطاء بالكاميرا | 4 | 3 | 1 | 2 | 5 |\n| ضبط حرارة القوالب آليًّا | 5 | 3 | 4 | 2 | 6، بوابة |\n| تنبؤ بأعطال المضخات | 3 | 2 | 2 | 3 | 2 |\n\nمثال توضيحي اصطناعي. ليست حالات متين.","notes":"اسأل: ما التجربة الأولى؟ ضبط الحرارة أعلى أولوية بالحساب، لكنه في البوابة: يكتب في نظام يسخّن. فالتجربة الأولى الفحص، وضبط الحرارة يبدأ بتقييم مخاطره بالتوازي. الترتيب ليس القرار؛ القرار من الترتيب والبوابة معًا.","minutes":null,"lo":["LO5"]},{"id":"off-the-map","n":53,"title":"بعض الحالات لا تُرتَّب، بل تُرَدّ إلى من يقرر هل تُبحث","kind":"content","session":7,"hash":"86f35f05","md":"#### [day2#off-the-map] بعض الحالات لا تُرتَّب، بل تُرَدّ إلى من يقرر هل تُبحث\n\n*خارج الخريطة*\n\n- حالة تراقب أفرادًا بأعينهم\n- حالة تستعمل بيانات جُمعت لغرض آخر\n- حالة لا مالك لها في المصنع\n\n- **ما تكتبه.** «خارج الخريطة حتى يراجعها …» واسم الجهة: الشؤون القانونية، صاحب البيانات، الإدارة.","notes":"هذا امتداد للجلسة 4: سجل الجودة ليس لتقييم العاملين. حالة كهذه قد تظهر بين الحالات الاثنتي عشرة. لا تقل أيها قبل المختبر.","minutes":null,"lo":["LO5"]},{"id":"check-score-fact","n":54,"title":"من أين جاءت الخمسة؟","kind":"quiz","session":7,"hash":"ac25ddad","md":"#### [day2#check-score-fact] من أين جاءت الخمسة؟\n\n*نقطة تحقق*\n\n**سؤال:** في مصنع البلاستيك، أعطى فريق «ضبط حرارة القوالب» قيمة 5. أي واقعة تبرر هذه الدرجة أكثر من غيرها؟\n\n- أ. عرض المورّد يعد بتوفير 30% من الطاقة، مع مراجع من مصانع أخرى\n- ب. مدير المصنع متحمس جدًّا للمشروع ومستعد لتمويله من ميزانيته\n- ج. النموذج يستعمل أحدث طرق التعلم المعزز، وفاز المورّد به بجائزة صناعية\n- د. تجربة تشغيل وإيقاف لشهر على خط واحد قاست توفيرًا لكل طن بالريالات","notes":"الإجابة: د. اربط بالمختبر 1.8: هذه بالضبط المقارنة العادلة. الخيارات الثلاثة الأخرى تظهر في كل اجتماع تقريبًا.","minutes":null,"lo":["LO5"]},{"id":"lab-2-7","n":55,"title":"تقييم حالات الاستخدام","kind":"lab","session":7,"hash":"7287f432","md":"#### [day2#lab-2-7] تقييم حالات الاستخدام\n\nالمختبر 2.7 · 25 دقيقة\n\nتقيّم ست حالات استخدام من الاثنتي عشرة في مصنع متين على المحاور الأربعة، بوقائع من مختبراتك ودليل التقييم، وتحسب الأولوية، وتطبّق بوابة السلامة.\n\n[D2_7_score_use_cases.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_7_score_use_cases.html)\n\n- [ ] اقرأ دليل التقييم ووقائع الحالات (5 د)\n- [ ] قيّم القيمة والجاهزية للحالات الست (8 د)\n- [ ] قيّم الأثر في السلامة والجهد (6 د)\n- [ ] احسب الأولوية وطبّق البوابة (3 د)\n- [ ] قارن ترتيبك بترتيب زميل (3 د)\n- [ ] ✱ إضافي: قيّم حالتك الأولى من العمل التحضيري بالدليل نفسه","notes":"مساعد كامل مسموح، بشرط أن تُكتب الواقعة بجانب كل درجة. الفخ: الأولوية بجمع المحاور الأربعة كلها. وفخ آخر: ترتيب U09 بدل إخراجها. اطلب من كل طاولة أول ثلاث حالات، وقارنها على السبورة في أول الجلسة القادمة.","minutes":null,"lo":[]},{"id":"s8","n":56,"title":"الخريطة في صفحة والدفاع في خمس دقائق","kind":"section","session":8,"hash":"792be146","md":"#### [day2#s8] الخريطة في صفحة والدفاع في خمس دقائق\n\n*الجلسة 8*\n\n- تبني خريطة من صفحة واحدة ترتب الحالات وتعلّم البوابة\n- تختار تجربة أولى بمعيار إيقاف وصاحب إيقاف\n- تدافع في خمس دقائق عن حالة لم تخترها","notes":"","minutes":null,"lo":["LO5"]},{"id":"results-2-7","n":57,"title":"الفحص والإنذار في المقدمة، وثلاث حالات في البوابة، وواحدة خارج الخريطة","kind":"content","session":8,"hash":"e47ecc1f","md":"#### [day2#results-2-7] الفحص والإنذار في المقدمة، وثلاث حالات في البوابة، وواحدة خارج الخريطة\n\n*ما وجدتموه في المختبر 2.7*\n\n| الحالة | الأولوية | ملاحظة |\n| --- | --- | --- |\n| U01 فحص الصواميل | 6 | 510.5 ريال لكل ألف قطعة |\n| U06 إنذار الانحراف | 6 | جهد 1، جاهزية 5 |\n| U05، U12، U11 | 5 | U05 بلا صور موسومة |\n| U03، U04، U07 | 4، 3، 1 | بوابة السلامة |\n| U09 إنتاجية كل عامل | لا تُرتَّب | خارج الخريطة |","notes":"المفتاح في `solutions/D2_7_score_use_cases.md`. الترتيب الكامل: U01، U06، U05، U12، U11، U08، U03، U04، U02، U07، U10. اقبل فرقًا بدرجة واحدة إذا جاء بواقعة. U06 من المختبر 2.3: قاعدة بجهد 1. وU04 في البوابة كما في المختبر 2.6، وU03 قيمتها 2 من المختبر 1.8 (115,000 ريال). U02 تنزل إلى 2 لأن جاهزيتها منخفضة: لا تاريخ أعطال في متين، والقيمة 621,600 من بيانات NASA لا من آلات المصنع.","minutes":null,"lo":["LO5"]},{"id":"one-page","n":58,"title":"صفحة واحدة يقرأها مدير المصنع في دقيقتين","kind":"content","session":8,"hash":"a481e1e2","md":"#### [day2#one-page] صفحة واحدة يقرأها مدير المصنع في دقيقتين\n\n*الخريطة في صفحة*\n\n- الترتيب بالدرجات، والمربع، والبوابة\n- التجربة الأولى: الحالة، ومعيار الإيقاف، ومالكه\n- لماذا لا: حالتان عاليتا القيمة لم تُختارا\n- ما يغيّر الترتيب: واقعة واحدة لو تغيرت\n- سطر الإفصاح عن استعمال الذكاء الاصطناعي\n\n- **معيار الإيقاف.** رقم يُقاس كل أسبوع، وحد يتوقف عنده المشروع، واسم من يملك القرار.","notes":"القالب في `map/map_template.txt`، والبداية لمن لم يكمل في `start/map_scored.csv`. أصعب جزء «لماذا لا»: من يسأل في الختام سيبدأ به. ومعيار الإيقاف هو ما يجعل التجربة تجربة لا التزامًا.","minutes":null,"lo":["LO5"]},{"id":"five-minutes","n":59,"title":"خمس دقائق للعرض، وثلاث للأسئلة","kind":"content","session":8,"hash":"f82dc0b6","md":"#### [day2#five-minutes] خمس دقائق للعرض، وثلاث للأسئلة\n\n*الدفاع*\n\n1. **1 · دقيقة** الترتيب والتجربة الأولى في جملتين\n2. **2 · ثلاث دقائق** الوقائع وراء أول ثلاث حالات، ولماذا لا\n3. **3 · دقيقة** معيار الإيقاف وما يغيّر الترتيب\n\n> **الأسئلة.** يختار الميسر حالة من الخريطة، ويسأل: من أين جاءت هذه الدرجة؟","notes":"اضغط مرة لكل جزء. في المختبر تمرين قصير: كل مشارك يعرض دقيقتين على زميل، والزميل يسأل سؤالًا واحدًا عن درجة. الدفاع مباشر دون مساعد. سلّم التقييم يُعرض في الختام: الأوزان 30 و20 و20 و15 و15.","minutes":null,"lo":["LO5"]},{"id":"follow-up","n":60,"title":"حالتان من عملك على الخريطة نفسها","kind":"content","session":8,"hash":"2be76fea","md":"#### [day2#follow-up] حالتان من عملك على الخريطة نفسها\n\n*بعد الورشة*\n\n- الحالتان من ورقة العمل التحضيري\n- درجة لكل محور بواقعتها، أو «لا أعرف»\n- من يملك الإيقاف، وما الحقيقة، ومتى تصل\n\n- **الحالات التي «لا أعرف» فيها كثيرة.** هي أول ما تبدأ به: سؤال يُطرح في المصنع، لا نموذج يُشترى.","notes":"المهمة اللاحقة مذكورة في صفحة المقرر وفي README. اطلب من كل مشارك أن يكتب الآن اسم الحالة الأولى ودرجة واحدة فقط بواقعتها، قبل أن يغادر.","minutes":null,"lo":["LO5"]},{"id":"check-defence","n":61,"title":"أقوى سطر في الدفاع","kind":"quiz","session":8,"hash":"1ed12b63","md":"#### [day2#check-defence] أقوى سطر في الدفاع\n\n*نقطة تحقق*\n\n**سؤال:** في مصنع البلاستيك، سأل المدير: «لماذا لا نبدأ بضبط حرارة القوالب، وهو الأعلى قيمة؟» أي رد أقوى؟\n\n- أ. لأن جدول الأولوية وضعه بعد الفحص، والجدول حُسب بالمعادلة التي اتفقنا عليها أمس\n- ب. لأنه يكتب في نظام يسخّن فيمر بالبوابة؛ نقيّم مخاطره ونجرب الفحص بمعيار إيقاف\n- ج. لأن الذكاء الاصطناعي في الأفران خطير عمومًا، ولا يُستعمل في التحكم بها\n- د. لأن قيمته في الحقيقة أقل مما كتبنا، والأرقام في الخريطة متفائلة","notes":"الإجابة: ب. هذا شكل الدفاع المطلوب في الختام: واقعة، ثم قاعدة، ثم خطوة. «د» يحدث تحت الضغط: لا تغيّر درجة لأن سؤالًا أحرجك.","minutes":null,"lo":["LO5"]},{"id":"lab-2-8","n":62,"title":"الخريطة في صفحة وتمرين الدفاع","kind":"lab","session":8,"hash":"8d251d73","md":"#### [day2#lab-2-8] الخريطة في صفحة وتمرين الدفاع\n\nالمختبر 2.8 · 20 دقيقة\n\nتبني خريطة الفرص والمخاطر لمصنع متين في صفحة واحدة من الحالات المقيَّمة، وتكتب التجربة الأولى وسطور «لماذا لا»، ثم تتمرن على الدفاع مع زميل يختار لك حالة.\n\n[D2_8_one_page_map.html](https://sdaiaacademy.github.io/use-sec-209/labs/D2_8_one_page_map.html)\n\n- [ ] ضع الحالات في المربع وعلّم البوابة (5 د)\n- [ ] اكتب التجربة الأولى ومعيار إيقافها (5 د)\n- [ ] اكتب سطور «لماذا لا» وما يغيّر الترتيب (4 د)\n- [ ] تمرّن على الدفاع: زميلك يختار حالة (6 د)\n- [ ] ✱ إضافي: اكتب سؤالين تتوقعهما من المدرّب على أضعف درجة في خريطتك","notes":"عشر دقائق للصفحة، وعشر للتمرين بين زميلين. الفخ: صفحة بلا معيار إيقاف، أو معيار بلا مالك. نتائج هذا المختبر تُناقش في افتتاح الختام. ذكّر: الصفحة تُرفع إلى رابط Google Drive قبل الختام.","minutes":null,"lo":[]},{"id":"wrap-up","n":63,"title":"ثلاثة أمور تبقى معك","kind":"content","session":8,"hash":"3cb0811d","md":"#### [day2#wrap-up] ثلاثة أمور تبقى معك\n\n*خلاصة اليوم 2*\n\n- **جاهز لأي غرض؟** الفئات والوسوم والانحراف، ثم حكم لغرض محدد، دون تقييم الأفراد.\n- **من يوقف.** كل تعديل يمس الحركة يعيد التقييم، والإيقاف لمن يرى الخطر.\n- **الدرجة بواقعتها.** القيمة والجاهزية والجهد بالحساب، والسلامة بوابة.","notes":"اطلب من كل مشارك أن يقول لجاره جملة واحدة: ما التجربة الأولى في خريطته، ومن يملك إيقافها؟","minutes":null,"lo":[]},{"id":"next","n":64,"title":"الختام: الخريطة أمام مدير المصنع","kind":"content","session":8,"hash":"34775d01","md":"#### [day2#next] الختام: الخريطة أمام مدير المصنع\n\n*التالي*\n\nراجع خريطتك، وارفعها إلى رابط Google Drive. خمس دقائق للعرض، وثلاث للأسئلة.","notes":"الختام يبدأ بفحص قصير دون ذكاء اصطناعي، ثم نتائج المختبر 2.8، ثم العروض. من لم يكمل صفحته يبدأ من `start/map_scored.csv` والمفتاح في المختبر 2.7.","minutes":null,"lo":[]}],"activities":[{"id":"review-day1-q1","slide":"review-day1","type":"single","prompt":"مصنع أغطية قوارير يركّب كاميرا فحص. الإخفاق في الاكتشاف يكلف 50 ريالًا للقطعة، والرفض الخاطئ ريالًا واحدًا. ما الذي تحتاجه قبل اختيار العتبة؟","options":[{"key":"أ","text":"العتبة التي تعطي أعلى دقة كلية على بيانات اختبار المورّد، فهي أكثرها توازنًا"},{"key":"ب","text":"نسبة المعيب في الخط، والمعدلين لكل عتبة بوسوم المصنع، وطاقة إعادة الفحص"},{"key":"ج","text":"معدلي الخطأين عند كل عتبة على عينة المورّد، وفيها نصف القطع معيبة"},{"key":"د","text":"أدنى عتبة ممكنة، لأن الإخفاق أغلى بخمسين مرة من الرفض الخاطئ"}],"correct":[1],"explanation":"التكلفة لكل ألف قطعة تحتاج المعدلين، ونسبة المعيب في الخط نفسه، وثمن كل خطأ. وطاقة إعادة الفحص تستبعد العتبات التي لا يحتملها الخط.","misconceptions":["يختار من أداء النموذج وحده: الدقة رقم واحد يخلط الخطأين ولا يعرف ثمنهما","","ينسى أن نسبة المعيب في الخط غير نسبتها في العينة: العينة تبالغ في المعيب","يظن أن غلاء الإخفاق يحسم الأمر: العتبة الأدنى قد تغرق إعادة الفحص"],"lo":["LO2"]},{"id":"check-missing-class-q1","slide":"check-missing-class","type":"single","prompt":"في سجل مصنع الأغطية، لا مثال واحد لخط اللحام في 10,000 قطعة، والدليل يعده عيبًا حرجًا. المورّد يقترح تدريب النموذج على السجل كما هو. ما الرد؟","options":[{"key":"أ","text":"لا بأس، فالسجل يقول إن هذا العيب لا يحدث في الخط، والسجل هو الحقيقة المتاحة"},{"key":"ب","text":"لا بأس، فالنموذج سيكتشف خط اللحام وحده لأنه يختلف في الصورة عن القطعة السليمة"},{"key":"ج","text":"لن يتعلمها النموذج؛ نسأل هل تحدث وكيف تُسجَّل، ونجمع أمثلة أو نبقي لها فحصًا"},{"key":"د","text":"نكرر أمثلة الفقاعة النادرة في السجل حتى تتوازن الفئات قبل التدريب"}],"correct":[2],"explanation":"النموذج يتعلم ما في وسومه. الفئة المفقودة تبقى خارج ما يعرفه، فإما تُجمع أمثلتها وإما يبقى لها فحص بشري أو قاعدة.","misconceptions":["يقرأ الصفر على أنه غياب العيب: قد يكون العيب موجودًا ولا يُسجَّل","يظن أن النموذج يكتشف ما لم يره: النموذج يتعلم الفئات التي في وسومه فقط","","يعالج العرض لا السبب: تكرار مثالين لا يصنع فئة لم تُسجَّل أصلًا"],"lo":["LO4"]},{"id":"check-process-cause-q1","slide":"check-process-cause","type":"single","prompt":"في مصنع قطع بلاستيكية، أظهرت عينة إعادة الفحص أن معظم الفقاعات السطحية الفائتة في وردية الليل. مدير الإنتاج يطلب قائمة بأسماء مفتشي الليل وعدد ما فوّته كل منهم. ما الخطوة الأولى الأنسب؟","options":[{"key":"أ","text":"فحص إضاءة محطة الفحص ليلًا وتعريف الفقاعة في الدليل، ثم القياس"},{"key":"ب","text":"إعداد القائمة كما طلب، لأن البيانات موجودة في السجل وهو صاحب القرار"},{"key":"ج","text":"لا شيء، فالنموذج الذي سيُدرَّب على السجل سيصحح أخطاء المفتشين"},{"key":"د","text":"حذف سجلات وردية الليل كلها من بيانات التدريب حتى لا تفسد النموذج"}],"correct":[0],"explanation":"نمط في وردية وفئة يدل على ظرف مشترك في العملية. إصلاحه يحسّن الوسوم كلها، والقائمة لا تحسّن شيئًا.","misconceptions":["","يقرأ النمط على أنه أداء أفراد: تركّزه في وردية وفئة يدل على ظرف مشترك","يرمي الإشارة: الوسوم الفائتة ستدخل التدريب سليمة، فلا يصح تجاهلها","يعالج النموذج قبل البيانات: حذف وردية كاملة يحذف ثلث السجل ولا يعرف السبب"],"lo":["LO4"]},{"id":"check-drift-type-q1","slide":"check-drift-type","type":"single","prompt":"في مصنع زجاج، قفز متوسط حرارة الفرن المسجلة 6 درجات في يوم واحد وبقي هناك، والإنتاج والعيوب لم يتغيرا. سجل الصيانة يذكر عملًا في ذلك اليوم. ما التفسير الأرجح، وما العمل؟","options":[{"key":"أ","text":"انحراف تدريجي في حرارة الفرن؛ ننتظر حتى يعود إلى مستواه ثم نقرر"},{"key":"ب","text":"منتج جديد دخل الخط؛ نجمع بياناته شهرًا كاملًا قبل إعادة التدريب"},{"key":"ج","text":"الفرن صار أسخن فعلًا؛ نعيد تدريب النموذج على القراءات الجديدة فورًا"},{"key":"د","text":"حساس استُبدل أو أُعيدت معايرته يومها؛ نصحح القراءات قبل استعمالها"}],"correct":[3],"explanation":"قفزة في يوم واحد، مع عمل صيانة وثبات المنتج والعيوب، تدل على تغيّر في القياس لا في العملية.","misconceptions":["يقرأ القفزة على أنها انحراف: الانحراف تدريجي، وهذه قفزة في يوم","يرى منتجًا جديدًا حيث لم يتغير المنتج: الإنتاج لم يتغير","يثق بالقراءة دون سؤال: العيوب لم تتغير، فالأرجح أن الفرن نفسه لم يسخن",""],"lo":["LO4"]},{"id":"check-note-limits-q1","slide":"check-note-limits","type":"single","prompt":"مذكرة جاهزية لسجل فحص في مصنع أنابيب. أي بند لا ينبغي أن يكون فيها؟","options":[{"key":"أ","text":"الحكم: جاهز بشروط لإنذار الانحراف، وغير جاهز لنموذج الرفض"},{"key":"ب","text":"جدول بأكثر خمسة مفتشين تفويتًا للعيوب، لمكافأة الأفضل"},{"key":"ج","text":"إضافة فئة التشقق إلى نموذج الإدخال، الجودة، خلال أسبوعين"},{"key":"د","text":"استبدال رمز المفتش بالوردية في نسخة التدريب"}],"correct":[1],"explanation":"ترتيب الأفراد استعمال للسجل في غير غرض جمعه، ويغيّر ما يكتبه المفتشون بعد ذلك. المذكرة تذكره فيما لا تُستعمل البيانات له.","misconceptions":["هذا من صلب المذكرة: حكم لغرض محدد","","هذا مانع بمالك وموعد، وهو ما تطلبه المذكرة","هذا ما يطلبه الحد الأدنى من البيانات: لا يُبقي الرمز في نسخة التدريب"],"lo":["LO4"]},{"id":"check-weld-change-q1","slide":"check-weld-change","type":"single","prompt":"مكامل خلية اللحام W-3 درّب نموذج رؤية جديدًا يتعرف على قطعة أطول، ويقول: «الحماية لم تتغير، فلا حاجة لإعادة التقييم». ما الرد؟","options":[{"key":"أ","text":"صحيح، فالسياج والستارة الضوئية وأزرار الطوارئ كلها كما هي دون تغيير"},{"key":"ب","text":"صحيح إن جرّبه على التوأم الرقمي أولًا ولم تظهر فيه أي مشكلة"},{"key":"ج","text":"النموذج الجديد يغيّر المسارات؛ يلزم تقييم مخاطر واختبار في الموقع"},{"key":"د","text":"يكفي أن يراجعه مسؤول الأمن السيبراني قبل تحميله على الخلية"}],"correct":[2],"explanation":"نموذج يتعرف على قطعة جديدة يغيّر أين تتحرك الذراع. تغيير الحركة أو القطعة يعيد تقييم المخاطر.","misconceptions":["يظن أن ثبات السياج يكفي: المسار الجديد قد يقرّب الذراع من حدود الحماية","يكتفي بالمحاكاة: التوأم لا يثبت زمن التوقف في الموقع","","يخلط المسؤوليات: الأمن التشغيلي يراجع الدخول والتحديث، لا مسافات الأمان"],"lo":["LO5"]},{"id":"check-who-stops-q1","slide":"check-who-stops","type":"single","prompt":"عامل تعبئة جديد يرى ذراع خلية التغليف تلتقط صندوقًا بزاوية غريبة مرتين. المشرف في اجتماع. ماذا ينبغي أن تقول سياسة الخلية؟","options":[{"key":"أ","text":"يوقفها فورًا دون إذن ولا يعيدها؛ يعيدها المشرف بعد معرفة السبب"},{"key":"ب","text":"ينتظر المشرف حتى يخرج من الاجتماع، لأن الإيقاف يؤخر الإنتاج"},{"key":"ج","text":"يوقفها ثم يعيدها بنفسه بعد دقيقة إن لم يتكرر الالتقاط الغريب"},{"key":"د","text":"يتصل بالمورّد ليوقفها عن بعد، فهو أعرف ببرنامج الذراع"}],"correct":[0],"explanation":"الإيقاف لأقرب شخص يرى الخطر، وإعادة التشغيل لمن يعرف السبب ويملك الاعتماد.","misconceptions":["","يربط الإيقاف بالرتبة: الخطر لا ينتظر نهاية الاجتماع","يجعل من أوقف هو من يعيد: إعادة التشغيل تحتاج معرفة السبب واعتمادًا","يرسل الإيقاف إلى المورّد: المورّد بعيد، والخطر في الخلية الآن"],"lo":["LO5"]},{"id":"check-score-fact-q1","slide":"check-score-fact","type":"single","prompt":"في مصنع البلاستيك، أعطى فريق «ضبط حرارة القوالب» قيمة 5. أي واقعة تبرر هذه الدرجة أكثر من غيرها؟","options":[{"key":"أ","text":"عرض المورّد يعد بتوفير 30% من الطاقة، مع مراجع من مصانع أخرى"},{"key":"ب","text":"مدير المصنع متحمس جدًّا للمشروع ومستعد لتمويله من ميزانيته"},{"key":"ج","text":"النموذج يستعمل أحدث طرق التعلم المعزز، وفاز المورّد به بجائزة صناعية"},{"key":"د","text":"تجربة تشغيل وإيقاف لشهر على خط واحد قاست توفيرًا لكل طن بالريالات"}],"correct":[3],"explanation":"القيمة على الخريطة رقم مقيس في المصنع نفسه بمقارنة عادلة، محوّل إلى ريالات.","misconceptions":["يأخذ وعد المورّد درجة كاملة: التقدير غير المقيس ينزل درجة","يخلط الحماس بالقيمة: اهتمام الإدارة لا يقيس الريالات","يقيس القيمة بالتقنية: حداثة الطريقة لا تقول كم توفر",""],"lo":["LO5"]},{"id":"check-defence-q1","slide":"check-defence","type":"single","prompt":"في مصنع البلاستيك، سأل المدير: «لماذا لا نبدأ بضبط حرارة القوالب، وهو الأعلى قيمة؟» أي رد أقوى؟","options":[{"key":"أ","text":"لأن جدول الأولوية وضعه بعد الفحص، والجدول حُسب بالمعادلة التي اتفقنا عليها أمس"},{"key":"ب","text":"لأنه يكتب في نظام يسخّن فيمر بالبوابة؛ نقيّم مخاطره ونجرب الفحص بمعيار إيقاف"},{"key":"ج","text":"لأن الذكاء الاصطناعي في الأفران خطير عمومًا، ولا يُستعمل في التحكم بها"},{"key":"د","text":"لأن قيمته في الحقيقة أقل مما كتبنا، والأرقام في الخريطة متفائلة"}],"correct":[1],"explanation":"الرد القوي يذكر الواقعة (يكتب في نظام يسخّن)، والقاعدة (البوابة)، والخطوة التالية (تقييم المخاطر الآن).","misconceptions":["يحتمي بالأداة: الحساب لا يجيب عن سبب البوابة","","يرد بالرأي: الحذر العام لا يقول ما يلزم ليبدأ","يغيّر الدرجة ليتخلص من السؤال: الدرجة تتبع الواقعة لا الرد المطلوب"],"lo":["LO5"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day2.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

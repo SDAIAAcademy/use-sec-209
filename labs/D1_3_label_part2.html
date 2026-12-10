@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 1.3 · وسم N121 إلى N200 والمقارنة بمفتشَين · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D1_3_label_part2.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day1.html#lab-1-3">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 1.3</span>
+<h1>وسم N121 إلى N200 والمقارنة بمفتشَين</h1>
+<p>تسِم 80 صورة، ثم تقارن وسوم مفتشَين في المصنع على الصور المئتين: الاتفاق الكلي، والاتفاق على العيوب، والفئة التي يختلفان فيها.</p>
+<div class="meta"><span>20 دقيقة</span><span>اليوم 1</span><span>الجلسة 3: اختلاف المفتشين</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="1.3">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>وسوم الصور N121 إلى N200.</li>
+    <li>نسبة اتفاق المفتشَين A وB على الصور المئتين، ونسبة اتفاقهما على العيوب وحدها، والفئة التي يتركز فيها خلافهما.</li>
+    <li>قاعدة مقترحة للفصل في الخلاف.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/inspection/sheets/sheet_3_N101-N150.jpg" target="_blank"><b>sheets/sheet_3_N101-N150.jpg</b><span>ورقة الصور 3 (من N121)</span></a>
+  <a href="files/inspection/sheets/sheet_4_N151-N200.jpg" target="_blank"><b>sheets/sheet_4_N151-N200.jpg</b><span>ورقة الصور 4</span></a>
+  <a href="files/inspection/labels_template.csv" target="_blank"><b>inspection/labels_template.csv</b><span>جدولك من المختبر 1.2، أو نسخة فارغة</span></a>
+  <a href="files/inspection/inspector_a_labels.csv" target="_blank"><b>inspection/inspector_a_labels.csv</b><span>وسوم المفتش A للصور المئتين</span></a>
+  <a href="files/inspection/inspector_b_labels.csv" target="_blank"><b>inspection/inspector_b_labels.csv</b><span>وسوم المفتش B للصور المئتين</span></a>
+</div>
+<p class="small">المفتشان A وB اصطناعيان: وسومهما مولّدة من الوسوم المرجعية بأخطاء مزروعة. لا يحتاج المختبر نتيجة المختبر 1.2: من لم يكمله يبدأ بنسخة فارغة.</p>
+<div class="callout warn"><b>دون ذكاء اصطناعي</b> في وسم الصور. في الحساب تستطيع أن تسأل مساعدًا عن صيغة.</div>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · سِم الصور N121 إلى N200 <span class="min">9 د</span></h3>
+  <p>كما في المختبر 1.2: الوسم، ونوع العيب، و<code>y</code> للتردد.</p>
+</div>
+
+<div class="step">
+  <h3>2 · احسب اتفاق المفتشين A وB كليًّا وعلى العيوب <span class="min">6 د</span></h3>
+  <p>انسخ عمود <code>label</code> من الملفين جنبًا إلى جنب (الصفوف بترتيب الصور نفسه).</p>
+  <pre class="code" data-file="A in B:C, B in D:E"><code>same       =SUMPRODUCT(--(B2:B201=D2:D201))
+either     =SUMPRODUCT(--((B2:B201="defect")+(D2:D201="defect")&gt;0))
+both       =COUNTIFS(B2:B201, "defect", D2:D201, "defect")
+agreement           = same / 200
+defect agreement    = both / either</code></pre>
+</div>
+
+<div class="step">
+  <h3>3 · عُدّ الخلافات بحسب الفئة <span class="min">3 د</span></h3>
+  <p>في كل صف اختلفا فيه، الفئة هي ما كتبه من قال <code>defect</code>. صفِّ الصفوف المختلفة وعُدّها بحسب الفئة.</p>
+</div>
+
+<div class="step">
+  <h3>4 · قارن وسومك بوسوم A وB على صورك <span class="min">2 د</span></h3>
+  <p>على الصور N121 إلى N200: كم صورة خالفت فيها A؟ وكم خالفت B؟ إلى أيهما أنت أقرب؟</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>اكتب قاعدة فصل في الخلاف من سطرين: من يحكم، وعلى أي دليل.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>ما نسبة اتفاق A وB على الصور المئتين؟ وما نسبة اتفاقهما على العيوب وحدها؟</li>
+  <li>لماذا تبدو النسبة الأولى أعلى من الثانية؟</li>
+  <li>في أي فئة يتركز الخلاف؟ وماذا يعني ذلك لنموذج يُدرَّب على وسوم B؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>الاتفاق الكلي:</b> 182 من 200 (91%). <b>على العيوب:</b> 74 من 92 صورة قال فيها أحدهما «معيبة» (80.4%).</li>
+    <li><b>الخلافات بحسب الفئة:</b> خدش 16، انثناء 2. B يفوّت الخدوش.</li>
+    <li><b>مقابل المرجع:</b> A يوافق 196 من 200 (3 فائتة، وإنذار كاذب واحد)؛ B يوافق 184 (9 فائتة، و7 كاذبة).</li>
+    <li><b>الفكرة:</b> الصور السليمة السهلة ترفع الاتفاق الكلي. الاتفاق الذي يهم هو على العيوب، وبحسب الفئة.</li>
+    <li><b>الفخ:</b> عدّ الخلاف على النوع حين يقول الاثنان «معيبة» بنوعين مختلفين. هنا نعدّ الخلاف على الوسم فقط.</li>
+    <li>التحقق: <code>uv run labs/solutions/check.py 1.3</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D1_2_label_part1.html" rel="prev">→ المختبر السابق</a><a href="D1_4_error_table.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"1.3","title":"وسم N121 إلى N200 والمقارنة بمفتشَين","summary":"تسِم 80 صورة، ثم تقارن وسوم مفتشَين في المصنع على الصور المئتين: الاتفاق الكلي، والاتفاق على العيوب، والفئة التي يختلفان فيها.","minutes":20,"day":1,"unit":"اليوم 1","session":3,"deck":"../slides/day1.html#lab-1-3","prev":"D1_2_label_part1.html","next":"D1_4_error_table.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ax="lab" data-track="fluency">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المختبر 2.5 · مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم · الذكاء الاصطناعي في التصنيع والصناعة</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="D2_5_rc2_reassessment.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo"></div><nav><a href="../index.html">صفحة المقرر</a><a href="../slides/day2.html#lab-2-5">العودة إلى الشرائح</a></nav></div>
+<span class="tag">المختبر 2.5</span>
+<h1>مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم</h1>
+<p>تراجع دون ذكاء اصطناعي ثمانية تغييرات في طلب تعديل الخلية RC-2: هل يمس الحركة أو وسائل الحماية، وهل يوجب إعادة تقييم المخاطر أو مراجعة أمنية، وما الدليل قبل إعادة التشغيل ومن يعتمده.</p>
+<div class="meta"><span>25 دقيقة</span><span>اليوم 2</span><span>الجلسة 5: الخلايا الروبوتية والتوائم الرقمية والسلامة الوظيفية</span></div>
+</div>
+</header>
+<main class="wrap">
+<article class="lab" data-lab="2.5">
+<div class="box goal">
+  <h3>ستخرج من هذا المختبر بـ</h3>
+  <ul>
+    <li>ورقة مراجعة لثمانية تغييرات في الخلية RC-2: هل يمس التغيير الحركة أو وسائل الحماية، وهل يوجب إعادة تقييم المخاطر أو مراجعة أمن التقنيات التشغيلية، والدليل قبل إعادة التشغيل، ومن يعتمده.</li>
+  </ul>
+</div>
+
+<h2>ما تحتاجه</h2>
+<div class="files">
+  <a href="files/robot/rc2_description.txt" target="_blank"><b>robot/rc2_description.txt</b><span>وصف الخلية الحالي وتقييم مخاطرها</span></a>
+  <a href="files/robot/change_request_CR-27-014.txt" target="_blank"><b>robot/change_request_CR-27-014.txt</b><span>طلب التعديل بتغييراته الثمانية</span></a>
+  <a href="files/robot/review_sheet.csv" target="_blank"><b>robot/review_sheet.csv</b><span>ورقة المراجعة الفارغة</span></a>
+</div>
+<div class="callout warn"><b>دون ذكاء اصطناعي.</b> المراجعة حكمك أنت على وثيقتين. لا تسأل مساعدًا عن طلب التعديل. الخلية والطلب اصطناعيان؛ هذا تمرين على طاولة لا يحل محل تقييم مخاطر يجريه مختص على خلية حقيقية.</div>
+
+<h2>الخطوات</h2>
+
+<div class="step">
+  <h3>1 · اقرأ وصف الخلية وطلب التعديل <span class="min">5 د</span></h3>
+  <p>ضع خطًّا تحت الافتراض الأساسي في تقييم المخاطر الحالي، وتحت ما يفصل نظام الرؤية عن دوائر الأمان.</p>
+</div>
+
+<div class="step">
+  <h3>2 · صنّف التغييرات الثمانية: الحركة والحماية <span class="min">6 د</span></h3>
+  <p>عمود <code>affects_motion_or_safeguard</code>: هل يغيّر التغيير مسار الذراع أو سرعتها أو مكان وسيلة حماية أو افتراض من يدخل المنطقة؟ <code>yes</code> أو <code>no</code>.</p>
+</div>
+
+<div class="step">
+  <h3>3 · قرر إعادة التقييم والمراجعة الأمنية لكل تغيير <span class="min">6 د</span></h3>
+  <p><code>needs_risk_reassessment</code>: كل تغيير يمس الحركة أو الحماية أو افتراض التقييم. <code>needs_ot_security_review</code>: كل تغيير يمس ما يدخل الشبكة التشغيلية أو يخرج منها، أو البرمجيات التي تعمل فيها، أو قطعة تُستبدل فيها.</p>
+</div>
+
+<div class="step">
+  <h3>4 · اكتب الدليل قبل إعادة التشغيل ومن يعتمده <span class="min">6 د</span></h3>
+  <p>عمود <code>evidence_before_restart</code>: ما الذي يجب أن يُرى أو يُقاس في الموقع. وعمود <code>approver</code>: الدور الذي يوقّع.</p>
+</div>
+
+<div class="step">
+  <h3>5 · قارن مع زميل التغيير الذي اختلفتما فيه <span class="min">2 د</span></h3>
+  <p>تغيير واحد، والجملة من الوثيقتين التي تحسمه.</p>
+</div>
+
+<div class="step stretch">
+  <h3>✱ تمرين إضافي</h3>
+  <p>اكتب لمكامل الخلية ردًّا من ثلاثة أسطر على اقتراح التنفيذ في عطلة واحدة وإعادة التشغيل صباح الأحد.</p>
+</div>
+
+<h2>أسئلة تحقق</h2>
+<ol class="checks">
+  <li>أي تغيير يُسقط الافتراض الأساسي في تقييم المخاطر الحالي؟</li>
+  <li>لماذا يوجب نموذج الرؤية الجديد إعادة تقييم وإن كانت دوائر الأمان مستقلة عنه؟</li>
+  <li>هل يغني التوأم الرقمي عن الاختبار في الموقع؟ لماذا؟</li>
+  <li>أي تغيير لا يحتاج إلا مراجعة بسيطة؟</li>
+</ol>
+
+<details class="instructor">
+  <summary>للمدرّب: المفتاح والفخاخ</summary>
+  <ul>
+    <li><b>إعادة تقييم المخاطر:</b> C1 وC2 وC3 وC4 وC7. <b>مراجعة أمن التقنيات التشغيلية:</b> C1 وC6 وC8. <b>لا هذا ولا ذاك:</b> C5، مع التحقق أن الأزرار الأمنية لم تتغير. المفتاح كاملًا في <code>solutions/D2_5_rc2_reassessment.md</code>.</li>
+    <li><b>C4</b> يُسقط الافتراض الأساسي («لا أحد يدخل السياج والذراع تعمل»): تقييم جديد لتطبيق تعاوني، يعتمده مدير المصنع مع مهندسة السلامة.</li>
+    <li><b>C1:</b> الرؤية لا تمس دوائر الأمان، لكنها تغيّر المسارات والأجسام التي تتعامل معها الذراع، و«99.2% على بيانات المورّد» ليست صناديق متين.</li>
+    <li><b>C7:</b> التوأم يساعد في التصميم، ولا يثبت زمن التوقف ومسافات الأمان الفعلية.</li>
+    <li><b>C8:</b> طراز وتثبيت مطابقان: تحقق موثق من الطراز والإعدادات، وفحص أمن القطعة قبل التشغيل.</li>
+    <li><b>التمرين الإضافي:</b> لا إعادة تشغيل قبل اعتماد التقييم الجديد والتحقق في الموقع؛ ولا دخول عن بعد قبل تقييم مخاطره.</li>
+    <li><b>الفخ:</b> «دوائر الأمان مستقلة، إذن لا شيء يحتاج إعادة تقييم». التحقق: <code>uv run labs/solutions/check.py 2.5</code>.</li>
+  </ul>
+</details>
+</article>
+<nav class="pager"><a href="D2_4_readiness_note.html" rel="prev">→ المختبر السابق</a><a href="D2_6_rc2_stop_authority.html" rel="next">المختبر التالي ←</a></nav>
+</main>
+<footer><div class="wrap">أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · الذكاء الاصطناعي في التصنيع والصناعة<br><span class="muted">إصدار المقرر 2027.1.0 · المحرّك 1.0.0 · بُني في ⁦2026-12-09⁩ · الإيداع 0040a70</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T20:34:25Z","version":"2027.1.0","commit":"0040a70"},"course":{"id":"use-sec-209","code":"USE-SEC-209","title":"الذكاء الاصطناعي في التصنيع والصناعة","track":"fluency","lang":"ar","dir":"rtl","url":"https://sdaiaacademy.github.io/use-sec-209/","repo":"SDAIAAcademy/use-sec-209","home":"../index.html"},"lab":{"id":"2.5","title":"مراجعة تعديل RC-2 (1): ما يحتاج إعادة تقييم","summary":"تراجع دون ذكاء اصطناعي ثمانية تغييرات في طلب تعديل الخلية RC-2: هل يمس الحركة أو وسائل الحماية، وهل يوجب إعادة تقييم المخاطر أو مراجعة أمنية، وما الدليل قبل إعادة التشغيل ومن يعتمده.","minutes":25,"day":2,"unit":"اليوم 2","session":5,"deck":"../slides/day2.html#lab-2-5","prev":"D2_4_readiness_note.html","next":"D2_6_rc2_stop_authority.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>
